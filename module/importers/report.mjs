@@ -14,7 +14,7 @@ import { MODULE_ID } from "../constants/constants.mjs";
  * @returns {ImportReport} The import report.
  */
 export function buildImportReport( adaptedCharacter ) {
-  const { actorData, entries, deferred } = adaptedCharacter;
+  const { actorData, entries, deferred, skippedKnacks } = adaptedCharacter;
 
   const resolutions = { uuid: 0, edid: 0, synthesized: 0 };
   const unresolved = [];
@@ -37,6 +37,7 @@ export function buildImportReport( adaptedCharacter ) {
     itemCount:     entries.length,
     resolutions,
     unresolved,
+    skippedKnacks: skippedKnacks.map( knack => ( { ...knack } ) ),
     deferred:      Object.entries( deferred )
       .filter( ( [ , count ] ) => count > 0 )
       .map( ( [ section, count ] ) => ( { section, count } ) ),

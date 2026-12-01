@@ -51,6 +51,18 @@ export function adaptedEquipment( secondStepId, itemType = "equipment", system =
 }
 
 /**
+ * Creates an adapted talent.
+ * @param {string} secondStepId - The Second Step ID of the talent.
+ * @param {object} [system] - The `system` data of the talent, for example `{ edid: "arcane-mutterings" }`.
+ * @returns {AdaptedTalent} The adapted talent.
+ */
+export function adaptedTalent( secondStepId, system = {} ) {
+  return {
+    resolved: resolvedItem( secondStepId, "talent", { data: { name: secondStepId, type: "talent", system } } ),
+  };
+}
+
+/**
  * Creates a parsed knack.
  * @param {object} [overrides] - Properties to replace.
  * @returns {ParsedKnack} The knack.

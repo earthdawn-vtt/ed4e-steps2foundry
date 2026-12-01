@@ -27,10 +27,11 @@ function entry( {
 
 function baseCharacter( overrides = {} ) {
   return {
-    actorData:   { name: "Test Name" },
-    journalData: null,
-    entries:     [],
-    deferred:    {},
+    actorData:     { name: "Test Name" },
+    journalData:   null,
+    entries:       [],
+    deferred:      {},
+    skippedKnacks: [],
     ...overrides,
   };
 }
@@ -113,22 +114,61 @@ describe( "buildImportReport", () => {
 
   } );
 
+  describe( "skipped knacks", () => {
+
+    const knack = ( name, secondStepId ) => ( { name, secondStepId } );
+
+    it( "lists the knacks that were not imported, in the given order", () => {
+      const skippedKnacks = [
+        knack( "Learn Improved Spells", "ED4PatterncraftLearnImprovedSpells" ),
+        knack( "Jinx", "ED4ArcaneMutteringsJinx" ),
+      ];
+
+      const report = buildImportReport( baseCharacter( { skippedKnacks } ) );
+
+      expect( report.skippedKnacks ).toEqual( skippedKnacks );
+    } );
+
+    it( "has no skipped knacks if none were skipped", () => {
+      expect( buildImportReport( baseCharacter() ).skippedKnacks ).toEqual( [] );
+    } );
+
+    it( "does not count skipped knacks as a deferred section", () => {
+      const report = buildImportReport( baseCharacter( {
+        skippedKnacks: [ knack( "Jinx", "ED4ArcaneMutteringsJinx" ) ],
+        deferred:      { magic: 2 },
+      } ) );
+
+      expect( report.deferred ).toEqual( [ { section: "magic", count: 2 } ] );
+    } );
+
+    it( "copies the knacks, so changing the report cannot change the character", () => {
+      const character = baseCharacter( { skippedKnacks: [ knack( "Jinx", "ED4ArcaneMutteringsJinx" ) ] } );
+
+      const report = buildImportReport( character );
+
+      expect( report.skippedKnacks ).not.toBe( character.skippedKnacks );
+      expect( report.skippedKnacks[ 0 ] ).not.toBe( character.skippedKnacks[ 0 ] );
+    } );
+
+  } );
+
   describe( "deferred sections", () => {
 
     it( "lists the sections that were not imported, with their counts, in the given order", () => {
       const report = buildImportReport( baseCharacter( {
-        deferred: { threadItems: 3, matrixGrants: 0, knacks: 2, legendPoints: 1200 },
+        deferred: { threadItems: 3, matrixGrants: 0, magic: 2, legendPoints: 1200 },
       } ) );
 
       expect( report.deferred ).toEqual( [
         { section: "threadItems", count: 3 },
-        { section: "knacks", count: 2 },
+        { section: "magic", count: 2 },
         { section: "legendPoints", count: 1200 },
       ] );
     } );
 
     it( "is empty if there is nothing that was not imported", () => {
-      const report = buildImportReport( baseCharacter( { deferred: { threadItems: 0, knacks: 0 } } ) );
+      const report = buildImportReport( baseCharacter( { deferred: { threadItems: 0, magic: 0 } } ) );
 
       expect( report.deferred ).toEqual( [] );
     } );

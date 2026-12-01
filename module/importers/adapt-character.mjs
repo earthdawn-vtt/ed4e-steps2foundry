@@ -23,6 +23,7 @@ import { buildItemEntries } from "./item-entries.mjs";
  * @returns {Promise<AdaptedCharacter>} The adapted character.
  */
 export async function adaptCharacter( parsed ) {
+  const talentsPromise = adaptTalents( parsed.talents );
   const [
     attributesResult,
     disciplineResult,
@@ -38,8 +39,8 @@ export async function adaptCharacter( parsed ) {
     adaptDisciplines( parsed.disciplines ),
     adaptPaths( parsed.paths ),
     parsed.questor ? adaptQuestor( parsed.questor ) : null,
-    adaptTalents( parsed.talents ),
-    adaptKnacks( parsed.knacks ),
+    talentsPromise,
+    talentsPromise.then( ( { talents } ) => adaptKnacks( parsed.knacks, talents ) ),
     adaptSkills( parsed.skills ),
     adaptSpells( parsed.spells ),
     adaptEquipment( parsed.equipment ),
@@ -65,9 +66,9 @@ export async function adaptCharacter( parsed ) {
       spells:      spellResult.spells,
       equipment:   equipmentResult.equipment,
     } ),
-    deferred:    {
+    skippedKnacks: knackResult.skipped,
+    deferred:      {
       matrixGrants:    unmatched.length,
-      knacks:          knackResult.skipped.length,
       magic:           parsed.magic.length,
       effects:         parsed.effects.length,
       homebrewEffects: parsed.homebrewEffects.length,

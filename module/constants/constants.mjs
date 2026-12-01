@@ -235,6 +235,14 @@ export const SECOND_STEP_COINAGE_IDS = Object.freeze( {
   silver: "silver",
 } );
 
+/** The part of a thread weaving talent ID that comes before the name of the casting discipline. */
+export const THREAD_WEAVING_TALENT_ID = "ThreadWeaving";
+
+/** The casting disciplines that have their own thread weaving talent and that knacks are named after. */
+export const THREAD_WEAVING_DISCIPLINES = Object.freeze(
+  [ "Elementalism", "Illusionism", "Nethermancy", "Shamanism", "Wizardry" ],
+);
+
 // endregion
 
 // endregion

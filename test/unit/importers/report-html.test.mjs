@@ -11,6 +11,7 @@ function baseReport( overrides = {} ) {
     itemCount:     0,
     resolutions:   { uuid: 0, edid: 0, synthesized: 0 },
     unresolved:    [],
+    skippedKnacks: [],
     deferred:      [],
     ...overrides,
   };
@@ -112,6 +113,73 @@ describe( "buildReportHtml", () => {
       expect( html ).not.toContain( "<script>" );
       expect( html ).toContain( "&lt;img" );
       expect( html ).toContain( "&lt;script&gt;" );
+    } );
+
+  } );
+
+  describe( "skipped knacks", () => {
+
+    const knack = ( name, secondStepId ) => ( { name, secondStepId } );
+
+    it( "leaves the section out if no knack was skipped", () => {
+      expect( buildReportHtml( baseReport() ) ).not.toContain( "S2F.Report.heading.skippedKnacks" );
+    } );
+
+    it( "shows a heading with the number of knacks", () => {
+      const html = buildReportHtml( baseReport( {
+        skippedKnacks: [ knack( "Jinx", "ED4ArcaneMutteringsJinx" ), knack( "Epic", "ED4EmotionSongEpic" ) ],
+      } ) );
+
+      expect( html ).toContain( `<h3>${ countText( "S2F.Report.heading.skippedKnacks", 2 ) }</h3>` );
+    } );
+
+    it( "lists every knack by name, with its Second Step ID", () => {
+      const html = buildReportHtml( baseReport( {
+        skippedKnacks: [ knack( "Learn Improved Spells", "ED4PatterncraftLearnImprovedSpells" ) ],
+      } ) );
+
+      expect( html ).toContain( "Learn Improved Spells" );
+      expect( html ).toContain( "<code>ED4PatterncraftLearnImprovedSpells</code>" );
+    } );
+
+    it( "keeps the order of the knacks", () => {
+      const html = buildReportHtml( baseReport( {
+        skippedKnacks: [ knack( "Zeta", "ED4Zeta" ), knack( "Alpha", "ED4Alpha" ) ],
+      } ) );
+
+      expect( html.indexOf( "Zeta" ) ).toBeLessThan( html.indexOf( "Alpha" ) );
+    } );
+
+    it( "has one list entry for every knack", () => {
+      const html = buildReportHtml( baseReport( {
+        skippedKnacks: [ knack( "Jinx", "ED4ArcaneMutteringsJinx" ), knack( "Epic", "ED4EmotionSongEpic" ) ],
+      } ) );
+
+      expect( listItemCount( html ) ).toBe( 3 + 2 );
+    } );
+
+    it( "escapes names and IDs, which come from the file", () => {
+      const html = buildReportHtml( baseReport( {
+        skippedKnacks: [ knack( "<img src=x onerror=alert(1)>", "ED4<script>" ) ],
+      } ) );
+
+      expect( html ).not.toContain( "<img" );
+      expect( html ).not.toContain( "<script>" );
+      expect( html ).toContain( "&lt;img" );
+      expect( html ).toContain( "&lt;script&gt;" );
+    } );
+
+    it( "comes after the unresolved items and before the deferred sections", () => {
+      const html = buildReportHtml( baseReport( {
+        unresolved:    [ item( "talent", "Fire Blast", "ED4FireBlast" ) ],
+        skippedKnacks: [ knack( "Jinx", "ED4ArcaneMutteringsJinx" ) ],
+        deferred:      [ { section: "magic", count: 2 } ],
+      } ) );
+
+      const positions = [ "unresolved", "skippedKnacks", "deferred" ]
+        .map( heading => html.indexOf( `S2F.Report.heading.${ heading }` ) );
+      expect( positions.every( position => position >= 0 ) ).toBe( true );
+      expect( positions ).toEqual( [ ...positions ].sort( ( a, b ) => a - b ) );
     } );
 
   } );

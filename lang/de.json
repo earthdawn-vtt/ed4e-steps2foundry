@@ -45,7 +45,6 @@
       "deferred":    {
         "effects":         "Effekte: {count}",
         "homebrewEffects": "Homebrew-Effekte: {count}",
-        "knacks":          "Kniffe ohne Kompendiumstreffer, nicht importiert: {count}",
         "legendPoints":    "Legendenpunkte: {count}",
         "magic":           "Magie: {count}",
         "matrixGrants":    "Matrix-Zuweisungen: {count}"
@@ -53,6 +52,7 @@
       "heading":     {
         "deferred":    "Nicht importiert",
         "resolutions": "Aufgelöste Items",
+        "skippedKnacks": "Nicht importierte Knacks ({count})",
         "unresolved":  "Unaufgelöste Items"
       },
       "kind":        {

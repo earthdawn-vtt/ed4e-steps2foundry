@@ -29,7 +29,7 @@ function groupByKind( unresolved ) {
  * Builds the HTML of the report of one imported file, for a text page of a journal.
  *
  * Lang keys, all with the data `{ count }` unless noted:
- * - `S2F.Report.heading.resolutions`, `.unresolved`, `.deferred` (no data)
+ * - `S2F.Report.heading.resolutions`, `.unresolved`, `.deferred` (no data), `.skippedKnacks`
  * - `S2F.Report.resolutions.uuid`, `.edid`, `.synthesized`
  * - `S2F.Report.kind.<kind>`
  * - `S2F.Report.deferred.<section>`
@@ -58,6 +58,16 @@ export function buildReportHtml( report ) {
       }
       parts.push( "</ul>" );
     }
+  }
+
+  if ( report.skippedKnacks.length > 0 ) {
+    const count = report.skippedKnacks.length;
+    parts.push( `<h3>${ _loc( "S2F.Report.heading.skippedKnacks", { count } ) }</h3>` );
+    parts.push( "<ul>" );
+    for ( const { name, secondStepId } of report.skippedKnacks ) {
+      parts.push( `<li>${ escapeHtml( name ) } <code>${ escapeHtml( secondStepId ) }</code></li>` );
+    }
+    parts.push( "</ul>" );
   }
 
   if ( report.deferred.length > 0 ) {
