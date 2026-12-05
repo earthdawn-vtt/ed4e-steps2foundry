@@ -124,8 +124,8 @@
     ]
   },
   "compatibility": {
-    "minimum": "14.366",
-    "verified": "14.366"
+    "minimum": "14.371",
+    "verified": "14.371"
   },
   "esmodules": [
     "steps2foundry.mjs"
