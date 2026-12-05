@@ -12,13 +12,94 @@
  */
 
 import { resolveItem } from "../resolvers/item-resolver.mjs";
-import {
-  DEFAULT_IMAGES,
-  ED4E_SYSTEM_TYPES,
-  EQUIPMENT_TYPE_FROM_SECOND_STEP_TYPE, IN_USE_ITEM_STATUS_BY_ITEM_TYPE,
-  NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES,
-  SECOND_STEP_COINAGE_IDS
-} from "../constants/constants.mjs";
+import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES } from "../config.mjs";
+
+// region Translation tables SecondStep -> ed4e
+
+/**
+ * The types of equipments in a Second Step Export, normalized to parsed types.
+ * @type {Readonly<Record<string, NormalizedEquipmentType>>}
+ */
+export const NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES = Object.freeze( {
+  accommodation:    "accomodation",
+  adventuring:      "adventuring",
+  armor:            "armor",
+  bloodCharm:       "bloodCharm",
+  bloodInk:         "bloodInk",
+  clothing:         "clothing",
+  healingAidPotion: "healingAidPotion",
+  healingAid:       "healingAid",
+  magic:            "magic",
+  meleeWeapon:      "meleeWeapon",
+  missileWeapon:    "missileWeapon",
+  missile:          "missile",
+  mount:            "mount",
+  provender:        "provender",
+  runeTattoo:       "runeTattoo",
+  shield:           "shield",
+  threadItem:       "threadItem",
+  thrown:           "thrown",
+  tradeServices:    "tradeServices",
+  transport:        "transport",
+  valuable:         "valuable",
+} );
+
+/**
+ * The IDs of coinage in Second Step.
+ * @type {Readonly<{copper: string, gold: string, silver: string}>}
+ */
+const SECOND_STEP_COINAGE_IDS = Object.freeze( {
+  copper: "copper",
+  gold:   "gold",
+  silver: "silver",
+} );
+
+/**
+ * Translates a normalized SecondStep equipment type to an item system type in ed4e.
+ * @satisfies {Readonly<Record<string, string>>}
+ */
+const EQUIPMENT_TYPE_FROM_SECOND_STEP_TYPE = Object.freeze( {
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.accommodation ]:    ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.adventuring ]:      ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.armor ]:            ED4E_SYSTEM_TYPES.Item.armor,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.bloodCharm ]:       ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.bloodInk ]:         ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.clothing ]:         ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.healingAidPotion ]: ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.healingAid ]:       ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.magic ]:            ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.meleeWeapon ]:      ED4E_SYSTEM_TYPES.Item.weapon,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.missileWeapon ]:    ED4E_SYSTEM_TYPES.Item.weapon,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.missile ]:          ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.mount ]:            ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.provender ]:        ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.runeTattoo ]:       ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.shield ]:           ED4E_SYSTEM_TYPES.Item.shield,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.threadItem ]:       ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.thrown ]:           ED4E_SYSTEM_TYPES.Item.weapon,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.tradeServices ]:    ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.transport ]:        ED4E_SYSTEM_TYPES.Item.equipment,
+  [ NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.valuable ]:         ED4E_SYSTEM_TYPES.Item.equipment,
+} );
+
+/**
+ * The ed4e item status for equipped items.
+ * @type {string}
+ */
+const ED4E_ITEM_STATUS_EQUIPPED = "equipped";
+
+/**
+ * Translates an item type of an `inUse` SecondStep item to the ed4e `itemStatus`.
+ * Weapons are left out since they use their own mapping because of their `wieldingType`.
+ * @satisfies {Readonly<Record<string, string>>}
+ */
+const IN_USE_ITEM_STATUS_BY_ITEM_TYPE = Object.freeze( {
+  [ ED4E_SYSTEM_TYPES.Item.armor ]:     ED4E_ITEM_STATUS_EQUIPPED,
+  [ ED4E_SYSTEM_TYPES.Item.equipment ]: ED4E_ITEM_STATUS_EQUIPPED,
+  [ ED4E_SYSTEM_TYPES.Item.shield ]:    ED4E_ITEM_STATUS_EQUIPPED,
+} );
+
+// endregion
 
 /**
  * The item types a thread item can resolve to.

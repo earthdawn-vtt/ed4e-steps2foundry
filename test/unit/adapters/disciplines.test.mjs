@@ -2,7 +2,7 @@ import { describe, expect, it, } from "vitest";
 import { mockLookupTable } from "../../mocks/browser.mjs";
 import { mockUuidDocument } from "../../mocks/foundry.mjs";
 import { adaptDisciplines } from "../../../module/adapters/disciplines.mjs";
-import { MODULE_ID } from "../../../module/constants/constants.mjs";
+import { MODULE_ID } from "../../../module/config.mjs";
 import { idSource } from "../../helpers/factories.mjs";
 
 function baseDiscipline( overrides = {} ) {

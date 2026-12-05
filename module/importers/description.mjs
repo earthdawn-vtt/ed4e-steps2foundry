@@ -3,7 +3,24 @@
  */
 
 import { escapeHtml } from "../utils/string.mjs";
-import { NORMALIZED_SECOND_STEP_BASICS_DESCRIPTOR_FIELDS } from "../constants/constants.mjs";
+
+/**
+ * The fields that can be filled out in the Second Step sheet at the top, describing the character.
+ * Except "Description".
+ * @type {Readonly<Record<string,string>>}
+ */
+const NORMALIZED_SECOND_STEP_BASICS_DESCRIPTOR_FIELDS = Object.freeze( {
+  gender:  "gender",
+  age:     "age",
+  height:  "height",
+  weight:  "weight",
+  hair:    "hair",
+  eyes:    "eyes",
+  skin:    "skin",
+  player:  "player",
+  passion: "passion",
+  traits:  "traits",
+} );
 
 /**
  * Build the description HTML: the original description followed by a table of the basic character data.

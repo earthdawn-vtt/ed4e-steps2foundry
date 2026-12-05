@@ -1,5 +1,5 @@
 import { buildDescriptionHtml } from "./description.mjs";
-import { ED4E_SYSTEM_TYPES } from "../constants/constants.mjs";
+import { ED4E_SYSTEM_TYPES } from "../config.mjs";
 
 /**
  * @import * from "../_types.mjs";

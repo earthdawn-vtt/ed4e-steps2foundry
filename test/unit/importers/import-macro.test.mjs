@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ensureImportMacro, IMPORT_MACRO_COMMAND } from "../../../module/importers/import-macro.mjs";
-import { MODULE_ID } from "../../../module/constants/constants.mjs";
+import { MODULE_ID } from "../../../module/config.mjs";
 
 describe( "ensureImportMacro", () => {
 

@@ -2,8 +2,24 @@
  * @import * from "../_types.mjs"
  */
 
-import { ITEM_ENTRY_KIND_ORDER } from "../constants/constants.mjs";
 import { escapeHtml } from "../utils/string.mjs";
+
+/**
+ * The canonical order of the item entry kinds in the report.
+ * @type {readonly ItemEntryKind[]}
+ */
+const ITEM_ENTRY_KIND_ORDER = Object.freeze( [
+  "namegiver",
+  "discipline",
+  "path",
+  "questor",
+  "questorDevotion",
+  "talent",
+  "knack",
+  "skill",
+  "spell",
+  "equipment",
+] );
 
 /**
  * Groups the unresolved items by kind, in the canonical order of the kinds. Unknown kinds come last.

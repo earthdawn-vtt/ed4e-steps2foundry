@@ -8,9 +8,30 @@
  * @property {ResolvedItem} resolved - The resolved spell, with no modification.
  */
 
-import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES, SPELLCASTING_TYPE_FROM_SPELL_LETTER } from "../constants/constants.mjs";
+import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES } from "../config.mjs";
 import { splitCamelCase } from "../utils/string.mjs";
 import { resolveItem } from "../resolvers/item-resolver.mjs";
+
+// region Translation tables SecondStep -> ed4e
+
+/**
+ * Translates a single letter to the spellcasting type in ed4e. Only the core types are supported:
+ * - (e)lementalism
+ * - (i)llusionism
+ * - (n)ethermancy
+ * - (s)hamanism
+ * - (w)izardry
+ * @type {Readonly<{e: string, i: string, n: string, s: string, w: string}>}
+ */
+const SPELLCASTING_TYPE_FROM_SPELL_LETTER = Object.freeze( {
+  e: "elementalism",
+  i: "illusionism",
+  n: "nethermancy",
+  s: "shamanism",
+  w: "wizardry",
+} );
+
+// endregion
 
 /**
  * Builds a minimal spell item data object to use as the last-resort fallback if the spell cannot be resolved

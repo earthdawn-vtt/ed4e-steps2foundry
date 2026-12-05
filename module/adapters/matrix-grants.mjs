@@ -3,7 +3,22 @@
  * @import { MatrixGrant } from "./talents.mjs";
  */
 
-import { MATRIX_TYPE_FROM_SECOND_STEP_MATRIX_ID } from "../constants/constants.mjs";
+// region Translation tables SecondStep -> ed4e
+
+/**
+ * Translates a SecondStep matrix ID (without edition prefix) to the matrix type in ed4e. Matrix IDs without an entry
+ * leave the matrix type to the system default. Keys of `CONFIG.ED4E.matrixTypes` are `standard`, `enhanced`,
+ * `armored` and `shared`.
+ * @satisfies {Readonly<Record<string, string>>}
+ */
+const MATRIX_TYPE_FROM_SECOND_STEP_MATRIX_ID = Object.freeze( {
+  StandardMatrix: "standard",
+  EnhancedMatrix: "enhanced",
+  ArmoredMatrix:  "armored",
+  SharedMatrix:   "shared",
+} );
+
+// endregion
 
 /**
  * Turns the equipment that grants a matrix into a matrix, in place. The matrix edid is what makes an item a matrix

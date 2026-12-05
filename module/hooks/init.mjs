@@ -1,5 +1,5 @@
 import * as logging from "../logging/logging.mjs";
-import { MODULE_ID } from "../constants/constants.mjs";
+import { MODULE_ID } from "../config.mjs";
 import { importSecondStepCharacter } from "../importers/import-character.mjs";
 import { runImport } from "../importers/run-import.mjs";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { resolveItem } from "../../../module/resolvers/item-resolver.mjs";
-import { MODULE_ID } from "../../../module/constants/constants.mjs";
+import { MODULE_ID } from "../../../module/config.mjs";
 import { mockLookupTable, mockLookupTables } from "../../mocks/browser.mjs";
 import { mockEdidDocuments, mockUuidDocument, mockUuidDocuments } from "../../mocks/foundry.mjs";
 import { mockGlobalItemByEdid } from "../../mocks/ed4e.mjs";

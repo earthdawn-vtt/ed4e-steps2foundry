@@ -11,8 +11,41 @@
  * @property {{ freeAttributePoints: number }} karma - The computed leftover attribute points.
  */
 
-import { ATTRIBUTE_ABBREVIATION, ATTRIBUTE_MODIFIER_FROM_COST } from "../constants/constants.mjs";
 import { resolveItem } from "../resolvers/item-resolver.mjs";
+
+// region Translation tables SecondStep -> ed4e
+
+/** The 3-letter abbreviations of the attributes, in the order of the actor. */
+const ATTRIBUTE_ABBREVIATION = Object.freeze( [
+  "dex",
+  "str",
+  "tou",
+  "per",
+  "wil",
+  "cha",
+] );
+
+/**
+ * Translates a SecondStep attribute buildpoint/increase cost to the resulting attribute modifier.
+ * Mirrors ed4e's `legend.mjs` `attributePointsCost` array (cost-by-modifier), inverted to
+ * modifier-by-cost since that is the direction SecondStep's `Buildpoints`/`Increases` fields go.
+ * @satisfies {Readonly<Record<string, number>>}
+ */
+const ATTRIBUTE_MODIFIER_FROM_COST = Object.freeze( {
+  "-2": -2,
+  "-1": -1,
+  "0":  0,
+  "1":  1,
+  "2":  2,
+  "3":  3,
+  "5":  4,
+  "7":  5,
+  "9":  6,
+  "12": 7,
+  "15": 8,
+} );
+
+// endregion
 
 /**
  * The schema default base attribute value used when the namegiver cannot be resolved at all.

@@ -11,7 +11,7 @@
 
 import { splitCamelCase } from "../utils/string.mjs";
 import { resolveItem } from "../resolvers/item-resolver.mjs";
-import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES } from "../constants/constants.mjs";
+import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES } from "../config.mjs";
 
 /**
  * Builds a minimal path item data object to use as the last-resort fallback if the path cannot be resolved

@@ -1,4 +1,4 @@
-import { MODULE_ID } from "../constants/constants.mjs";
+import { MODULE_ID } from "../config.mjs";
 import { ensureImportMacro } from "../importers/import-macro.mjs";
 import * as logging from "../logging/logging.mjs";
 

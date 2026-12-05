@@ -2,7 +2,17 @@
  * @import * from "../_types.mjs";
  */
 
-import { PLACEHOLDER_SENTINELS } from "../constants/constants.mjs";
+/**
+ * Values of a Second Step export that stand for a property that does not exist.
+ * @type {readonly string[]}
+ */
+const PLACEHOLDER_SENTINELS = Object.freeze( [
+  "",
+  "-",
+  "&nbsp;",
+  "Empty",
+  "NotSelected",
+] );
 
 /**
  * Collapses all placeholder string to `null`. Anything else passes through unchanged.

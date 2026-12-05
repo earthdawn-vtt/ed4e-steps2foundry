@@ -2,13 +2,10 @@ import { describe, expect, it } from "vitest";
 import { mockLookupTable } from "../../mocks/browser.mjs";
 import { mockUuidDocument } from "../../mocks/foundry.mjs";
 import { adaptSkills } from "../../../module/adapters/skills.mjs";
-import {
-  MODULE_ID,
-  NORMALIZED_SECOND_STEP_SKILL_CATEGORIES,
-} from "../../../module/constants/constants.mjs";
+import { MODULE_ID } from "../../../module/config.mjs";
 import { idSource } from "../../helpers/factories.mjs";
 
-const CATEGORIES = NORMALIZED_SECOND_STEP_SKILL_CATEGORIES;
+const CATEGORIES = { artisan: "artisan", general: "general", knowledge: "knowledge" };
 
 function baseSkill( overrides = {} ) {
   return {

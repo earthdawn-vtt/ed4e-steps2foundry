@@ -5,7 +5,62 @@
 import { lowerCaseFirstLetter } from "../utils/string.mjs";
 import { normalizeEnumToken, normalizeSentinel } from "./normalizers.mjs";
 import { SecondStepFormatError } from "./errors.mjs";
-import { SECOND_STEP_ID_PREFIX, SECOND_STEP_THREAD_TO_EAE_TARGET } from "../constants/constants.mjs";
+
+// region Second Step vocabulary
+
+/**
+ * The unofficial sources of the Second Step character sheets.
+ * @type {readonly string[]}
+ */
+const SECOND_STEP_EXPORT_SOURCES_UNOFFICIAL = Object.freeze( [
+  "DaughteroftheForest",
+  "Infected",
+  "MistsofBetrayal",
+  "ED2",
+  "Sebastian",
+  "LarsGottlieb",
+  "InsaniacsItemImports",
+  "ChristopherWoldridge",
+  "BTL",
+  "SkunkD",
+  "JoelFowler",
+  "CoryGilman",
+  "StephenAtkins",
+  "Ranson",
+  "MatthewHoltz",
+  "TheKerrins",
+  "Westmarches",
+  "Manu",
+  "dariko74",
+  "Zirnike",
+  "Fable",
+] );
+
+/**
+ * A prefix for Second Step entity IDs. All official content IDs start with either "ED4" or have no suffix, since
+ * they are considered 'core'.
+ * @type {readonly string[]}
+ */
+const SECOND_STEP_ID_PREFIX = Object.freeze( [
+  "ED4",
+  ...SECOND_STEP_EXPORT_SOURCES_UNOFFICIAL,
+] );
+
+/**
+ * Maps Second Step thread targets to EAE actor change keys.
+ * @satisfies {Readonly<Record<string, string | null>>}
+ */
+const SECOND_STEP_THREAD_TO_EAE_TARGET = Object.freeze( {
+  "empty": null,
+  "phdef": "system.characteristics.defenses.physical.value",
+  "mydef": "system.characteristics.defenses.mystical.value",
+  "sodef": "system.characteristics.defenses.social.value",
+  "wndth": "system.characteristics.health.woundThreshold",
+  "myarm": "system.characteristics.armor.mystical.value",
+  "dur":   "system.durabilityBonus",
+} );
+
+// endregion
 
 
 // region Helper Functions

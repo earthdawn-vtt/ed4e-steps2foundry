@@ -1,7 +1,3 @@
-/**
- * @import * from "./constants/constants.mjs"
- */
-
 // region General Types
 
 /**
@@ -28,6 +24,26 @@
 /**
  * A two-letter code for a language following ISO 639.
  * @typedef {string} LanguageCode
+ */
+
+/**
+ * The 3-letter abbreviation of an attribute.
+ * @typedef {"dex"|"str"|"tou"|"per"|"wil"|"cha"} AttributeAbbreviation
+ */
+
+/**
+ * The tag that tells which source (book) a Second Step entity comes from, e.g. `"ED4"` or `"Manu"`.
+ * @typedef {string} SecondStepExportSourceTag
+ */
+
+/**
+ * A tier of a questor devotion.
+ * @typedef {"follower"|"adherent"|"exemplar"} QuestorDevotionTier
+ */
+
+/**
+ * The EAE actor change key a Second Step thread target maps to, or `null` for an empty thread.
+ * @typedef {string|null} MappedSecondStepThreadTarget
  */
 
 // endregion

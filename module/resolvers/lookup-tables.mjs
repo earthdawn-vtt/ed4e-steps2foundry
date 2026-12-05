@@ -9,7 +9,7 @@
  * A lookup table mapping a SecondStep ID (the full, unsplit `secondStepId`) to a {@link LookupTableEntry}.
  */
 
-import { MODULE_ID } from "../constants/constants.mjs";
+import { MODULE_ID } from "../config.mjs";
 import { warn } from "../logging/logging.mjs";
 
 /**

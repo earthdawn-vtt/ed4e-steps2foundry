@@ -15,14 +15,21 @@
  * @property {string} rest - What is left of the ID of the knack after the ID of the talent, not humanized.
  */
 
-import {
-  DEFAULT_IMAGES,
-  ED4E_SYSTEM_TYPES,
-  THREAD_WEAVING_DISCIPLINES,
-  THREAD_WEAVING_TALENT_ID,
-} from "../constants/constants.mjs";
+import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES } from "../config.mjs";
 import { splitCamelCase } from "../utils/string.mjs";
 import { resolveItem } from "../resolvers/item-resolver.mjs";
+
+// region Translation tables SecondStep -> ed4e
+
+/** The part of a thread weaving talent ID that comes before the name of the casting discipline. */
+const THREAD_WEAVING_TALENT_ID = "ThreadWeaving";
+
+/** The casting disciplines that have their own thread weaving talent and that knacks are named after. */
+const THREAD_WEAVING_DISCIPLINES = Object.freeze(
+  [ "Elementalism", "Illusionism", "Nethermancy", "Shamanism", "Wizardry" ],
+);
+
+// endregion
 
 /** A source tag embedded in the ID of a knack means that the ID of a spell is part of it. */
 const EMBEDDED_SOURCE_TAG = /ED4/;

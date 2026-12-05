@@ -2,7 +2,7 @@
  * @import * from "../_types.mjs"
  */
 
-import { MODULE_ID } from "../constants/constants.mjs";
+import { MODULE_ID } from "../config.mjs";
 import { buildReportHtml } from "./report-html.mjs";
 import { escapeHtml } from "../utils/string.mjs";
 

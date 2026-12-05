@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { adaptKnacks, splitKnackId } from "../../../module/adapters/knacks.mjs";
-import { MODULE_ID } from "../../../module/constants/constants.mjs";
+import { MODULE_ID } from "../../../module/config.mjs";
 import { adaptedTalent, idSource, parsedKnack } from "../../helpers/factories.mjs";
 import { mockResolvableItems } from "../../mocks/resolver.mjs";
 

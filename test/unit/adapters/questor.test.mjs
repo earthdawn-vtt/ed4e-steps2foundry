@@ -3,7 +3,7 @@ import { idSource } from "../../helpers/factories.mjs";
 import { mockLookupTable, mockLookupTables } from "../../mocks/browser.mjs";
 import { mockSettingsGetValue, mockUuidDocument, mockUuidDocuments } from "../../mocks/foundry.mjs";
 import { adaptQuestor } from "../../../module/adapters/questor.mjs";
-import { MODULE_ID } from "../../../module/constants/constants.mjs";
+import { MODULE_ID } from "../../../module/config.mjs";
 
 const QUESTOR_ITEM_TYPE = "questor";
 const DEVOTION_ITEM_TYPE = "devotion";

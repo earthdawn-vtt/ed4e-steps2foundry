@@ -1,4 +1,4 @@
-import { MODULE_ID } from "../constants/constants.mjs";
+import { MODULE_ID } from "../config.mjs";
 
 /**
  * Format a log message with prefix, timestamp, and level.

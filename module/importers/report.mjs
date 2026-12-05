@@ -2,7 +2,7 @@
  * @import { AdaptedCharacter, ImportReport } from "../_types.mjs";
  */
 
-import { MODULE_ID } from "../constants/constants.mjs";
+import { MODULE_ID } from "../config.mjs";
 
 /**
  * Builds a report summarizing an adapted character: how items were resolved, which need review, and which parts

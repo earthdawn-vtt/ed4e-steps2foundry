@@ -28,7 +28,26 @@
  */
 
 import { resolveItem } from "../resolvers/item-resolver.mjs";
-import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES, TALENT_CATEGORY_FROM_SECOND_STEP_TYPE } from "../constants/constants.mjs";
+import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES } from "../config.mjs";
+
+// region Translation tables SecondStep -> ed4e
+
+/**
+ * Translates a normalized SecondStep talent type to ed4e's `talentCategory` enum:
+ * - `pathTalent`/`pathGrantedTalent` → `"other"` (no dedicated group for path-related talents)
+ * - `effectRaisable` → `"other"` (no dedicated group for talents from Active Effects)
+ * @satisfies {Readonly<Record<string, string>>}
+ */
+const TALENT_CATEGORY_FROM_SECOND_STEP_TYPE = Object.freeze( {
+  discipline:        "discipline",
+  optional:          "optional",
+  free:              "free",
+  pathTalent:        "other",
+  pathGrantedTalent: "other",
+  effectRaisable:    "other",
+} );
+
+// endregion
 
 /**
  * Builds a minimal talent item data object to use as the last-resort fallback if the talent cannot be resolved

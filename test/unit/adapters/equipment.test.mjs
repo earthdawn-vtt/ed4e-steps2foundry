@@ -2,11 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { mockLookupTable, mockLookupTables } from "../../mocks/browser.mjs";
 import { mockUuidDocument, mockUuidDocuments } from "../../mocks/foundry.mjs";
 import { mockResolvableItems } from "../../mocks/resolver.mjs";
-import { adaptEquipment } from "../../../module/adapters/equipment.mjs";
-import {
-  MODULE_ID,
-  NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES,
-} from "../../../module/constants/constants.mjs";
+import { adaptEquipment, NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES } from "../../../module/adapters/equipment.mjs";
+import { MODULE_ID } from "../../../module/config.mjs";
 import { idSource, itemDocument } from "../../helpers/factories.mjs";
 
 const SECOND_STEP_TYPES = NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MODULE_ID } from "../../../module/constants/constants.mjs";
+import { MODULE_ID } from "../../../module/config.mjs";
 import { buildImportReport } from "../../../module/importers/report.mjs";
 
 function entry( {

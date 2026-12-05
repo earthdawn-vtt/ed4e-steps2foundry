@@ -10,12 +10,28 @@
  */
 
 import { resolveItem } from "../resolvers/item-resolver.mjs";
-import {
-  DEFAULT_IMAGES,
-  ED4E_SKILL_TYPES,
-  ED4E_SYSTEM_TYPES,
-  SKILL_TYPE_FROM_SECOND_STEP_CATEGORY
-} from "../constants/constants.mjs";
+import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES } from "../config.mjs";
+
+// region Translation tables SecondStep -> ed4e
+
+/** The skill types of ed4e. */
+const ED4E_SKILL_TYPES = Object.freeze( {
+  artisan:   "artisan",
+  general:   "general",
+  knowledge: "knowledge",
+} );
+
+/**
+ * Translates a normalized SecondStep skill category to the skill type in ed4e.
+ * @satisfies {Readonly<Record<string, string>>}
+ */
+const SKILL_TYPE_FROM_SECOND_STEP_CATEGORY = Object.freeze( {
+  artisan:   ED4E_SKILL_TYPES.artisan,
+  general:   ED4E_SKILL_TYPES.general,
+  knowledge: ED4E_SKILL_TYPES.knowledge,
+} );
+
+// endregion
 
 /**
  * Builds a minimal skill item data object to use as the last-resort fallback if the skill cannot be resolved
