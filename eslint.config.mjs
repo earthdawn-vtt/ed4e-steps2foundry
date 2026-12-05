@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
 import js from "@eslint/js";
@@ -6,6 +8,29 @@ import typedoc from "eslint-plugin-typedoc";
 import stylistic from "@stylistic/eslint-plugin";
 
 const sourceFiles = [ "**/*.{js,mjs}" ];
+
+/**
+ * Collects the names of every typedef and every export in a folder. The modules import typedefs with the
+ * `@import * from` form, which `jsdoc/no-undefined-types` does not follow, so the names are handed to it instead.
+ * @param {string} directory - The folder to scan, recursively.
+ * @returns {string[]} The names.
+ */
+function collectDocumentedNames( directory ) {
+  const names = [];
+  for ( const entry of readdirSync( directory, { withFileTypes: true } ) ) {
+    const path = join( directory, entry.name );
+    if ( entry.isDirectory() ) {
+      names.push( ...collectDocumentedNames( path ) );
+    } else if ( entry.name.endsWith( ".mjs" ) ) {
+      const source = readFileSync( path, "utf8" );
+      const pattern = /@typedef\s+(?:\{[^}]*\}\s*)?(\w+)|export\s+(?:async\s+)?(?:function|const|class)\s+(\w+)/g;
+      for ( const match of source.matchAll( pattern ) ) names.push( match[ 1 ] ?? match[ 2 ] );
+    }
+  }
+  return names;
+}
+
+const definedTypes = collectDocumentedNames( "module" );
 
 const foundryGlobals = {
   _del:     false,
@@ -74,7 +99,8 @@ const foundryGlobals = {
   Settings:               false,
   TextEditor:             false,
   Token:                  false,
-  Tour:                   false
+  Tour:                   false,
+  User:                   false
 };
 
 export default defineConfig( [ {
@@ -208,6 +234,11 @@ export default defineConfig( [ {
         MethodDefinition:        true
       }
     } ],
+
+    "jsdoc/check-param-names":   "error",
+    "jsdoc/check-types":         "error",
+    "jsdoc/no-undefined-types":  [ "error", { definedTypes } ],
+    "jsdoc/valid-types":         "error",
 
     // endregion
   },

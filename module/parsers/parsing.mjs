@@ -165,7 +165,7 @@ function mapAttributeToAbbreviation( attribute ) {
  * Every ID is prefixed with whichever book/source cataloged it, either the official content with "ED4E" or
  * a community source from `Options.Books`, e.g. "Panda" or "Manu".
  * @param {string} id The SecondStep ID to split.
- * @param {SecondStepIdPrefix[]} [sourceTokens] Candidate prefixes. Defaults to all available.
+ * @param {string[]} [sourceTokens] Candidate prefixes. Defaults to all available.
  * @returns {ParsedIdSource}
  */
 export function splitSourceId( id, sourceTokens ) {
