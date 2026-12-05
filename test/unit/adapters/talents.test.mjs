@@ -16,6 +16,20 @@ function baseTalent( overrides = {} ) {
   };
 }
 
+function sourceLink( secondStepId, atLevel ) {
+  return {
+    path:   "system.source.class",
+    target: { kinds: [ "discipline", "path" ], secondStepId },
+    ...( atLevel === undefined ? {} : { extra: { "system.source.atLevel": atLevel } } ),
+  };
+}
+
+const SPELL_LINK = {
+  path:    "system.matrix.spells",
+  target:  { kinds: [ "spell" ], secondStepId: "ED4WCatchSpell" },
+  asArray: true,
+};
+
 function mockTalentResolvable( secondStepId = "ED4TestTalent" ) {
   mockLookupTable( { [ secondStepId ]: { uuid: "Compendium.pack.talent.Item.123" } } );
   mockUuidDocument( { type: "talent", toObject: () => ( { name: "Talent", type: "talent", system: {} } ) } );
@@ -32,6 +46,7 @@ describe( "adaptTalents", () => {
     expect( adaptedTalent.resolved.data.system.talentCategory ).toBe( "discipline" );
     expect( adaptedTalent.sourceSecondStepId ).toBe( "ED4Wizard" );
     expect( adaptedTalent.atLevel ).toBe( 3 );
+    expect( adaptedTalent.links ).toEqual( [ sourceLink( "ED4Wizard", 3 ) ] );
   } );
 
   it( "leaves atLevel undefined when the source is not among the talent's listed disciplines (e.g. a namegiver)", async () => {
@@ -49,6 +64,7 @@ describe( "adaptTalents", () => {
     expect( adaptedTalent.sourceSecondStepId ).toBe( "ED4Windmaster" );
     expect( adaptedTalent.atLevel ).toBeUndefined();
     expect( adaptedTalent.isPathTalent ).toBe( true );
+    expect( adaptedTalent.links ).toEqual( [ sourceLink( "ED4Windmaster" ) ] );
     expect( adaptedTalent.resolved.data.system.talentCategory ).toBe( "other" );
   } );
 
@@ -63,6 +79,7 @@ describe( "adaptTalents", () => {
     const adaptedTalent = talents[ 0 ];
     expect( adaptedTalent.sourceSecondStepId ).toBeUndefined();
     expect( adaptedTalent.atLevel ).toBeUndefined();
+    expect( adaptedTalent.links ).toEqual( [] );
     expect( adaptedTalent.isPathTalent ).toBeFalsy();
     expect( adaptedTalent.resolved.data.system.talentCategory ).toBe( "other" );
   } );
@@ -82,6 +99,7 @@ describe( "adaptTalents", () => {
     const adaptedTalent = talents[ 0 ];
     expect( adaptedTalent.sourceSecondStepId ).toBe( "ED4Windmaster" );
     expect( adaptedTalent.atLevel ).toBe( 4 );
+    expect( adaptedTalent.links ).toEqual( [ sourceLink( "ED4Windmaster", 4 ) ] );
     expect( adaptedTalent.isPathTalent ).toBe( false );
     expect( adaptedTalent.resolved.data.system.talentCategory ).toBe( "other" );
   } );
@@ -99,6 +117,7 @@ describe( "adaptTalents", () => {
     const adaptedTalent = talents[ 0 ];
     expect( adaptedTalent.sourceSecondStepId ).toBeUndefined();
     expect( adaptedTalent.atLevel ).toBeUndefined();
+    expect( adaptedTalent.links ).toEqual( [] );
     expect( adaptedTalent.resolved.data.system.talentCategory ).toBe( "other" );
   } );
 
@@ -124,20 +143,35 @@ describe( "adaptTalents", () => {
 
   describe( "matrices", () => {
 
-    it( "carries the Second Step ID of the attuned spell", async () => {
+    it( "links the talent to the attuned spell", async () => {
+      mockTalentResolvable( "ED4StandardMatrix" );
+      const { talents } = await adaptTalents( [
+        baseTalent( {
+          id:            idSource( "ED4StandardMatrix" ),
+          source:        undefined,
+          disciplineIds: [],
+          circles:       [],
+          spell:         idSource( "ED4WCatchSpell" ),
+        } ),
+      ] );
+
+      expect( talents[ 0 ].links ).toEqual( [ SPELL_LINK ] );
+    } );
+
+    it( "has no link to a spell for a talent that has none", async () => {
+      mockTalentResolvable();
+      const { talents } = await adaptTalents( [ baseTalent( { spell: null } ) ] );
+
+      expect( talents[ 0 ].links ).toEqual( [ sourceLink( "ED4Wizard", 3 ) ] );
+    } );
+
+    it( "has the link to the source first and the link to the spell second if it has both", async () => {
       mockTalentResolvable( "ED4StandardMatrix" );
       const { talents } = await adaptTalents( [
         baseTalent( { id: idSource( "ED4StandardMatrix" ), spell: idSource( "ED4WCatchSpell" ) } ),
       ] );
 
-      expect( talents[ 0 ].matrixSpellSecondStepId ).toBe( "ED4WCatchSpell" );
-    } );
-
-    it( "has no attuned spell for a talent that has none", async () => {
-      mockTalentResolvable();
-      const { talents } = await adaptTalents( [ baseTalent( { spell: null } ) ] );
-
-      expect( talents[ 0 ].matrixSpellSecondStepId ).toBeUndefined();
+      expect( talents[ 0 ].links ).toEqual( [ sourceLink( "ED4Wizard", 3 ), SPELL_LINK ] );
     } );
 
     it( "tells which matrix a grant is for", async () => {

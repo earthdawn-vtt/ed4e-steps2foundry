@@ -1,292 +1,172 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  linkMatrixSpells,
-  linkPathDisciplines,
-  linkQuestorDevotion,
-  linkTalentSources,
-  mergeLinkUpdates,
-} from "../../../module/adapters/linking.mjs";
+import { resolveLinks } from "../../../module/adapters/linking.mjs";
+import { resolvedItem } from "../../helpers/factories.mjs";
 
-function adaptedTalent( overrides = {} ) {
-  return {
-    sourceSecondStepId: "ED4Wizard",
-    atLevel:            3,
-    isPathTalent:       false,
-    ...overrides,
-  };
-}
-
-function adaptedPath( overrides = {} ) {
-  return {
-    linkedSecondStepId: "ED4Wizard",
-    ...overrides,
-  };
-}
-
-describe( "linkTalentSources", () => {
-
-  it( "patches system.source.class and atLevel for a discipline-sourced talent", () => {
-    const embeddedTalents = [ { id: "talent1", adapted: adaptedTalent() } ];
-    const sourceableItems = [ { id: "discipline1", secondStepId: "ED4Wizard" } ];
-
-    const { talentUpdates, pathUpdates } = linkTalentSources( embeddedTalents, sourceableItems );
-
-    expect( talentUpdates ).toEqual( [ {
-      itemId:     "talent1",
-      updateData: { "system.source.class": "discipline1", "system.source.atLevel": 3 },
-    } ] );
-    expect( pathUpdates ).toHaveLength( 0 );
-  } );
-
-  it( "omits system.source.atLevel when the adapted talent has no atLevel", () => {
-    const embeddedTalents = [ { id: "talent1", adapted: adaptedTalent( { atLevel: undefined } ) } ];
-    const sourceableItems = [ { id: "discipline1", secondStepId: "ED4Wizard" } ];
-
-    const { talentUpdates } = linkTalentSources( embeddedTalents, sourceableItems );
-
-    expect( talentUpdates[ 0 ].updateData ).toEqual( { "system.source.class": "discipline1" } );
-  } );
-
-  it( "links a path talent to its path and sets system.pathTalentId on the path", () => {
-    const embeddedTalents = [ { id:      "talent1", adapted: adaptedTalent( {
-      sourceSecondStepId: "ED4Windmaster", atLevel: undefined, isPathTalent: true,
-    } ) } ];
-    const sourceableItems = [ { id: "path1", secondStepId: "ED4Windmaster" } ];
-
-    const { talentUpdates, pathUpdates } = linkTalentSources( embeddedTalents, sourceableItems );
-
-    expect( talentUpdates[ 0 ] ).toEqual( {
-      itemId:     "talent1",
-      updateData: { "system.source.class": "path1" },
-    } );
-    expect( pathUpdates ).toEqual( [ {
-      itemId:     "path1",
-      updateData: { "system.pathTalentId": "talent1" },
-    } ] );
-  } );
-
-  it( "links a pathGrantedTalent to its path without producing a pathUpdate", () => {
-    const embeddedTalents = [ { id:      "talent1", adapted: adaptedTalent( {
-      sourceSecondStepId: "ED4Windmaster", atLevel: 4, isPathTalent: false,
-    } ) } ];
-    const sourceableItems = [ { id: "path1", secondStepId: "ED4Windmaster" } ];
-
-    const { talentUpdates, pathUpdates } = linkTalentSources( embeddedTalents, sourceableItems );
-
-    expect( talentUpdates[ 0 ].updateData ).toEqual( { "system.source.class": "path1", "system.source.atLevel": 4 } );
-    expect( pathUpdates ).toHaveLength( 0 );
-  } );
-
-  it( "leaves talents with no resolvable source untouched (namegiver/effectRaisable)", () => {
-    const embeddedTalents = [ { id: "talent1", adapted: adaptedTalent( { sourceSecondStepId: undefined } ) } ];
-
-    const { talentUpdates, pathUpdates } = linkTalentSources( embeddedTalents, [] );
-
-    expect( talentUpdates ).toHaveLength( 0 );
-    expect( pathUpdates ).toHaveLength( 0 );
-  } );
-
-  it( "warns and skips a talent whose source has no matching embedded item", () => {
-    const warnSpy = vi.spyOn( console, "warn" ).mockImplementation( () => {} );
-    const embeddedTalents = [
-      { id: "talent1", adapted: adaptedTalent( { sourceSecondStepId: "ED4Unknown" } ) }
-    ];
-
-    const { talentUpdates, pathUpdates } = linkTalentSources(
-      embeddedTalents,
-      [],
-    );
-
-    expect( talentUpdates ).toHaveLength( 0 );
-    expect( pathUpdates ).toHaveLength( 0 );
-    expect( warnSpy ).toHaveBeenCalledOnce();
-    warnSpy.mockRestore();
-  } );
-
+const embedded = ( id, kind, secondStepId, links ) => ( {
+  id,
+  entry: { kind, resolved: resolvedItem( secondStepId, kind ), ...( links ? { links } : {} ) },
 } );
 
-describe( "linkQuestorDevotion", () => {
-  it( "links the questor to the given questor devotion id", () => {
-    const update = linkQuestorDevotion( "questor1", "devotion1" );
+const link = ( path, kinds, secondStepId, options = {} ) => ( { path, target: { kinds, secondStepId }, ...options } );
 
-    expect( update ).toEqual( {
-      itemId:     "questor1",
-      updateData: { "system.questorDevotionId": "devotion1" },
-    } );
-  } );
-} );
+describe( "resolveLinks", () => {
 
-describe( "linkPathDisciplines", () => {
-
-  const discipline = ( id, secondStepId ) => ( { id, secondStepId } );
-  const embeddedPath = ( id, linkedSecondStepId ) => ( { id, adapted: adaptedPath( { linkedSecondStepId } ) } );
-
-  it( "links a path to the embedded discipline it belongs to", () => {
-    const updates = linkPathDisciplines(
-      [ embeddedPath( "path1", "ED4Wizard" ) ],
-      [ discipline( "disc1", "ED4Wizard" ), discipline( "disc2", "ED4Elementalist" ) ],
-    );
-
-    expect( updates ).toEqual( [
-      { itemId: "path1", updateData: { "system.sourceDisciplineId": "disc1" } },
+  it( "writes the ID of the target into the update key of the owner", () => {
+    const updates = resolveLinks( [
+      embedded( "disc1", "discipline", "ED4Wizard" ),
+      embedded( "path1", "path", "ED4Windmaster", [ link( "system.sourceDisciplineId", [ "discipline" ], "ED4Wizard" ) ] ),
     ] );
+
+    expect( updates ).toEqual( [ { itemId: "path1", updateData: { "system.sourceDisciplineId": "disc1" } } ] );
   } );
 
-  it( "links every path to its own discipline", () => {
-    const updates = linkPathDisciplines(
-      [ embeddedPath( "path1", "ED4Wizard" ), embeddedPath( "path2", "ED4Elementalist" ) ],
-      [ discipline( "disc1", "ED4Wizard" ), discipline( "disc2", "ED4Elementalist" ) ],
-    );
-
-    expect( updates ).toEqual( [
-      { itemId: "path1", updateData: { "system.sourceDisciplineId": "disc1" } },
-      { itemId: "path2", updateData: { "system.sourceDisciplineId": "disc2" } },
+  it( "writes an array for a set-valued field", () => {
+    const updates = resolveLinks( [
+      embedded( "spell1", "spell", "ED4WCatchSpell" ),
+      embedded( "talent1", "talent", "ED4StandardMatrix", [
+        link( "system.matrix.spells", [ "spell" ], "ED4WCatchSpell", { asArray: true } ),
+      ] ),
     ] );
-  } );
-
-  it( "skips a path whose discipline is not embedded and warns about it", () => {
-    const warn = vi.spyOn( console, "warn" ).mockImplementation( () => {} );
-    const updates = linkPathDisciplines(
-      [ embeddedPath( "path1", "ED4Missing" ), embeddedPath( "path2", "ED4Wizard" ) ],
-      [ discipline( "disc1", "ED4Wizard" ) ],
-    );
-
-    expect( updates ).toEqual( [
-      { itemId: "path2", updateData: { "system.sourceDisciplineId": "disc1" } },
-    ] );
-    expect( warn ).toHaveBeenCalledOnce();
-    warn.mockRestore();
-  } );
-
-  it( "returns no updates if there are no paths", () => {
-    expect( linkPathDisciplines( [], [ discipline( "disc1", "ED4Wizard" ) ] ) ).toEqual( [] );
-  } );
-
-} );
-
-describe( "linkMatrixSpells", () => {
-
-  const spell = ( id, secondStepId ) => ( { id, secondStepId } );
-  const matrix = ( id, matrixSpellSecondStepId ) => ( { id, matrixSpellSecondStepId } );
-
-  it( "attunes the spell to the matrix", () => {
-    const updates = linkMatrixSpells(
-      [ matrix( "talent1", "ED4WCatchSpell" ) ],
-      [ spell( "spell1", "ED4WCatchSpell" ) ],
-    );
 
     expect( updates ).toEqual( [ { itemId: "talent1", updateData: { "system.matrix.spells": [ "spell1" ] } } ] );
   } );
 
-  it( "attunes the right spell to every matrix", () => {
-    const updates = linkMatrixSpells(
-      [ matrix( "talent1", "ED4WCatchSpell" ), matrix( "item1", "ED4ECloudSummon" ) ],
-      [ spell( "spell1", "ED4WCatchSpell" ), spell( "spell2", "ED4ECloudSummon" ) ],
-    );
-
-    expect( updates ).toEqual( [
-      { itemId: "talent1", updateData: { "system.matrix.spells": [ "spell1" ] } },
-      { itemId: "item1", updateData: { "system.matrix.spells": [ "spell2" ] } },
+  it( "writes the extra data together with the link", () => {
+    const updates = resolveLinks( [
+      embedded( "disc1", "discipline", "ED4Wizard" ),
+      embedded( "talent1", "talent", "ED4AstralSight", [
+        link( "system.source.class", [ "discipline", "path" ], "ED4Wizard", { extra: { "system.source.atLevel": 2 } } ),
+      ] ),
     ] );
+
+    expect( updates[ 0 ].updateData ).toEqual( { "system.source.class": "disc1", "system.source.atLevel": 2 } );
   } );
 
-  it( "attunes the same spell to several matrices", () => {
-    const updates = linkMatrixSpells(
-      [ matrix( "talent1", "ED4WCatchSpell" ), matrix( "talent2", "ED4WCatchSpell" ) ],
-      [ spell( "spell1", "ED4WCatchSpell" ) ],
-    );
+  it( "tries the kinds of the target in the given order", () => {
+    const updates = resolveLinks( [
+      embedded( "path1", "path", "ED4Same" ),
+      embedded( "disc1", "discipline", "ED4Same" ),
+      embedded( "talent1", "talent", "ED4Talent", [ link( "system.source.class", [ "discipline", "path" ], "ED4Same" ) ] ),
+    ] );
 
-    expect( updates.map( update => update.itemId ) ).toEqual( [ "talent1", "talent2" ] );
-    expect( updates.every( update => update.updateData[ "system.matrix.spells" ][ 0 ] === "spell1" ) ).toBe( true );
+    expect( updates[ 0 ].updateData[ "system.source.class" ] ).toBe( "disc1" );
   } );
 
-  it( "does not create an update for a matrix without a spell", () => {
-    expect( linkMatrixSpells( [ matrix( "talent1", undefined ) ], [ spell( "spell1", "ED4WCatchSpell" ) ] ) )
-      .toEqual( [] );
+  it( "falls back to a later kind if the first has no match", () => {
+    const updates = resolveLinks( [
+      embedded( "path1", "path", "ED4Windmaster" ),
+      embedded( "talent1", "talent", "ED4Talent", [ link( "system.source.class", [ "discipline", "path" ], "ED4Windmaster" ) ] ),
+    ] );
+
+    expect( updates[ 0 ].updateData[ "system.source.class" ] ).toBe( "path1" );
   } );
 
-  it( "skips a matrix whose spell is not embedded, and warns about both IDs", () => {
+  it( "tells items apart by kind if they share a Second Step ID", () => {
+    const updates = resolveLinks( [
+      embedded( "questor1", "questor", "ED4Mynbruje", [ link( "system.questorDevotionId", [ "questorDevotion" ], "ED4Mynbruje" ) ] ),
+      embedded( "devotion1", "questorDevotion", "ED4Mynbruje" ),
+    ] );
+
+    expect( updates ).toEqual( [ { itemId: "questor1", updateData: { "system.questorDevotionId": "devotion1" } } ] );
+  } );
+
+  it( "uses the first item if several have the same kind and Second Step ID", () => {
+    const updates = resolveLinks( [
+      embedded( "spell1", "spell", "ED4WCatchSpell" ),
+      embedded( "spell2", "spell", "ED4WCatchSpell" ),
+      embedded( "talent1", "talent", "ED4StandardMatrix", [ link( "system.matrix.spells", [ "spell" ], "ED4WCatchSpell", { asArray: true } ) ] ),
+    ] );
+
+    expect( updates[ 0 ].updateData[ "system.matrix.spells" ] ).toEqual( [ "spell1" ] );
+  } );
+
+  it( "puts several links of one owner into one update", () => {
+    const updates = resolveLinks( [
+      embedded( "disc1", "discipline", "ED4Wizard" ),
+      embedded( "talent1", "talent", "ED4Talent" ),
+      embedded( "path1", "path", "ED4Windmaster", [
+        link( "system.sourceDisciplineId", [ "discipline" ], "ED4Wizard" ),
+        link( "system.pathTalentId", [ "talent" ], "ED4Talent" ),
+      ] ),
+    ] );
+
+    expect( updates ).toEqual( [ {
+      itemId:     "path1",
+      updateData: { "system.sourceDisciplineId": "disc1", "system.pathTalentId": "talent1" },
+    } ] );
+  } );
+
+  it( "lets the later link win if two links write the same key", () => {
+    const updates = resolveLinks( [
+      embedded( "a", "spell", "ED4A" ),
+      embedded( "b", "spell", "ED4B" ),
+      embedded( "talent1", "talent", "ED4Talent", [
+        link( "system.matrix.spells", [ "spell" ], "ED4A" ),
+        link( "system.matrix.spells", [ "spell" ], "ED4B" ),
+      ] ),
+    ] );
+
+    expect( updates[ 0 ].updateData[ "system.matrix.spells" ] ).toBe( "b" );
+  } );
+
+  it( "skips a link whose target does not exist, together with its extra data, and warns", () => {
     const warn = vi.spyOn( console, "warn" ).mockImplementation( () => {} );
 
-    const updates = linkMatrixSpells(
-      [ matrix( "talent1", "ED4Missing" ), matrix( "talent2", "ED4WCatchSpell" ) ],
-      [ spell( "spell1", "ED4WCatchSpell" ) ],
-    );
+    const updates = resolveLinks( [
+      embedded( "talent1", "talent", "ED4Talent", [
+        link( "system.source.class", [ "discipline" ], "ED4Missing", { extra: { "system.source.atLevel": 3 } } ),
+      ] ),
+    ] );
 
-    expect( updates ).toEqual( [ { itemId: "talent2", updateData: { "system.matrix.spells": [ "spell1" ] } } ] );
+    expect( updates ).toEqual( [] );
     expect( warn ).toHaveBeenCalledTimes( 1 );
     expect( warn.mock.calls[ 0 ][ 0 ] ).toContain( "talent1" );
     expect( warn.mock.calls[ 0 ][ 0 ] ).toContain( "ED4Missing" );
+    expect( warn.mock.calls[ 0 ][ 0 ] ).toContain( "system.source.class" );
   } );
 
-  it( "returns no updates if there are no matrices", () => {
-    expect( linkMatrixSpells( [], [ spell( "spell1", "ED4WCatchSpell" ) ] ) ).toEqual( [] );
-  } );
+  it( "keeps the links that work if another link of the same owner is broken", () => {
+    vi.spyOn( console, "warn" ).mockImplementation( () => {} );
 
-  it( "does not change the data it was given", () => {
-    const matrices = [ matrix( "talent1", "ED4WCatchSpell" ) ];
-    const spells = [ spell( "spell1", "ED4WCatchSpell" ) ];
-    const snapshot = structuredClone( { matrices, spells } );
-
-    linkMatrixSpells( matrices, spells );
-
-    expect( { matrices, spells } ).toEqual( snapshot );
-  } );
-
-} );
-
-describe( "mergeLinkUpdates", () => {
-
-  it( "merges the updates of the same item into one", () => {
-    const merged = mergeLinkUpdates( [
-      { itemId: "path1", updateData: { "system.pathTalentId": "talent1" } },
-      { itemId: "path1", updateData: { "system.sourceDisciplineId": "disc1" } },
+    const updates = resolveLinks( [
+      embedded( "disc1", "discipline", "ED4Wizard" ),
+      embedded( "path1", "path", "ED4Windmaster", [
+        link( "system.sourceDisciplineId", [ "discipline" ], "ED4Wizard" ),
+        link( "system.pathTalentId", [ "talent" ], "ED4Missing" ),
+      ] ),
     ] );
 
-    expect( merged ).toEqual( [
-      {
-        itemId:     "path1",
-        updateData: { "system.pathTalentId": "talent1", "system.sourceDisciplineId": "disc1" },
-      },
-    ] );
+    expect( updates ).toEqual( [ { itemId: "path1", updateData: { "system.sourceDisciplineId": "disc1" } } ] );
   } );
 
-  it( "keeps the updates of different items separate, in the order they first appear", () => {
-    const merged = mergeLinkUpdates( [
-      { itemId: "path2", updateData: { "system.a": 1 } },
-      { itemId: "path1", updateData: { "system.b": 2 } },
-      { itemId: "path2", updateData: { "system.c": 3 } },
-    ] );
-
-    expect( merged ).toEqual( [
-      { itemId: "path2", updateData: { "system.a": 1, "system.c": 3 } },
-      { itemId: "path1", updateData: { "system.b": 2 } },
-    ] );
+  it( "creates no update for items without links", () => {
+    expect( resolveLinks( [ embedded( "a", "skill", "ED4Accounting" ), embedded( "b", "spell", "ED4X", [] ) ] ) ).toEqual( [] );
   } );
 
-  it( "lets a later value win if two updates set the same key", () => {
-    const merged = mergeLinkUpdates( [
-      { itemId: "path1", updateData: { "system.level": 1 } },
-      { itemId: "path1", updateData: { "system.level": 2 } },
+  it( "returns updates in the order of the entries", () => {
+    const updates = resolveLinks( [
+      embedded( "disc1", "discipline", "ED4Wizard" ),
+      embedded( "talent2", "talent", "ED4Two", [ link( "system.source.class", [ "discipline" ], "ED4Wizard" ) ] ),
+      embedded( "talent1", "talent", "ED4One", [ link( "system.source.class", [ "discipline" ], "ED4Wizard" ) ] ),
     ] );
 
-    expect( merged[ 0 ].updateData[ "system.level" ] ).toBe( 2 );
+    expect( updates.map( update => update.itemId ) ).toEqual( [ "talent2", "talent1" ] );
   } );
 
-  it( "does not change the updates it was given", () => {
-    const updates = [
-      { itemId: "path1", updateData: { "system.a": 1 } },
-      { itemId: "path1", updateData: { "system.b": 2 } },
+  it( "returns nothing if there are no items", () => {
+    expect( resolveLinks( [] ) ).toEqual( [] );
+  } );
+
+  it( "does not change the items it was given", () => {
+    const input = [
+      embedded( "disc1", "discipline", "ED4Wizard" ),
+      embedded( "talent1", "talent", "ED4Talent", [ link( "system.source.class", [ "discipline" ], "ED4Wizard", { extra: { a: 1 } } ) ] ),
     ];
-    const snapshot = structuredClone( updates );
+    const snapshot = structuredClone( input );
 
-    mergeLinkUpdates( updates );
+    resolveLinks( input );
 
-    expect( updates ).toEqual( snapshot );
-  } );
-
-  it( "returns an empty list if there are no updates", () => {
-    expect( mergeLinkUpdates( [] ) ).toEqual( [] );
+    expect( input ).toEqual( snapshot );
   } );
 
 } );

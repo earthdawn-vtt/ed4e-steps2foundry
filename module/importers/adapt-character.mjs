@@ -37,7 +37,7 @@ export async function adaptCharacter( parsed ) {
   ] = await Promise.all( [
     adaptAttributes( parsed.namegiver, parsed.attributes, parsed.meta.attributePoints ),
     adaptDisciplines( parsed.disciplines ),
-    adaptPaths( parsed.paths ),
+    talentsPromise.then( ( { talents } ) => adaptPaths( parsed.paths, talents ) ),
     parsed.questor ? adaptQuestor( parsed.questor ) : null,
     talentsPromise,
     talentsPromise.then( ( { talents } ) => adaptKnacks( parsed.knacks, talents ) ),

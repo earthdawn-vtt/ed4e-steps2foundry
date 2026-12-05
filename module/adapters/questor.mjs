@@ -1,5 +1,5 @@
 /**
- * @import { ParsedQuestor } from "../_types.mjs";
+ * @import { ItemLink, ParsedQuestor } from "../_types.mjs";
  * @import { ResolvedItem } from "../resolvers/item-resolver.mjs";
  */
 
@@ -7,6 +7,7 @@
  * @typedef AdaptedQuestor
  * @property {ResolvedItem} resolved - The resolved questor item, with `system.level` applied.
  * @property {string} secondStepId - The SecondStep ID (the passion/doctrine) this questor was resolved from.
+ * @property {ItemLink[]} links - The link to the devotion of the questor.
  */
 
 /**
@@ -86,7 +87,14 @@ export async function adaptQuestor( questor ) {
   resolvedDevotion.data.system.level = questor.rank;
 
   return {
-    questor:  { resolved: resolvedQuestor, secondStepId: questor.passionId.secondStepId, },
+    questor:  {
+      resolved:     resolvedQuestor,
+      secondStepId: questor.passionId.secondStepId,
+      links:        [ {
+        path:   "system.questorDevotionId",
+        target: { kinds: [ "questorDevotion" ], secondStepId: questor.passionId.secondStepId },
+      } ],
+    },
     devotion: { resolved: resolvedDevotion, secondStepId: questor.passionId.secondStepId, },
   };
 }

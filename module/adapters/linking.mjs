@@ -1,189 +1,62 @@
 /**
- * @import { AdaptedTalent } from "./talents.mjs";
- * @import { AdaptedPath } from "./paths.mjs";
+ * @import { ItemEntry } from "../_types.mjs";
  */
 
 /**
- * @typedef SourceableEmbeddedItem
- * @property {string} id - The real Foundry ID of the embedded item (a class) on the actor.
- * @property {string} secondStepId - The SecondStep ID this item was resolved from.
- */
-
-/**
- * @typedef EmbeddedTalent
- * @property {string} id - The real Foundry ID of the embedded item on the actor.
- * @property {AdaptedTalent} adapted - The adapted talent data this embedded item was created from.
- */
-
-/**
- * @typedef TalentSourceUpdate
- * @property {string} itemId - The real Foundry ID of the embedded talent item to patch.
- * @property {object} updateData - The update payload, setting `system.source.class`/`system.source.atLevel`.
- */
-
-/**
- * @typedef ClassAbilityLinkUpdate
- * @property {string} itemId - The real Foundry ID of the embedded class item (path, questor) to patch.
- * @property {object} updateData - The update payload, setting `system.pathTalentId`/`system.questorDevotionId`.
- */
-
-/**
- * @typedef EmbeddedPath
- * @property {string} id - The real Foundry ID of the embedded item on the actor.
- * @property {AdaptedPath} adapted - The adapted path data this embedded item was created from.
- */
-
-/**
- * @typedef EmbeddedMatrix
- * @property {string} id - The ID of the embedded talent or equipment that is a matrix.
- * @property {string|undefined} matrixSpellSecondStepId - The Second Step ID of the spell attuned to it.
+ * @typedef LinkUpdate
+ * @property {string} itemId - The ID of the item to update.
+ * @property {Record<string, unknown>} updateData - Flat update data, e.g. `{ "system.source.class": "abc" }`.
  */
 
 import { warn } from "../logging/logging.mjs";
 
 /**
- * Links every embedded talent that has a resolvable `sourceSecondStepId` to the real Foundry ID of its embedded
- * source item (a discipline or path), and, for path talents, links the path item back to the talent via
- * `system.pathTalentId`.
- *
- * Talents with `sourceSecondStepId === undefined` (like from namegivers or effects) are left untouched, since there is
- * no `source` for them right now.
- * @param {EmbeddedTalent[]} embeddedTalents - The talents already embedded in the actor, paired with the adapted data
- * they were created from.
- * @param {SourceableEmbeddedItem[]} sourceableItems - The classes already embedded in the actor that talents may be
- * sourced from.
- * @returns {{ talentUpdates: TalentSourceUpdate[], pathUpdates: ClassAbilityLinkUpdate[] }} The update payloads to apply
- * via `updateEmbeddedDocuments`, separated by the item type they target.
+ * Builds the lookup from kind and Second Step ID to the real ID of the item. The first item wins.
+ * @param {{ id: string, entry: ItemEntry }[]} embedded - Every created item with its entry.
+ * @returns {Map<string, string>} The IDs, keyed by `kind` and Second Step ID.
  */
-export function linkTalentSources( embeddedTalents, sourceableItems ) {
-  const sourceItemIdBySecondStepId = new Map(
-    sourceableItems.map( item => [ item.secondStepId, item.id ] )
-  );
-
-  const talentUpdates = [];
-  const pathUpdates = [];
-
-  for ( const { id, adapted } of embeddedTalents ) {
-    if ( adapted?.sourceSecondStepId === undefined ) continue;
-
-    const sourceItemId = sourceItemIdBySecondStepId.get( adapted.sourceSecondStepId );
-    if ( !sourceItemId ) {
-      warn(
-        `Could not link talent (embedded id "${ id }") to its source "${ adapted.sourceSecondStepId }": no matching embedded item found.`,
-      );
-      continue;
-    }
-
-    const sourceUpdateData = { "system.source.class": sourceItemId };
-    if ( adapted.atLevel !== undefined ) sourceUpdateData[ "system.source.atLevel" ] = adapted.atLevel;
-
-    talentUpdates.push( { itemId: id, updateData: sourceUpdateData } );
-
-    if ( adapted.isPathTalent ) {
-      pathUpdates.push( {
-        itemId:     sourceItemId,
-        updateData: { "system.pathTalentId": id },
-      } );
-    }
+function buildIdLookup( embedded ) {
+  const lookup = new Map();
+  for ( const { id, entry } of embedded ) {
+    const key = JSON.stringify( [ entry.kind, entry.resolved.secondStepId ] );
+    if ( !lookup.has( key ) ) lookup.set( key, id );
   }
-
-  return { talentUpdates, pathUpdates };
+  return lookup;
 }
 
 /**
- * Links an embedded questor item to its embedded questor devotion via `system.questorDevotionId`. Unlike
- * {@link linkTalentSources}, this requires no lookup: the questor adapter synthesizes the questor devotion
- * unconditionally, since SecondStep never exports it on its own. So the orchestrator already knows its embedded ID
- * directly from zipping the creation result, like with path talents.
- * @param {string} questorItemId - The real Foundry ID of the embedded questor item.
- * @param {string} questorDevotionItemId - The real Foundry ID of the embedded questor devotion item.
- * @returns {ClassAbilityLinkUpdate} The update payload to apply via `updateEmbeddedDocuments`.
+ * Turns the link descriptions of the created items into updates, now that every item has its real ID.
+ * @param {{ id: string, entry: ItemEntry }[]} embedded - Every created item with its entry, in the order of the entries.
+ * @returns {LinkUpdate[]} At most one update per item, in the order of the entries.
  */
-export function linkQuestorDevotion( questorItemId, questorDevotionItemId ) {
-  return { itemId: questorItemId, updateData: { "system.questorDevotionId": questorDevotionItemId } };
-}
-
-/**
- * Links every embedded path that has a resolvable `linkedSecondStepId` to the real Foundry ID of its embedded
- * discipline item.
- *
- * Paths with `linkedSecondStepId === undefined` (like from namegivers or effects) are left untouched, since there is
- * no `source` for them right now.
- * @param {EmbeddedPath[]} embeddedPaths - The paths already embedded in the actor, paired with the adapted data
- * they were created from.
- * @param {SourceableEmbeddedItem[]} disciplineItems - The disciplines already embedded in the actor that paths may be
- * sourced from.
- * @returns {ClassAbilityLinkUpdate[]} The update payloads to apply via `updateEmbeddedDocuments`.
- */
-export function linkPathDisciplines( embeddedPaths, disciplineItems ) {
-  const sourceItemIdBySecondStepId = new Map(
-    disciplineItems.map( item => [ item.secondStepId, item.id ] )
-  );
-
+export function resolveLinks( embedded ) {
+  const lookup = buildIdLookup( embedded );
   const updates = [];
 
-  for ( const { id, adapted } of embeddedPaths ) {
-    if ( adapted?.linkedSecondStepId === undefined ) continue;
+  for ( const { id, entry } of embedded ) {
+    const updateData = {};
+    let linked = false;
 
-    const disciplineItemId = sourceItemIdBySecondStepId.get( adapted.linkedSecondStepId );
-    if ( !disciplineItemId ) {
-      warn(
-        `Could not link path (embedded id "${ id }") to its source "${ adapted.linkedSecondStepId }": no matching embedded item found.`
-      );
-      continue;
+    for ( const link of entry.links ?? [] ) {
+      const { kinds, secondStepId } = link.target;
+      const targetId = kinds
+        .map( kind => lookup.get( JSON.stringify( [ kind, secondStepId ] ) ) )
+        .find( found => found !== undefined );
+
+      if ( targetId === undefined ) {
+        warn(
+          `Could not link item "${ id }" at "${ link.path }" to "${ secondStepId }" (${ kinds.join( ", " ) }): no matching created item found.`,
+        );
+        continue;
+      }
+
+      updateData[ link.path ] = link.asArray ? [ targetId ] : targetId;
+      Object.assign( updateData, link.extra );
+      linked = true;
     }
 
-    const sourceUpdateData = { "system.sourceDisciplineId": disciplineItemId };
-
-    updates.push( { itemId: id, updateData: sourceUpdateData } );
+    if ( linked ) updates.push( { itemId: id, updateData } );
   }
 
   return updates;
-}
-
-/**
- * Links every embedded matrix to its attuned embedded spell via `system.matrix.spells`. Matrices without a spell get
- * no update. A spell that is not embedded produces a warning, and that matrix is skipped.
- * @param {EmbeddedMatrix[]} embeddedMatrices - The embedded talents and equipment that are matrices.
- * @param {SourceableEmbeddedItem[]} embeddedSpells - The embedded spells, as `{ id, secondStepId }`.
- * @returns {ClassAbilityLinkUpdate[]} The update payloads to apply via `updateEmbeddedDocuments`.
- */
-export function linkMatrixSpells( embeddedMatrices, embeddedSpells ) {
-  const spellIdBySecondStepId = new Map(
-    embeddedSpells.map( spell => [ spell.secondStepId, spell.id ] )
-  );
-
-  const updates = [];
-
-  for ( const { id, matrixSpellSecondStepId } of embeddedMatrices ) {
-    if ( matrixSpellSecondStepId === undefined ) continue;
-
-    const spellId = spellIdBySecondStepId.get( matrixSpellSecondStepId );
-    if ( !spellId ) {
-      warn(
-        `Could not link matrix (embedded id "${ id }") to its spell "${ matrixSpellSecondStepId }": no matching embedded spell found.`
-      );
-      continue;
-    }
-
-    updates.push( { itemId: id, updateData: { "system.matrix.spells": [ spellId ] } } );
-  }
-
-  return updates;
-}
-
-/**
- * Merge update payloads that share an {@link ClassAbilityLinkUpdate#itemId}.
- * @param {ClassAbilityLinkUpdate[]} updates The updates to merge. Does not get modified.
- * @returns {ClassAbilityLinkUpdate[]} The merged updates, with one payload per `itemId`.
- */
-export function mergeLinkUpdates( updates ) {
-  const updatesByItemId = new Map();
-
-  for ( const { itemId, updateData } of updates ) {
-    const mergedUpdateData = {  ...updatesByItemId.get( itemId )?.updateData, ...updateData };
-    updatesByItemId.set( itemId, { itemId, updateData: mergedUpdateData } );
-  }
-
-  return Array.from( updatesByItemId.values() );
 }

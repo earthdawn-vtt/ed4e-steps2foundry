@@ -78,12 +78,16 @@ describe( "applyMatrixGrants", () => {
 
   describe( "the attuned spell", () => {
 
-    it( "is remembered on the equipment for the linking step", () => {
+    it( "becomes a link of the equipment to the spell", () => {
       const equipment = [ adaptedEquipment( "ED4TestStaff" ) ];
 
       applyMatrixGrants( equipment, [ matrixGrant( { spellSecondStepId: "ED4ECloudSummon" } ) ], MATRIX_EDID );
 
-      expect( equipment[ 0 ].matrixSpellSecondStepId ).toBe( "ED4ECloudSummon" );
+      expect( equipment[ 0 ].links ).toEqual( [ {
+        path:    "system.matrix.spells",
+        target:  { kinds: [ "spell" ], secondStepId: "ED4ECloudSummon" },
+        asArray: true,
+      } ] );
     } );
 
     it( "is not invented if the grant has none", () => {
@@ -91,7 +95,7 @@ describe( "applyMatrixGrants", () => {
 
       applyMatrixGrants( equipment, [ matrixGrant( { spellSecondStepId: undefined } ) ], MATRIX_EDID );
 
-      expect( equipment[ 0 ].matrixSpellSecondStepId ).toBeUndefined();
+      expect( equipment[ 0 ].links ).toBeUndefined();
     } );
 
   } );

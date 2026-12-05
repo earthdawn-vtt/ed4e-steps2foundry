@@ -50,7 +50,13 @@ export function applyMatrixGrants( equipment, matrixGrants, matrixEdid ) {
     const matrixType = MATRIX_TYPE_FROM_SECOND_STEP_MATRIX_ID[ grant.matrixId ];
     if ( matrixType ) data.system.matrix.matrixType = matrixType;
 
-    target.matrixSpellSecondStepId = grant.spellSecondStepId;
+    if ( grant.spellSecondStepId ) {
+      ( target.links ??= [] ).push( {
+        path:    "system.matrix.spells",
+        target:  { kinds: [ "spell" ], secondStepId: grant.spellSecondStepId },
+        asArray: true,
+      } );
+    }
   }
 
   return { unmatched };

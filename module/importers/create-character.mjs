@@ -3,13 +3,7 @@
  */
 
 import { SecondStepImportError } from "./errors.mjs";
-import {
-  linkMatrixSpells,
-  linkPathDisciplines,
-  linkQuestorDevotion,
-  linkTalentSources,
-  mergeLinkUpdates,
-} from "../adapters/linking.mjs";
+import { resolveLinks } from "../adapters/linking.mjs";
 import { error } from "../logging/logging.mjs";
 
 /**
@@ -87,36 +81,7 @@ async function embedItems( actor, entries ) {
   const phase2 = spellKnackEntries.length > 0 ? await createItems( actor, spellKnackEntries ) : [];
   const embedded = [ ...phase1, ...phase2 ];
 
-  const ofKind = kind => embedded.filter( ( { entry } ) => entry.kind === kind );
-
-  const sourceableItems = [ ...ofKind( "discipline" ), ...ofKind( "path" ) ].map(
-    ( { id, entry } ) => ( { id, secondStepId: entry.resolved.secondStepId } )
-  );
-  const embeddedTalents = ofKind( "talent" ).map( ( { id, entry } ) => ( { id, adapted: entry.adapted } ) );
-  const embeddedPaths = ofKind( "path" ).map( ( { id, entry } ) => ( { id, adapted: entry.adapted } ) );
-
-  const { talentUpdates, pathUpdates } = linkTalentSources( embeddedTalents, sourceableItems );
-  const pathDisciplineUpdates = linkPathDisciplines( embeddedPaths, sourceableItems );
-
-  const questor = ofKind( "questor" )[ 0 ];
-  const devotion = ofKind( "questorDevotion" )[ 0 ];
-  const questorUpdates = questor && devotion ? [ linkQuestorDevotion( questor.id, devotion.id ) ] : [];
-
-  const embeddedMatrices = [ ...ofKind( "talent" ), ...ofKind( "equipment" ) ]
-    .filter( ( { entry } ) => entry.adapted?.matrixSpellSecondStepId )
-    .map( ( { id, entry } ) => ( { id, matrixSpellSecondStepId: entry.adapted.matrixSpellSecondStepId } ) );
-  const embeddedSpells = ofKind( "spell" ).map(
-    ( { id, entry } ) => ( { id, secondStepId: entry.resolved.secondStepId } )
-  );
-  const matrixUpdates = linkMatrixSpells( embeddedMatrices, embeddedSpells );
-
-  const updates = mergeLinkUpdates( [
-    ...talentUpdates,
-    ...pathUpdates,
-    ...pathDisciplineUpdates,
-    ...questorUpdates,
-    ...matrixUpdates,
-  ] ).map( ( { itemId, updateData } ) => ( { _id: itemId, ...updateData } ) );
+  const updates = resolveLinks( embedded ).map( ( { itemId, updateData } ) => ( { _id: itemId, ...updateData } ) );
 
   if ( updates.length > 0 ) await actor.updateEmbeddedDocuments( "Item", updates );
 }

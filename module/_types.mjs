@@ -766,11 +766,26 @@
  */
 
 /**
+ * @typedef ItemLinkTarget
+ * @property {string[]} kinds - The entry kinds the target may have, in order of preference.
+ * @property {string} secondStepId - The Second Step ID of the target.
+ */
+
+/**
+ * An item (the owner) gets an update key set to the real ID of another item (the target).
+ * @typedef ItemLink
+ * @property {string} path - The update key on the owner, e.g. `"system.matrix.spells"`.
+ * @property {ItemLinkTarget} target - The item whose real ID is written to `path`.
+ * @property {boolean} [asArray] - Write `[ id ]` instead of `id`, for set-valued fields.
+ * @property {Record<string, unknown>} [extra] - More update data that belongs to this link, written with it, e.g.
+ * `{ "system.source.atLevel": 2 }`. Only written if the link itself could be made.
+ */
+
+/**
  * @typedef ItemEntry
  * @property {ItemEntryKind} kind - What kind of SecondStep entity this entry was made from.
  * @property {import("./resolvers/item-resolver.mjs").ResolvedItem} resolved - The resolved item.
- * @property {import("./adapters/talents.mjs").AdaptedTalent|import("./adapters/paths.mjs").AdaptedPath|import("./adapters/equipment.mjs").AdaptedEquipment} [adapted] -
- * The adapted data the entry was made from. Only set for talents, paths and equipment, as linking needs it.
+ * @property {ItemLink[]} [links] - The links to other items, by Second Step ID. Left out if there are none.
  */
 
 /**

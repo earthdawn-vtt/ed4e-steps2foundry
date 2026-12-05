@@ -118,6 +118,19 @@ describe( "adaptQuestor", () => {
     expect( devotion.resolved.data.system.tier ).toBe( "journeyman" );
   } );
 
+  it( "links the questor to its devotion, which has the same Second Step ID", async () => {
+    mockLookupTable( { questor: {}, devotion: {} } );
+    mockSettingsGetValue( testQuestorDevotionEdid );
+
+    const { questor, devotion } = await adaptQuestor( baseQuestor() );
+
+    expect( questor.links ).toEqual( [ {
+      path:   "system.questorDevotionId",
+      target: { kinds: [ "questorDevotion" ], secondStepId: testQuestorSecondStepId },
+    } ] );
+    expect( devotion ).not.toHaveProperty( "links" );
+  } );
+
   it( "falls back to a synthesized questor item if it cannot be resolved via the lookup table or edid", async () => {
     mockLookupTable( { questor: {}, devotion: {} } );
     mockSettingsGetValue( testQuestorDevotionEdid );

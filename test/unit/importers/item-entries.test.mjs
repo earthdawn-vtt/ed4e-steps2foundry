@@ -23,13 +23,29 @@ function resolved( name, itemType ) {
   };
 }
 
+const SOURCE_LINK = {
+  path:   "system.source.class",
+  target: { kinds: [ "discipline", "path" ], secondStepId: "ED4Wizard" },
+  extra:  { "system.source.atLevel": 1 },
+};
+const DISCIPLINE_LINK = { path: "system.sourceDisciplineId", target: { kinds: [ "discipline" ], secondStepId: "ED4Wizard" } };
+const DEVOTION_LINK = {
+  path:   "system.questorDevotionId",
+  target: { kinds: [ "questorDevotion" ], secondStepId: "ED4Mynbruje" },
+};
+const SPELL_LINK = {
+  path:    "system.matrix.spells",
+  target:  { kinds: [ "spell" ], secondStepId: "ED4CrunchClimb" },
+  asArray: true,
+};
+
 function baseInput( overrides = {} ) {
   return {
     namegiver:   resolved( "Windling", "namegiver" ),
     disciplines: [ { resolved: resolved( "Wizard", "discipline" ) } ],
-    paths:       [ { resolved: resolved( "Windmaster", "path" ), linkedSecondStepId: "ED4Wizard" } ],
+    paths:       [ { resolved: resolved( "Windmaster", "path" ), links: [ DISCIPLINE_LINK ] } ],
     questor:     {
-      questor:  { resolved: resolved( "Mynbruje", "questor" ), secondStepId: "ED4Mynbruje" },
+      questor:  { resolved: resolved( "Mynbruje", "questor" ), secondStepId: "ED4Mynbruje", links: [ DEVOTION_LINK ] },
       devotion: { resolved: resolved( "MynbrujeDevotion", "devotion" ), secondStepId: "ED4Mynbruje" },
     },
     talents:     [ {
@@ -37,11 +53,12 @@ function baseInput( overrides = {} ) {
       sourceSecondStepId: "ED4Wizard",
       atLevel:            1,
       isPathTalent:       false,
+      links:              [ SOURCE_LINK ],
     } ],
     knacks:      [ { resolved: resolved( "AnimalBond", "knackAbility" ) } ],
     skills:      [ { resolved: resolved( "Accounting", "skill" ), uid: "uid-1" } ],
     spells:      [ { resolved: resolved( "CrunchClimb", "spell" ) } ],
-    equipment:   [ { resolved: resolved( "Dagger", "weapon" ) } ],
+    equipment:   [ { resolved: resolved( "Dagger", "weapon" ), links: [ SPELL_LINK ] } ],
     ...overrides,
   };
 }
@@ -63,8 +80,8 @@ describe( "buildItemEntries", () => {
         { resolved: resolved( "Elementalist", "discipline" ) },
       ],
       paths:       [
-        { resolved: resolved( "Windmaster", "path" ), linkedSecondStepId: "ED4Wizard" },
-        { resolved: resolved( "Stormcaller", "path" ), linkedSecondStepId: "ED4Elementalist" },
+        { resolved: resolved( "Windmaster", "path" ), links: [ DISCIPLINE_LINK ] },
+        { resolved: resolved( "Stormcaller", "path" ), links: [ DISCIPLINE_LINK ] },
       ],
       questor:     null,
       talents:     [],
@@ -95,21 +112,36 @@ describe( "buildItemEntries", () => {
     expect( byKind( entries, "equipment" )[ 0 ].resolved ).toBe( input.equipment[ 0 ].resolved );
   } );
 
-  it( "keeps the adapted talent and path for the linking step", () => {
-    const input = baseInput();
-    const entries = buildItemEntries( input );
-
-    expect( byKind( entries, "talent" )[ 0 ].adapted ).toBe( input.talents[ 0 ] );
-    expect( byKind( entries, "path" )[ 0 ].adapted ).toBe( input.paths[ 0 ] );
-    expect( byKind( entries, "equipment" )[ 0 ].adapted ).toBe( input.equipment[ 0 ] );
-  } );
-
-  it( "does not attach adapted data to any other kind", () => {
+  it( "copies the links of every kind that has them", () => {
     const entries = buildItemEntries( baseInput() );
 
-    const others = entries.filter( entry => ![ "talent", "path", "equipment" ].includes( entry.kind ) );
-    expect( others.length ).toBeGreaterThan( 0 );
-    for ( const entry of others ) {
+    expect( byKind( entries, "talent" )[ 0 ].links ).toEqual( [ SOURCE_LINK ] );
+    expect( byKind( entries, "path" )[ 0 ].links ).toEqual( [ DISCIPLINE_LINK ] );
+    expect( byKind( entries, "equipment" )[ 0 ].links ).toEqual( [ SPELL_LINK ] );
+  } );
+
+  it( "gives the questor entry the links of the questor, and the devotion entry none", () => {
+    const entries = buildItemEntries( baseInput() );
+
+    expect( byKind( entries, "questor" )[ 0 ].links ).toEqual( [ DEVOTION_LINK ] );
+    expect( byKind( entries, "questorDevotion" )[ 0 ] ).not.toHaveProperty( "links" );
+  } );
+
+  it( "leaves the property out if there are no links", () => {
+    const entries = buildItemEntries( baseInput( {
+      talents:   [ { resolved: resolved( "AstralSight", "talent" ), links: [] } ],
+      equipment: [ { resolved: resolved( "Dagger", "weapon" ) } ],
+    } ) );
+
+    expect( byKind( entries, "talent" )[ 0 ] ).not.toHaveProperty( "links" );
+    expect( byKind( entries, "equipment" )[ 0 ] ).not.toHaveProperty( "links" );
+    expect( byKind( entries, "skill" )[ 0 ] ).not.toHaveProperty( "links" );
+  } );
+
+  it( "does not keep the adapted item on any entry", () => {
+    const entries = buildItemEntries( baseInput() );
+
+    for ( const entry of entries ) {
       expect( entry ).not.toHaveProperty( "adapted" );
     }
   } );

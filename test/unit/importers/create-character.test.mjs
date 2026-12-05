@@ -36,28 +36,42 @@ function resolved( secondStepId, itemType ) {
 
 const simpleEntry = ( kind, secondStepId ) => ( { kind, resolved: resolved( secondStepId, kind ) } );
 
-function talentEntry( secondStepId, adaptedOverrides = {} ) {
-  const itemResolved = resolved( secondStepId, "talent" );
-  return {
-    kind:     "talent",
-    resolved: itemResolved,
-    adapted:  {
-      resolved:           itemResolved,
-      sourceSecondStepId: undefined,
-      atLevel:            undefined,
-      isPathTalent:       false,
-      ...adaptedOverrides,
-    },
-  };
+const link = ( path, kinds, secondStepId, options = {} ) => ( { path, target: { kinds, secondStepId }, ...options } );
+
+function sourceLink( sourceSecondStepId, atLevel ) {
+  const extra = atLevel === undefined ? {} : { extra: { "system.source.atLevel": atLevel } };
+  return link( "system.source.class", [ "discipline", "path" ], sourceSecondStepId, extra );
 }
 
-function pathEntry( secondStepId, linkedSecondStepId ) {
-  const itemResolved = resolved( secondStepId, "path" );
-  return {
-    kind:     "path",
-    resolved: itemResolved,
-    adapted:  { resolved: itemResolved, linkedSecondStepId },
-  };
+const matrixLink = spellSecondStepId => link( "system.matrix.spells", [ "spell" ], spellSecondStepId, { asArray: true } );
+
+/** An entry with the given links. `links` is left out if there are none, like the real entries. */
+function entryWithLinks( kind, secondStepId, links ) {
+  return { ...simpleEntry( kind, secondStepId ), ...( links.length > 0 ? { links } : {} ) };
+}
+
+function talentEntry( secondStepId, { sourceSecondStepId, atLevel, spellSecondStepId } = {} ) {
+  const links = [];
+  if ( sourceSecondStepId !== undefined ) links.push( sourceLink( sourceSecondStepId, atLevel ) );
+  if ( spellSecondStepId ) links.push( matrixLink( spellSecondStepId ) );
+  return entryWithLinks( "talent", secondStepId, links );
+}
+
+function questorEntry( secondStepId, devotionSecondStepId ) {
+  return entryWithLinks( "questor", secondStepId, [
+    link( "system.questorDevotionId", [ "questorDevotion" ], devotionSecondStepId ),
+  ] );
+}
+
+function pathEntry( secondStepId, disciplineSecondStepId, pathTalentSecondStepId ) {
+  const links = [];
+  if ( disciplineSecondStepId !== undefined ) {
+    links.push( link( "system.sourceDisciplineId", [ "discipline" ], disciplineSecondStepId ) );
+  }
+  if ( pathTalentSecondStepId !== undefined ) {
+    links.push( link( "system.pathTalentId", [ "talent" ], pathTalentSecondStepId ) );
+  }
+  return entryWithLinks( "path", secondStepId, links );
 }
 
 function baseCharacter( overrides = {} ) {
@@ -75,8 +89,8 @@ function pathCharacter( overrides = {} ) {
   return baseCharacter( {
     entries: [
       simpleEntry( "discipline", "ED4Wizard" ),
-      pathEntry( "ED4Windmaster", "ED4Wizard" ),
-      talentEntry( "ED4WindTalent", { sourceSecondStepId: "ED4Windmaster", atLevel: 1, isPathTalent: true } ),
+      pathEntry( "ED4Windmaster", "ED4Wizard", "ED4WindTalent" ),
+      talentEntry( "ED4WindTalent", { sourceSecondStepId: "ED4Windmaster", atLevel: 1 } ),
     ],
     ...overrides,
   } );
@@ -104,13 +118,8 @@ const idOf = secondStepId => allSentItemData()
 
 const entryOf = ( kind, secondStepId, itemType = kind ) => ( { kind, resolved: resolved( secondStepId, itemType ) } );
 
-function equipmentMatrixEntry( secondStepId, matrixSpellSecondStepId ) {
-  const itemResolved = resolved( secondStepId, "equipment" );
-  return {
-    kind:     "equipment",
-    resolved: itemResolved,
-    adapted:  { resolved: itemResolved, matrixSpellSecondStepId },
-  };
+function equipmentMatrixEntry( secondStepId, spellSecondStepId ) {
+  return entryWithLinks( "equipment", secondStepId, spellSecondStepId ? [ matrixLink( spellSecondStepId ) ] : [] );
 }
 
 const withoutId = data => {
@@ -264,7 +273,7 @@ describe( "createCharacter", () => {
 
     it( "links the questor to its devotion", async () => {
       await createCharacter( baseCharacter( {
-        entries: [ simpleEntry( "questor", "ED4Mynbruje" ), simpleEntry( "questorDevotion", "ED4MynbrujeDevotion" ) ],
+        entries: [ questorEntry( "ED4Mynbruje", "ED4MynbrujeDevotion" ), simpleEntry( "questorDevotion", "ED4MynbrujeDevotion" ) ],
       } ) );
 
       expect( sentUpdates() ).toEqual( [ {
@@ -274,7 +283,7 @@ describe( "createCharacter", () => {
     } );
 
     it( "does not link the questor if there is no devotion entry", async () => {
-      await createCharacter( baseCharacter( { entries: [ simpleEntry( "questor", "ED4Mynbruje" ) ] } ) );
+      await createCharacter( baseCharacter( { entries: [ questorEntry( "ED4Mynbruje", "ED4Mynbruje" ) ] } ) );
 
       expect( actor.updateEmbeddedDocuments ).not.toHaveBeenCalled();
     } );
@@ -416,7 +425,7 @@ describe( "createCharacter", () => {
       await createCharacter( baseCharacter( {
         entries: [
           entryOf( "spell", "ED4WCatchSpell" ),
-          talentEntry( "ED4StandardMatrix", { matrixSpellSecondStepId: "ED4WCatchSpell" } ),
+          talentEntry( "ED4StandardMatrix", { spellSecondStepId: "ED4WCatchSpell" } ),
         ],
       } ) );
 
@@ -444,8 +453,8 @@ describe( "createCharacter", () => {
       await createCharacter( baseCharacter( {
         entries: [
           entryOf( "spell", "ED4WCatchSpell" ),
-          talentEntry( "ED4StandardMatrix", { matrixSpellSecondStepId: "ED4WCatchSpell" } ),
-          talentEntry( "ED4EnhancedMatrix", { matrixSpellSecondStepId: "ED4WCatchSpell" } ),
+          talentEntry( "ED4StandardMatrix", { spellSecondStepId: "ED4WCatchSpell" } ),
+          talentEntry( "ED4EnhancedMatrix", { spellSecondStepId: "ED4WCatchSpell" } ),
         ],
       } ) );
 
@@ -462,7 +471,7 @@ describe( "createCharacter", () => {
           talentEntry( "ED4StandardMatrix", {
             sourceSecondStepId:      "ED4Wizard",
             atLevel:                 2,
-            matrixSpellSecondStepId: "ED4WCatchSpell",
+            spellSecondStepId:  "ED4WCatchSpell",
           } ),
         ],
       } ) );
@@ -485,7 +494,7 @@ describe( "createCharacter", () => {
 
     it( "leaves a matrix alone whose spell the character does not have, and does not fail", async () => {
       await createCharacter( baseCharacter( {
-        entries: [ talentEntry( "ED4StandardMatrix", { matrixSpellSecondStepId: "ED4Missing" } ) ],
+        entries: [ talentEntry( "ED4StandardMatrix", { spellSecondStepId: "ED4Missing" } ) ],
       } ) );
 
       expect( actor.updateEmbeddedDocuments ).not.toHaveBeenCalled();

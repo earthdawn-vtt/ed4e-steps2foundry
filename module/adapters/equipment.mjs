@@ -7,8 +7,8 @@
 /**
  * @typedef AdaptedEquipment
  * @property {ResolvedItem} resolved - The resolved item, with the item type appropriate data set.
- * @property {string} [matrixSpellSecondStepId] - The SecondStep ID of the spell attuned to this item, if it is a
- * matrix. Set by {@link applyMatrixGrants}.
+ * @property {ItemLink[]} [links] - The link to the spell attuned to this item, if it is a matrix. Set by
+ * {@link applyMatrixGrants}.
  */
 
 import { resolveItem } from "../resolvers/item-resolver.mjs";

@@ -3,7 +3,18 @@ import { mockLookupTable } from "../../mocks/browser.mjs";
 import { mockUuidDocument } from "../../mocks/foundry.mjs";
 import { adaptPaths } from "../../../module/adapters/paths.mjs";
 import { MODULE_ID } from "../../../module/config.mjs";
-import { idSource } from "../../helpers/factories.mjs";
+import { adaptedTalent, idSource } from "../../helpers/factories.mjs";
+
+const DISCIPLINE_LINK = {
+  path:   "system.sourceDisciplineId",
+  target: { kinds: [ "discipline" ], secondStepId: "ED4Wizard" },
+};
+
+const pathTalent = ( secondStepId, sourceSecondStepId ) => ( {
+  ...adaptedTalent( secondStepId ),
+  isPathTalent: true,
+  sourceSecondStepId,
+} );
 
 function basePath( overrides = {} ) {
   return {
@@ -78,20 +89,47 @@ describe( "adaptPaths", () => {
 
   describe( "linked discipline", () => {
 
-    it( "keeps the full Second Step ID of the linked discipline for the linking step", async () => {
+    it( "links to the discipline with its full Second Step ID", async () => {
       const { paths } = await adaptPaths( [ basePath( {
         linked: idSource( "ED4Wizard" )
       } ) ] );
 
-      expect( paths[ 0 ].linkedSecondStepId ).toBe( "ED4Wizard" );
+      expect( paths[ 0 ].links ).toEqual( [ DISCIPLINE_LINK ] );
     } );
 
-    it( "keeps the ID of a linked discipline that has no source prefix", async () => {
+    it( "links to a discipline that has no source prefix", async () => {
       const { paths } = await adaptPaths( [ basePath( {
         linked: idSource( "Wizard", "" )
       } ) ] );
 
-      expect( paths[ 0 ].linkedSecondStepId ).toBe( "Wizard" );
+      expect( paths[ 0 ].links ).toEqual( [ {
+        path:   "system.sourceDisciplineId",
+        target: { kinds: [ "discipline" ], secondStepId: "Wizard" },
+      } ] );
+    } );
+
+    it( "also links to the path talent of the path", async () => {
+      const { paths } = await adaptPaths( [ basePath() ], [ pathTalent( "ED4PWindmaster", "ED4Windmaster" ) ] );
+
+      expect( paths[ 0 ].links ).toEqual( [
+        DISCIPLINE_LINK,
+        { path: "system.pathTalentId", target: { kinds: [ "talent" ], secondStepId: "ED4PWindmaster" } },
+      ] );
+    } );
+
+    it( "does not link to a talent of another path, or to a talent that is not a path talent", async () => {
+      const { paths } = await adaptPaths( [ basePath() ], [
+        pathTalent( "ED4POther", "ED4Other" ),
+        { ...pathTalent( "ED4Granted", "ED4Windmaster" ), isPathTalent: false },
+      ] );
+
+      expect( paths[ 0 ].links ).toEqual( [ DISCIPLINE_LINK ] );
+    } );
+
+    it( "links to no talent if it is called without the talents", async () => {
+      const { paths } = await adaptPaths( [ basePath() ] );
+
+      expect( paths[ 0 ].links ).toEqual( [ DISCIPLINE_LINK ] );
     } );
 
     it( "does not take over the granted talents, which come in as talents", async () => {

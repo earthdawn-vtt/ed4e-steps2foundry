@@ -12,9 +12,9 @@
  * @property {number|undefined} atLevel - The circle/path-rank at which this talent was learned, for
  * `system.source.atLevel`. `undefined` if not applicable, like for talents granted by namegivers.
  * @property {boolean} isPathTalent - Whether this talent represents a Path itself (SecondStep type `pathTalent`). If
- * `true`, the orchestrator must later also link this talent to the corresponding path item.
- * @property {string} [matrixSpellSecondStepId] - The SecondStep ID of the spell attuned to this talent, if it is a
- * matrix. The orchestrator links the embedded spell after creation.
+ * `true`, {@link adaptPaths} links the path to this talent.
+ * @property {ItemLink[]} links - The links of this talent: to its source, and to the spell attuned to it if it is a
+ * matrix.
  */
 
 /**
@@ -120,6 +120,32 @@ function getSourceLinkage( talent ) {
 }
 
 /**
+ * Builds the links of a talent: one to its source with the circle it was learned at, one to its attuned spell.
+ * @param {ParsedTalent} talent - The parsed talent.
+ * @param {{ sourceSecondStepId: string|undefined, atLevel: number|undefined }} linkage - See {@link getSourceLinkage}.
+ * @returns {ItemLink[]} The links, empty if the talent needs none.
+ */
+function buildTalentLinks( talent, { sourceSecondStepId, atLevel } ) {
+  const links = [];
+  if ( sourceSecondStepId !== undefined ) {
+    const link = {
+      path:   "system.source.class",
+      target: { kinds: [ "discipline", "path" ], secondStepId: sourceSecondStepId },
+    };
+    if ( atLevel !== undefined ) link.extra = { "system.source.atLevel": atLevel };
+    links.push( link );
+  }
+  if ( talent.spell?.secondStepId ) {
+    links.push( {
+      path:    "system.matrix.spells",
+      target:  { kinds: [ "spell" ], secondStepId: talent.spell.secondStepId },
+      asArray: true,
+    } );
+  }
+  return links;
+}
+
+/**
  * Determines the talent category for a talent, based on its type.
  * @param {ParsedTalent} talent - The parsed talent to determine the category for.
  * @returns {string}
@@ -161,11 +187,12 @@ export async function adaptTalents( talents ) {
     resolved.data.system.level = talent.rank;
     resolved.data.system.talentCategory = getTalentCategory( talent );
 
+    const linkage = getSourceLinkage( talent );
     return {
       resolved,
-      ...getSourceLinkage( talent ),
-      isPathTalent:            talent.type === "pathTalent",
-      matrixSpellSecondStepId: talent.spell?.secondStepId,
+      ...linkage,
+      isPathTalent: talent.type === "pathTalent",
+      links:        buildTalentLinks( talent, linkage ),
     };
   } ) );
 
