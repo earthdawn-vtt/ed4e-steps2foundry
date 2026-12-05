@@ -124,13 +124,12 @@
     ]
   },
   "compatibility": {
-    "minimum": 14.366,
-    "verified": 14.366
+    "minimum": "14.366",
+    "verified": "14.366"
   },
   "esmodules": [
     "steps2foundry.mjs"
   ],
-  "styles": [],
   "languages": [
     {
       "lang": "en",

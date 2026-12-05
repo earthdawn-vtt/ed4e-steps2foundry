@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { getMatrixEdid } from "../../../module/utils/system-settings.mjs";
 import { mockSettingsGetValue } from "../../mocks/foundry.mjs";
 
@@ -26,6 +26,18 @@ describe( "getMatrixEdid", () => {
     mockSettingsGetValue( value );
 
     expect( getMatrixEdid() ).toBe( "matrix" );
+  } );
+
+  it( "falls back to the default EDID and warns once per session if the setting cannot be read", () => {
+    const warn = vi.spyOn( console, "warn" ).mockImplementation( () => {} );
+    globalThis.game.settings.get.mockImplementation( () => {
+      throw new Error( "not registered" );
+    } );
+
+    const edids = [ getMatrixEdid(), getMatrixEdid(), getMatrixEdid() ];
+
+    expect( edids ).toEqual( [ "matrix", "matrix", "matrix" ] );
+    expect( warn ).toHaveBeenCalledTimes( 1 );
   } );
 
 } );

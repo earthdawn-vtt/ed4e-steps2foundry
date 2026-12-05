@@ -19,7 +19,7 @@ The offline scan inspected 9,394 standalone Items in 136 installed Earthdawn com
 
 2,590 entries have an accepted UUID. The remaining 1,814 have `uuid: null` and an ED-ID. Approximate, ambiguous, community/older-edition, legacy-schema, and mechanically contradictory candidates are retained for review rather than activated automatically.
 
-See [the review data](../lookup-review.json). Find an entry by `type` and `secondStepId`. `needsReview`, `reason`, `sources`, and `candidates` explain the decision. A candidate UUID is a suggestion, not a confirmed mapping. Scores measure name similarity, not mechanical equivalence. `edidNeedsReview` identifies ED-ID format exceptions. Editing the review file does not change import behavior; apply approved decisions to the corresponding type JSON.
+See [the review data](../dev/lookup-review.json). Find an entry by `type` and `secondStepId`. `needsReview`, `reason`, `sources`, and `candidates` explain the decision. A candidate UUID is a suggestion, not a confirmed mapping. Scores measure name similarity, not mechanical equivalence. `edidNeedsReview` identifies ED-ID format exceptions. Editing the review file does not change import behavior; apply approved decisions to the corresponding type JSON.
 
 The existing resolver still tries an ED-ID when `uuid` is null. Thus `null` prevents activation of a suggested UUID, but does not disable ED-ID lookup. Review flags are offline metadata; they are not shown automatically by the importer.
 

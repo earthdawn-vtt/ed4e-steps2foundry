@@ -13,8 +13,9 @@ import { MODULE_ID } from "../constants/constants.mjs";
 import { warn } from "../logging/logging.mjs";
 
 /**
- * In-memory cache of loaded lookup tables, keyed by Foundry item type.
- * @type {Map<string, LookupTable>}
+ * In-memory cache of lookup table loads, keyed by Foundry item type. It holds the promise, not the result, so
+ * concurrent callers share one fetch.
+ * @type {Map<string, Promise<LookupTable>>}
  */
 const lookupTableCache = new Map();
 
@@ -23,9 +24,17 @@ const lookupTableCache = new Map();
  * @param {string} itemType - The Foundry item type the table belongs to, e.g. `"talent"`.
  * @returns {Promise<LookupTable>} The loaded lookup table, or an empty object if none exists for this type.
  */
-export async function getLookupTable( itemType ) {
-  if ( lookupTableCache.has( itemType ) ) return lookupTableCache.get( itemType );
+export function getLookupTable( itemType ) {
+  if ( !lookupTableCache.has( itemType ) ) lookupTableCache.set( itemType, loadLookupTable( itemType ) );
+  return lookupTableCache.get( itemType );
+}
 
+/**
+ * Fetches the lookup table of an item type. A failed load resolves to an empty table.
+ * @param {string} itemType - The Foundry item type the table belongs to.
+ * @returns {Promise<LookupTable>} The table, or an empty object.
+ */
+async function loadLookupTable( itemType ) {
   let table = {};
   try {
     const response = await fetch( `modules/${ MODULE_ID }/lookup-tables/${ itemType }.json` );
@@ -34,7 +43,6 @@ export async function getLookupTable( itemType ) {
     warn( `Could not load lookup table for item type ${ itemType }`, error );
   }
 
-  lookupTableCache.set( itemType, table );
   return table;
 }
 
