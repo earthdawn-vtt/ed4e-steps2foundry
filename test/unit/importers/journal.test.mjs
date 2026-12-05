@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { buildLogJournalData } from "../../../module/importers/journal.mjs";
+import { buildLogJournalData } from "../../../module/importers/character-data.mjs";
 
 function baseBasics( overrides = {} ) {
   return {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildDescriptionHtml } from "../../../module/importers/description.mjs";
+import { buildDescriptionHtml } from "../../../module/importers/character-data.mjs";
 
 const APPEARANCE_FIELDS = [
   "gender",

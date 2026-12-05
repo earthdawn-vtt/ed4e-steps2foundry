@@ -13,8 +13,7 @@ import { adaptSpells } from "../adapters/spells.mjs";
 import { adaptEquipment } from "../adapters/equipment.mjs";
 import { applyMatrixGrants } from "../adapters/matrix-grants.mjs";
 import { getMatrixEdid } from "../utils/system-settings.mjs";
-import { buildActorData } from "./actor-data.mjs";
-import { buildLogJournalData } from "./journal.mjs";
+import { buildActorData, buildLogJournalData } from "./character-data.mjs";
 import { buildItemEntries } from "./item-entries.mjs";
 
 /**

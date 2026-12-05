@@ -1,10 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { buildActorData } from "../../../module/importers/actor-data.mjs";
-import { buildDescriptionHtml } from "../../../module/importers/description.mjs";
-
-vi.mock( "../../../module/importers/description.mjs", () => ( {
-  buildDescriptionHtml: vi.fn( () => "<p>described</p>" ),
-} ) );
+import { describe, expect, it } from "vitest";
+import { buildActorData, buildDescriptionHtml } from "../../../module/importers/character-data.mjs";
 
 function baseBasics( overrides = {} ) {
   return {
@@ -106,8 +101,8 @@ describe( "buildActorData", () => {
       const parsed = baseParsed();
       const { system } = buildActorData( parsed, baseAdaptedAttributes() );
 
-      expect( system.description.value ).toBe( "<p>described</p>" );
-      expect( buildDescriptionHtml ).toHaveBeenCalledWith( parsed.basics );
+      expect( system.description.value ).toBe( buildDescriptionHtml( parsed.basics ) );
+      expect( system.description.value ).toContain( "<div>test description</div>" );
     } );
 
     it( "does not write any legend point data, which is reconstructed later", () => {
