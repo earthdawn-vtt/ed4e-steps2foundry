@@ -1,6 +1,6 @@
 import { File } from "node:buffer";
 import { describe, expect, it } from "vitest";
-import { readSecondStepFile } from "../../../module/importers/read-export-file.mjs";
+import { readSecondStepFile } from "../../../module/importers/run-import.mjs";
 import { SecondStepFormatError } from "../../../module/errors.mjs";
 
 const fileOf = ( text, name = "export.json" ) => new File( [ text ], name, { type: "application/json" } );

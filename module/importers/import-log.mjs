@@ -3,7 +3,7 @@
  */
 
 import { MODULE_ID } from "../config.mjs";
-import { buildReportHtml } from "./report-html.mjs";
+import { buildReportHtml } from "./report.mjs";
 import { escapeHtml } from "../utils/string.mjs";
 
 /** The distance between the `sort` values of two pages. */

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { buildAttemptPages } from "../../../module/importers/import-log.mjs";
-import { buildReportHtml } from "../../../module/importers/report-html.mjs";
+import { buildReportHtml } from "../../../module/importers/report.mjs";
 
 // The report is built by its own function and tested there. Here it is replaced, so only the pages are tested.
-vi.mock( "../../../module/importers/report-html.mjs", () => ( {
+vi.mock( "../../../module/importers/report.mjs", () => ( {
   buildReportHtml: vi.fn( report => `<report>${ report.characterName }</report>` ),
 } ) );
 

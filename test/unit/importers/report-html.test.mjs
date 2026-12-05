@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { buildReportHtml } from "../../../module/importers/report-html.mjs";
+import { buildReportHtml } from "../../../module/importers/report.mjs";
 
 const countText = ( key, count ) => `${ key } ${ JSON.stringify( { count } ) }`;
 
