@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { SecondStepFormatError } from "../../../module/parsers/errors.mjs";
+import { SecondStepFormatError } from "../../../module/errors.mjs";
 import { parseSecondStepExport, splitSourceId } from "../../../module/parsers/parsing.mjs";
 
 const fixturePath = fileURLToPath(

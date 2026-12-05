@@ -1,5 +1,5 @@
-import { SecondStepImportError } from "./errors.mjs";
-import { SecondStepFormatError } from "../parsers/errors.mjs";
+import { SecondStepImportError } from "../errors.mjs";
+import { SecondStepFormatError } from "../errors.mjs";
 
 /**
  * The message for the user for anything that can go wrong while importing a file.

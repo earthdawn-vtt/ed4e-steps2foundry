@@ -1,7 +1,9 @@
-import { registerHooks } from "./module/bootstrap/hooks.mjs";
+import { init } from "./module/hooks/init.mjs";
+import { ready } from "./module/hooks/ready.mjs";
 
 // region Hooks
 
-registerHooks();
+init();
+ready();
 
 // endregion

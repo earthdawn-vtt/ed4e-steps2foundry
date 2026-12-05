@@ -4,7 +4,7 @@
 
 import { lowerCaseFirstLetter } from "../utils/string.mjs";
 import { normalizeEnumToken, normalizeSentinel } from "./normalizers.mjs";
-import { SecondStepFormatError } from "./errors.mjs";
+import { SecondStepFormatError } from "../errors.mjs";
 
 // region Second Step vocabulary
 

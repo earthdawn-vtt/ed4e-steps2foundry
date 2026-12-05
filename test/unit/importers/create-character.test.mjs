@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createCharacter } from "../../../module/importers/create-character.mjs";
-import { SecondStepImportError } from "../../../module/importers/errors.mjs";
+import { SecondStepImportError } from "../../../module/errors.mjs";
 
 // The logging is not what is tested here. It is silenced, so a rollback does not print to the test output.
 vi.mock( "../../../module/logging/logging.mjs" );

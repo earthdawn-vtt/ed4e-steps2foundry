@@ -2,7 +2,7 @@
  * @import * from "../_types.mjs";
  */
 
-import { SecondStepImportError } from "./errors.mjs";
+import { SecondStepImportError } from "../errors.mjs";
 import { resolveLinks } from "../adapters/linking.mjs";
 import { error } from "../logging/logging.mjs";
 

@@ -1,4 +1,4 @@
-import { SecondStepFormatError } from "../parsers/errors.mjs";
+import { SecondStepFormatError } from "../errors.mjs";
 
 /**
  * Reads a file and parses it as JSON. Whether the JSON is a valid Second Step export is not checked here,

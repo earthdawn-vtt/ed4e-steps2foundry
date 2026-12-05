@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { describeImportError, getImportErrorMessage } from "../../../module/importers/import-error.mjs";
-import { SecondStepImportError } from "../../../module/importers/errors.mjs";
-import { SecondStepFormatError } from "../../../module/parsers/errors.mjs";
+import { SecondStepImportError } from "../../../module/errors.mjs";
+import { SecondStepFormatError } from "../../../module/errors.mjs";
 
 describe( "getImportErrorMessage", () => {
 
