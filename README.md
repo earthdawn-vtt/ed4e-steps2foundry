@@ -44,6 +44,11 @@ Without these permissions, the import reports a clear error before anything is c
 - If your SecondStep file has character art/an image, it can be automatically loaded. For this to be possible, the image has to come frome a valid absolute URL, that is, a publicly available internet site (the url you get when right-clicking an online image and select an option like "Show Image in New Tab").
 
 
+## Development
+- Shared configuration (`MODULE_ID`, the ed4e system types, default images) lives in `module/config.mjs`. Vocabulary that has only one user lives next to that user.
+- `lookup-tables/` holds the lookup tables that are shipped. The review data they were made from is `dev/lookup-review.json`, which is not part of a release. See `docs/RELEASING.md` for what a release contains.
+- Run `npm run lint` and `npm test` before committing. `test/integration` runs a real export through the whole import against a snapshot.
+
 ## Fair Warnings
 - This is somewhat of a beta version. There might be stuff not working right now. If you find this stuff, please open an issue here on github and I will try to take care of it as soon as possible.
 - The module is currently only tested with files generated from the online version of SecondStep. Feel free to try it with the standalone application and let me know how it goes.
