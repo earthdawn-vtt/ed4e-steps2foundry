@@ -377,11 +377,13 @@
  * @property {ItemEntryKind} kind - What kind of SecondStep entity this entry was made from.
  * @property {import("./resolvers/item-resolver.mjs").ResolvedItem} resolved - The resolved item.
  * @property {ItemLink[]} [links] - The links to other items, by Second Step ID. Left out if there are none.
+ * @property {import("./adapters/lp-tracking.mjs").LpSpending} [lpSpending] - The legend points spent on the item.
+ * Left out if there are none.
  */
 
 /**
  * Parts of the SecondStep export that are parsed but not imported yet.
- * @typedef {"matrixGrants"|"legendPoints"} DeferredSection
+ * @typedef {"matrixGrants"} DeferredSection
  */
 
 /**
@@ -413,7 +415,8 @@
  * @property {import("./adapters/effects.mjs").AdaptedEffect[]} effects - The effects created on the actor.
  * @property {import("./adapters/effects.mjs").TalentEffect[]} talentEffects - The effects created on talents.
  * @property {SkippedEffect[]} skippedEffects - The built-in effects, which were not imported.
- * @property {string[]} warnings - Things the user should check, from the thread and effect adapters.
+ * @property {object[]} lpEarnings - The data for `system.lp.earnings`, written after the items are created.
+ * @property {string[]} warnings - Things the user should check, from the thread, effect and LP adapters.
  * @property {Record<DeferredSection, number>} deferred - How much of each deferred section was found. For
  * `legendPoints`, the number is the amount of legend points.
  */

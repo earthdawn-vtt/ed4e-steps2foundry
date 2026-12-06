@@ -23,6 +23,7 @@ function fakeActor() {
     id:                      "actor1",
     createEmbeddedDocuments: vi.fn( async ( type, data ) => data.map( item => ( { id: item._id } ) ).reverse() ),
     updateEmbeddedDocuments: vi.fn( async () => [] ),
+    update:                  vi.fn( async () => undefined ),
     delete:                  vi.fn( async () => undefined ),
   };
 }
@@ -122,6 +123,17 @@ describe( "import pipeline with the real fixture", () => {
       }
     } );
 
+    it( "writes the LP history once, with every spending pointing to a created talent or skill", () => {
+      const types = new Map( sentItems().map( item => [ item._id, item.type ] ) );
+
+      expect( actor.update ).toHaveBeenCalledTimes( 1 );
+      const [ lp ] = actor.update.mock.calls[ 0 ];
+      for ( const spending of lp[ "system.lp.spendings" ] ) {
+        expect( [ "talent", "skill" ] ).toContain( types.get( spending.itemId ) );
+        expect( spending.value.before ).toBeLessThanOrEqual( spending.value.after );
+      }
+    } );
+
     it( "creates the journal of the character, and does not roll back", () => {
       expect( globalThis.JournalEntry.create ).toHaveBeenCalledTimes( 1 );
       expect( actor.delete ).not.toHaveBeenCalled();
@@ -156,6 +168,21 @@ describe( "import pipeline with the real fixture", () => {
         .map( ( { name, effects } ) => ( { talent: name, effects } ) );
 
       expect( { actor: actorData.effects, talents: talentEffects } ).toMatchSnapshot();
+    } );
+
+    it( "writes the same LP history", () => {
+      const [ lp ] = actor.update.mock.calls[ 0 ];
+      const spendings = lp[ "system.lp.spendings" ];
+      const sum = values => values.reduce( ( total, value ) => total + value, 0 );
+
+      expect( {
+        earnings:  lp[ "system.lp.earnings" ],
+        earned:    sum( lp[ "system.lp.earnings" ].map( earning => earning.amount ) ),
+        spent:     sum( spendings.map( spending => spending.amount ) ),
+        spendings: spendings
+          .map( ( { itemId, ...spending } ) => ( { item: labels.get( itemId ), ...spending } ) )
+          .sort( ( a, b ) => a.item.localeCompare( b.item ) ),
+      } ).toMatchSnapshot();
     } );
 
     it( "links the same items", () => {

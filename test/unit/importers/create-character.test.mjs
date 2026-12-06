@@ -20,6 +20,7 @@ function fakeActor() {
     // Returns one document per item, with the ID that was given in the data, like Foundry does with `keepId`.
     createEmbeddedDocuments: vi.fn( async ( type, data ) => documentsFor( data ) ),
     updateEmbeddedDocuments: vi.fn( async () => [] ),
+    update:                  vi.fn( async () => undefined ),
     delete:                  vi.fn( async () => undefined ),
   };
 }
@@ -458,6 +459,66 @@ describe( "createCharacter", () => {
       const thread = sentItemData().find( data => data.name === "Thread A" );
       expect( thread.effects ).toEqual( [] );
       expect( actor.delete ).not.toHaveBeenCalled();
+    } );
+
+  } );
+
+  describe( "LP history", () => {
+
+    const earning = { amount: 1000, description: "earned" };
+    const withSpending = ( entry, lpSpending ) => ( { ...entry, lpSpending } );
+
+    it( "writes the earnings and one spending per item that has one, pointing to the created item", async () => {
+      await createCharacter( baseCharacter( {
+        entries: [
+          withSpending( entryOf( "talent", "ED4AstralSight" ), { amount: 500, before: 1, after: 3 } ),
+          entryOf( "skill", "ED4Swimming" ),
+        ],
+        lpEarnings: [ earning ],
+      } ) );
+
+      expect( actor.update ).toHaveBeenCalledTimes( 1 );
+      expect( actor.update ).toHaveBeenCalledWith( {
+        "system.lp.earnings":  [ earning ],
+        "system.lp.spendings": [ {
+          amount:      500,
+          entityType:  "talent",
+          name:        "ED4AstralSight",
+          description: "S2F.Lp.spendingDescription",
+          value:       { before: 1, after: 3 },
+          itemId:      idOf( "ED4AstralSight" ),
+        } ],
+      } );
+    } );
+
+    it( "writes the LP history after the links and before the journal", async () => {
+      await createCharacter( baseCharacter( {
+        entries:     [ talentEntry( "ED4AstralSight", { sourceSecondStepId: "ED4Wizard" } ), entryOf( "discipline", "ED4Wizard" ) ],
+        lpEarnings:  [ earning ],
+        journalData: { name: "Log" },
+      } ) );
+
+      const order = [ actor.updateEmbeddedDocuments, actor.update, globalThis.JournalEntry.create ]
+        .map( mock => mock.mock.invocationCallOrder[ 0 ] );
+      expect( order ).toEqual( [ ...order ].sort( ( a, b ) => a - b ) );
+    } );
+
+    it( "writes nothing if there are no earnings and no spendings", async () => {
+      await createCharacter( baseCharacter( { entries: [ entryOf( "skill", "ED4Swimming" ) ], lpEarnings: [] } ) );
+
+      expect( actor.update ).not.toHaveBeenCalled();
+    } );
+
+    it( "deletes the actor and does not create the journal if writing the LP history fails", async () => {
+      actor.update.mockRejectedValueOnce( new Error( "update failed" ) );
+
+      const error = await rejectionOf( createCharacter( baseCharacter( {
+        entries: [ entryOf( "skill", "ED4Swimming" ) ], lpEarnings: [ earning ], journalData: { name: "Log" },
+      } ) ) );
+
+      expect( error ).toBeInstanceOf( SecondStepImportError );
+      expect( actor.delete ).toHaveBeenCalledTimes( 1 );
+      expect( globalThis.JournalEntry.create ).not.toHaveBeenCalled();
     } );
 
   } );

@@ -1,6 +1,7 @@
 /**
  * @import * from "../_types.mjs";
  * @import * from "../resolvers/item-resolver.mjs";
+ * @import { LpSpending } from "./lp-tracking.mjs";
  */
 
 /**
@@ -13,6 +14,7 @@
  * `system.source.atLevel`. `undefined` if not applicable, like for talents granted by namegivers.
  * @property {boolean} isPathTalent - Whether this talent represents a Path itself (SecondStep type `pathTalent`). If
  * `true`, {@link adaptPaths} links the path to this talent.
+ * @property {LpSpending|null} lpSpending - The legend points spent on this talent, or `null` if none.
  * @property {ItemLink[]} links - The links of this talent: to its source, and to the spell attuned to it if it is a
  * matrix.
  */
@@ -27,6 +29,7 @@
  * @property {number} level - The matrix's level.
  */
 
+import { buildLpSpending } from "./lp-tracking.mjs";
 import { resolveItem } from "../resolvers/item-resolver.mjs";
 import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES } from "../config.mjs";
 
@@ -185,6 +188,7 @@ export async function adaptTalents( talents ) {
       ...linkage,
       uid:          talent.uid,
       isPathTalent: talent.type === "pathTalent",
+      lpSpending:   buildLpSpending( talent.lpCost, talent.freeRanks, talent.rank ),
       links:        buildTalentLinks( talent, linkage ),
     };
   } ) );

@@ -41,9 +41,16 @@
       "logJournalName": "Log von {characterName}",
       "logPageName":    "Log"
     },
+    "Lp":          {
+      "earningDescription":  "Verdiente Legendenpunkte, aus SecondStep importiert",
+      "spendingDescription": "{name}: Ränge {before} bis {after}, in SecondStep gekauft",
+      "warning":             {
+        "invalidLegendPoints": "Die Legendenpunkte des Charakters fehlen oder sind ungültig, daher wurde kein Verdienst in die LP-Historie eingetragen.",
+        "miscSpent":           "Der Charakter hat {count} sonstige LP-Ausgaben in SecondStep. Sie sind nicht Teil der LP-Historie."
+      }
+    },
     "Report":      {
       "deferred":    {
-        "legendPoints":    "Legendenpunkte: {count}",
         "matrixGrants":    "Matrix-Zuweisungen: {count}"
       },
       "heading":     {

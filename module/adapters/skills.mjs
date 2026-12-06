@@ -1,14 +1,17 @@
 /**
  * @import * from "../_types.mjs";
  * @import * from "../resolvers/item-resolver.mjs";
+ * @import { LpSpending } from "./lp-tracking.mjs";
  */
 
 /**
  * @typedef AdaptedSkill
  * @property {ResolvedItem} resolved - The resolved skill, with `system.level` applied.
  * @property {UUID} uid - The UID of the parsed skill.
+ * @property {LpSpending|null} lpSpending - The legend points spent on this skill, or `null` if none.
  */
 
+import { buildLpSpending } from "./lp-tracking.mjs";
 import { resolveItem } from "../resolvers/item-resolver.mjs";
 import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES } from "../config.mjs";
 
@@ -89,7 +92,7 @@ export async function adaptSkills( skills ) {
     if ( [ ED4E_SKILL_TYPES.artisan, ED4E_SKILL_TYPES.knowledge ].includes( resolvedData.system.skillType ) )
       applySpecialization( resolvedData, skill.name );
 
-    return { resolved, uid: skill.uid };
+    return { resolved, uid: skill.uid, lpSpending: buildLpSpending( skill.lpCost, skill.freeRanks, skill.rank ) };
   } ) );
 
   return { skills: adaptedSkills };

@@ -4,6 +4,7 @@
 
 import { SecondStepImportError } from "../errors.mjs";
 import { resolveLinks } from "../adapters/linking.mjs";
+import { buildLpSpendings } from "../adapters/lp-tracking.mjs";
 import { error } from "../logging/logging.mjs";
 
 /**
@@ -72,6 +73,7 @@ const isSpellKnack = entry => entry.resolved.itemType === "spellKnack";
  * has to be on the actor already.
  * @param {Actor} actor - The created actor.
  * @param {ItemEntry[]} entries - The item entries to embed.
+ * @returns {Promise<{ id: string, entry: ItemEntry }[]>} The created items with their entries.
  * @throws {SecondStepImportError} If an item was not created with the ID that was assigned to it.
  */
 async function embedItems( actor, entries ) {
@@ -83,6 +85,19 @@ async function embedItems( actor, entries ) {
   const updates = resolveLinks( embedded ).map( ( { itemId, updateData } ) => ( { _id: itemId, ...updateData } ) );
 
   if ( updates.length > 0 ) await actor.updateEmbeddedDocuments( "Item", updates );
+  return embedded;
+}
+
+/**
+ * Writes the LP history of the actor. The spendings point to their items, so this runs after the items are created.
+ * @param {Actor} actor - The created actor.
+ * @param {object[]} earnings - The data for `system.lp.earnings`.
+ * @param {{ id: string, entry: ItemEntry }[]} embedded - The created items with their entries.
+ */
+async function writeLpHistory( actor, earnings, embedded ) {
+  const spendings = buildLpSpendings( embedded );
+  if ( earnings.length === 0 && spendings.length === 0 ) return;
+  await actor.update( { "system.lp.earnings": earnings, "system.lp.spendings": spendings } );
 }
 
 /**
@@ -105,7 +120,8 @@ export async function createCharacter( adaptedCharacter ) {
   }
 
   try {
-    await embedItems( actor, entries );
+    const embedded = await embedItems( actor, entries );
+    await writeLpHistory( actor, adaptedCharacter.lpEarnings ?? [], embedded );
     const journal = journalData ? await JournalEntry.create( journalData ) : null;
     return { actor, journal };
   } catch ( cause ) {

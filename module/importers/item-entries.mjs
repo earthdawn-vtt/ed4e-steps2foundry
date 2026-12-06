@@ -60,10 +60,11 @@ function toThreadEntry( thread ) {
   };
 }
 
-/** Builds the entry of an adapted item. `links` is copied if there are any. */
+/** Builds the entry of an adapted item. `links` and `lpSpending` are copied if there are any. */
 function toEntry( kind, adapted, links = adapted.links ) {
   const entry = { kind, resolved: adapted.resolved };
   if ( links?.length ) entry.links = links;
+  if ( adapted.lpSpending ) entry.lpSpending = adapted.lpSpending;
   return entry;
 }
 

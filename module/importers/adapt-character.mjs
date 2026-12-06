@@ -13,6 +13,7 @@ import { adaptSpells } from "../adapters/spells.mjs";
 import { adaptEquipment } from "../adapters/equipment.mjs";
 import { adaptThreads } from "../adapters/threads.mjs";
 import { adaptEffects, addTalentEffects, toEffectData } from "../adapters/effects.mjs";
+import { adaptLpTracking } from "../adapters/lp-tracking.mjs";
 import { applyMatrixGrants } from "../adapters/matrix-grants.mjs";
 import { getMatrixEdid } from "../utils/system-settings.mjs";
 import { buildActorData, buildLogJournalData } from "./character-data.mjs";
@@ -63,6 +64,8 @@ export async function adaptCharacter( parsed ) {
   const effectResult = adaptEffects( parsed.effects, parsed.homebrewEffects, talentResult.talents );
   addTalentEffects( effectResult.talentEffects );
 
+  const lpResult = adaptLpTracking( parsed.legendPoints, parsed.miscSpentCount );
+
   return {
     actorData:   {
       ...buildActorData( parsed, attributesResult ),
@@ -87,10 +90,10 @@ export async function adaptCharacter( parsed ) {
     effects:        effectResult.actorEffects,
     talentEffects:  effectResult.talentEffects,
     skippedEffects: effectResult.skipped,
-    warnings:       [ ...threadResult.warnings, ...effectResult.warnings ],
+    lpEarnings:     lpResult.earnings,
+    warnings:       [ ...threadResult.warnings, ...effectResult.warnings, ...lpResult.warnings ],
     deferred:       {
-      matrixGrants:    unmatched.length,
-      legendPoints:    parsed.legendPoints,
+      matrixGrants: unmatched.length,
     },
   };
 }
