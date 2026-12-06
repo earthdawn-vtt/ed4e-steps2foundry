@@ -22,11 +22,10 @@ development file.
 1. Check `CHANGELOG.md`: rename the `Unreleased` section to the version and date, and add a new empty `Unreleased`
    section.
 2. Check `module.json`: `compatibility.verified` (Foundry) is the version tested; the system `minimum` and `verified`
-   are right. **Open item:** raise the system `minimum` to the system release that contains the cached EDID lookup, once
-   that release exists.
+   are right.
 3. Create a GitHub release with a tag `v<major>.<minor>.<patch>` (the workflow extracts the version from it). The
    workflow runs lint and tests, fills the manifest tokens, builds and checks `module.zip`, and attaches `module.json`
    and `module.zip`.
 4. After the workflow: install from `https://github.com/<repo>/releases/latest/download/module.json` in a test world,
    and check that the module loads and the import macro appears.
-5. Foundry package admin site: update the package listing, if it is listed there.
+5. Foundry package admin site: update the package listing.
