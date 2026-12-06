@@ -92,6 +92,7 @@
       "unnamed":  "Unnamed effect",
       "warning":  {
         "duplicate":           "The effect {effect} is listed more than once and was imported once.",
+        "missingExtra":        "The modifier {modifier} of the effect {effect} was not imported, it is multiplied with the effect's extra value, which is missing.",
         "modifierNotImported": "The modifier {modifier} of the effect {effect} was not imported, the system has no matching value.",
         "unknownTalent":       "The talent {talent} of the effect {effect} is not a talent of this character, so its modifier was not imported."
       }

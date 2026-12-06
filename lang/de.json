@@ -92,6 +92,7 @@
       "unnamed":  "Unbenannter Effekt",
       "warning":  {
         "duplicate":           "Der Effekt {effect} ist mehrfach aufgeführt und wurde einmal importiert.",
+        "missingExtra":        "Der Modifikator {modifier} des Effekts {effect} wurde nicht importiert, er wird mit dem Zusatzwert des Effekts multipliziert, der fehlt.",
         "modifierNotImported": "Der Modifikator {modifier} des Effekts {effect} wurde nicht importiert, das System hat keinen passenden Wert.",
         "unknownTalent":       "Das Talent {talent} des Effekts {effect} ist kein Talent dieses Charakters, daher wurde sein Modifikator nicht importiert."
       }

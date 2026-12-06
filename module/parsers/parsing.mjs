@@ -493,7 +493,7 @@ function parseEffect( effect ) {
     id:       splitSourceId( effect.ID ),
     active:   parseBoolean( effect.Active ),
     lp:       optionalNumber( effect.LP ),
-    extra:    toNumber( effect.Extra ),
+    extra:    toNumber( effect.Extra, null ),
     source:   normalizeEnumToken( effect.Source ),
     category: normalizeEnumToken( effect.Category ),
   };

@@ -272,6 +272,17 @@ describe( "parseSecondStepExport", () => {
       expect( effects.some( effect => effect.category === "legendPointsAward" ) ).toBe( true );
     } );
 
+    it( "parses Extra as a number, and as null if it is missing or not a number", () => {
+      const raw = structuredClone( rawExport );
+      raw.Effects = [ { ...raw.Effects[ 0 ], Extra: "5" }, { ...raw.Effects[ 0 ], Extra: null } ];
+      delete raw.Effects[ 0 ].Extra;
+      raw.Effects.push( { ...raw.Effects[ 1 ], Extra: "abc" }, { ...raw.Effects[ 1 ], Extra: 3 } );
+
+      const { effects } = parseSecondStepExport( raw );
+
+      expect( effects.map( effect => effect.extra ) ).toEqual( [ null, null, null, 3 ] );
+    } );
+
     it( "does not throw on effect modifiers lacking IsRaisable, leaving it undefined", () => {
       const { homebrewEffects } = parseSecondStepExport( rawExport );
       const customEffect = homebrewEffects.find( effect => effect.id.secondStepId === "1495f853-87d4-42b5-a0de-932d20f2472a" );

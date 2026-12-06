@@ -51,6 +51,16 @@ describe( "adaptEffects", () => {
     expect( actorEffects[ 0 ].changes[ 0 ].value ).toBe( expected );
   } );
 
+  it( "skips a multipliable modifier with a warning if Extra is missing, and keeps the others", () => {
+    const { actorEffects, warnings } = adapt( ...withModifiers(
+      [ parsedEffectModifier( { multipliable: true } ), parsedEffectModifier( { modifier: 3 } ) ],
+      { extra: null },
+    ) );
+
+    expect( warnings ).toEqual( [ "S2F.Effect.warning.missingExtra" ] );
+    expect( actorEffects[ 0 ].changes ).toEqual( [ { key: MELEE_ATTACKS, value: 3, phase: "final" } ] );
+  } );
+
   it.each( [
     [ "an inactive effect", { active: false }, "long" ],
     [ "a short effect", {}, "short" ],

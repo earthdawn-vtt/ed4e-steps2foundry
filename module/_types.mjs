@@ -274,7 +274,8 @@
  * @property {ParsedIdSource} id - The ID or UUID of the entity that causes the effect.
  * @property {boolean} active - Whether the effect is currently active.
  * @property {number} [lp] - How much LP this effect costs or gives.
- * @property {number} extra - The numeric modifier of this effect, like the number to add to the rank of a talent.
+ * @property {number|null} extra - The numeric modifier of this effect, like the number to add to the rank of a talent.
+ * `null` if it is missing or not a number.
  * @property {NormalizedEffectSource} source - Whether this effect comes from the character itself or from an external source.
  * @property {NormalizedEffectCategory} category - The category of the effect.
  */

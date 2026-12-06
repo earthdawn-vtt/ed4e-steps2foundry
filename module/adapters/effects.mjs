@@ -142,6 +142,10 @@ function adaptEffect( effect, homebrew, adaptedTalents ) {
       warnings.push( notImported );
       continue;
     }
+    if ( modifier.multipliable && effect.extra === null ) {
+      warnings.push( _loc( "S2F.Effect.warning.missingExtra", { modifier: modifier.id, effect: name } ) );
+      continue;
+    }
     const value = modifier.multipliable ? modifier.modifier * effect.extra : modifier.modifier;
 
     if ( modifier.category === TALENT_MODIFIER_CATEGORY ) {
