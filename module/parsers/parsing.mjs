@@ -471,7 +471,7 @@ function parseHomebrewEffect( effect ) {
 
 // endregion
 
-// region Secon Step Parser
+// region Second Step Parser
 
 /**
  *
