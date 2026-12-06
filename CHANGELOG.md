@@ -26,3 +26,6 @@ All notable changes to this module are documented here. The format follows
 
 - The LP history has no spendings for attribute increases, spells, knacks and other spendings (`MiscSpent`),
   because the export has no costs for them. The current legend points can therefore be higher than in SecondStep.
+- Not planned: weaving threads to pattern items or to a group's true pattern (no pattern items or group actors are
+  created; threads are woven by hand).
+- Not planned: per-rank effect tables for threads; a thread's effect adds its rank to its target.
