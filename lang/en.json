@@ -1,15 +1,140 @@
 {
-  "CONTEXT.ImportFromSecStep": "Import from 2ndStep",
-  "CONTEXT.ImportSecStep": "Import 2ndStep",
-
-  "JOURNAL.ImportLogEntryName": "Step2ED - Import Log for {name}",
-  "JOURNAL.NamesJournal": "{name}'s Journal",
-  "JOURNAL.MissingCompItem": "Could not retrieve item \"{itemName}\" from compendium \"{compendiumName}\"",
-
-  "ERROR.InvalidSecStepFile": "The uploaded file is not a valid Second Step JSON File.",
-  "ERROR.UnableToImport": "Sorry, something went wrong. Have a look at the console (F12) or write a bug report.",
-
-  "WARNING.NoFirstDiscipline": "The uploaded file does not contain a first discipline.",
-
-  "INFO.SuccessfullImport": "Successfully imported character {name}. Nice!"
+  "S2F": {
+    "Character":   {
+      "unnamed": "Unnamed"
+    },
+    "Description": {
+      "age":     "Age",
+      "eyes":    "Eyes",
+      "gender":  "Gender",
+      "hair":    "Hair",
+      "height":  "Height",
+      "passion": "Passion",
+      "player":  "Player",
+      "skin":    "Skin",
+      "traits":  "Traits",
+      "weight":  "Weight"
+    },
+    "Error":       {
+      "importFailed":        "Importing the character failed.",
+      "invalidFile":         "The file is not a valid SecondStep export.",
+      "noActorPermission":   "You do not have permission to create actors.",
+      "noJournalPermission": "You do not have permission to create journal entries.",
+      "unexpected":          "An unexpected error occurred."
+    },
+    "Import":      {
+      "alreadyRunning": "An import is already running.",
+      "chooseFiles":    "Select one or more SecondStep files (*.json)",
+      "dialogTitle":    "Import from SecondStep",
+      "import":         "Import",
+      "imported":       "Imported {count} of {total} files.",
+      "logFailed":      "The import log could not be written. You may lack the permission to create journal entries.",
+      "noFile":         "No file selected.",
+      "macroName":      "Import from SecondStep"
+    },
+    "Journal":     {
+      "attemptSummary": "{user} imported {total} file(s): {succeeded} succeeded, {failed} failed.",
+      "attemptTitle":   "Import {time} UTC",
+      "fileTitle":      "{fileName}: {characterName}",
+      "fileTitleFailed": "{fileName} (failed)",
+      "importLogName":  "Steps2Foundry Imports ({userName})",
+      "logJournalName": "Log: {characterName}",
+      "logPageName":    "Log"
+    },
+    "Lp":          {
+      "earningDescription":  "Legend points earned, imported from SecondStep",
+      "spendingDescription": "{name}: ranks {before} to {after}, bought in SecondStep",
+      "warning":             {
+        "invalidLegendPoints": "The legend points of the character are missing or invalid, so no earning was added to the LP history.",
+        "miscSpent":           "The character has {count} other LP spendings in SecondStep. They are not part of the LP history."
+      }
+    },
+    "Report":      {
+      "deferred":    {
+        "matrixGrants":    "Matrix grants: {count}"
+      },
+      "heading":     {
+        "deferred":    "Not imported",
+        "lp":          "Legend points",
+        "resolutions": "Resolved items",
+        "skippedKnacks": "Knacks not imported ({count})",
+        "effects":      "Imported effects ({count})",
+        "skippedEffects": "Effects not imported ({count})",
+        "skippedMagic": "Skipped magic ({count})",
+        "threads":     "Threads still to be woven ({count})",
+        "unresolved":  "Unresolved items",
+        "warnings":    "Warnings"
+      },
+      "kind":        {
+        "discipline":      "Disciplines ({count})",
+        "equipment":       "Equipment ({count})",
+        "knack":           "Knacks ({count})",
+        "namegiver":       "Namegivers ({count})",
+        "path":            "Paths ({count})",
+        "questor":         "Questors ({count})",
+        "questorDevotion": "Questor devotions ({count})",
+        "skill":           "Skills ({count})",
+        "spell":           "Spells ({count})",
+        "talent":          "Talents ({count})"
+      },
+      "abilityEffectsNote": "Effects on talents and skills are created, but the system does not apply them yet.",
+      "lp":          {
+        "earned": "Earned: {count}",
+        "note":   "Only talents and skills are in the LP history. Attribute increases, spells and knacks are not, so the current legend points can be higher than in SecondStep.",
+        "spent":  "Spent on talents and skills: {count}"
+      },
+      "resolutions": {
+        "edid":        "Found by EDID: {count}",
+        "synthesized": "Synthesized: {count}",
+        "uuid":        "Found by UUID: {count}"
+      },
+      "effectOnTalent": "{effect} (on the talent {talent})",
+      "threadLine":  "{pattern}, rank {rank}, target: {target}",
+      "threadsNote": "These threads are not woven to any pattern yet. Create or choose the pattern item and weave them by hand."
+    },
+    "Effect":      {
+      "details":  "Source: {source}. Duration: {duration}.",
+      "duration": {
+        "long":  "long",
+        "short": "short (imported disabled)"
+      },
+      "source":   {
+        "external": "external",
+        "self":     "self"
+      },
+      "unnamed":  "Unnamed effect",
+      "warning":  {
+        "duplicate":           "The effect {effect} is listed more than once and was imported once.",
+        "missingExtra":        "The modifier {modifier} of the effect {effect} was not imported, it is multiplied with the effect's extra value, which is missing.",
+        "modifierNotImported": "The modifier {modifier} of the effect {effect} was not imported, the system has no matching value.",
+        "unknownTalent":       "The talent {talent} of the effect {effect} is not a talent of this character, so its modifier was not imported."
+      }
+    },
+    "Thread":      {
+      "description": "Thread of {pattern}, rank {rank}, target: {target}.",
+      "stat":        {
+        "durability":      "Durability",
+        "mysticalArmor":   "Mystic Armor",
+        "mysticalDefense": "Mystic Defense",
+        "physicalDefense": "Physical Defense",
+        "socialDefense":   "Social Defense",
+        "woundThreshold":  "Wound Threshold"
+      },
+      "warning":     {
+        "invalidRank":   "A thread of {pattern} has no valid rank and was not imported.",
+        "targetWithoutEdid": "Thread target {name} was not found in a compendium and has no EDID, so the thread has no effect.",
+        "unknownTarget": "Thread target {uid} is not a talent or skill of this character."
+      }
+    },
+    "Synthesized": {
+      "Name": {
+        "Coin":            {
+          "copper": "Copper",
+          "gold":   "Gold",
+          "silver": "Silver"
+        },
+        "questorDevotion": "Questor"
+      }
+    }
+  }
 }

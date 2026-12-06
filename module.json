@@ -1,54 +1,134 @@
 {
-  "name": "ed4-steps2foundry",
+  "id": "ed4e-steps2foundry",
   "title": "Steps2Foundry - An Earthdawn character importer",
-  "description": "A module to import characters created with SecondStep (secondstep.dk) into the Earthdawn game system.",
+  "description": "Import characters exported from SecondStep (secondstep.dk) into the Earthdawn game system.",
   "version": "#{VERSION}#",
-  "library": "false",
-  "manifestPlusVersion": "1.0.0",
   "authors": [
     {
       "name": "qrizzl",
-      "url": "https://github.com/ChristopherSD",
-      "discord": "Doc_D [he/they]#1791"
+      "url": "https://github.com/qrizzl",
+      "discord": "qrizzl",
+      "ko-fi": "https://ko-fi.com/qrizzl"
     }
   ],
   "relationships": {
     "systems": [
       {
-        "id": "earthdawn4e",
+        "id": "ed4e",
         "compatibility": {
-          "minimum": "0.8",
-          "verified": "0.8"
+          "minimum": "1.1.0",
+          "verified": "1.1.0"
         }
       }
     ],
-    "requires": [
-      {
-        "id": "lib-wrapper",
-        "type": "",
-        "manifest": "",
-        "compatibility": {
-          "minimum": "1.2.0",
-          "verified": "1.4.0",
-          "maximum": "2.0.0"
-        }
-      },
+    "recommends": [
       {
         "id": "earthdawn-pg-compendium",
         "type": "module",
-        "manifest": ""
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like talents, skills, namegivers, disciplines, and more) for the best import results in English."
+      },
+      {
+        "id": "earthdawnspielerhandbuch",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like talents, skills, namegivers, disciplines, and more) for the best import results in German."
+      },
+      {
+        "id": "earthdawn-gm-compendium",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like thread items) for the best import results in English."
+      },
+      {
+        "id": "earthdawnspielleiterhandbuch",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like thread items) for the best import results in German."
+      },
+      {
+        "id": "earthdawn-companion",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like knacks, equipment, and more) for the best import results in English."
+      },
+      {
+        "id": "earthdawnkompendium",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like knacks, equipment, and more) for the best import results in German."
+      },
+      {
+        "id": "earthdawn-mystic-paths",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like disciplines, spells, and more) for the best import results in English."
+      },
+      {
+        "id": "earthdawnmystischepfade",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like disciplines, spells, and more) for the best import results in German."
+      },
+      {
+        "id": "earthdawn-questors",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like questors and devotions) for the best import results in English."
+      },
+      {
+        "id": "earthdawnquestoren",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like questors and devotions) for the best import results in German."
+      },
+      {
+        "id": "ed-deeper-secrets",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.1.0",
+          "verified": "14.1.0"
+        },
+        "reason": "Provides standard items (like spells, spell knacks, binding secrets, and more) for the best import results in English. There is currently no support for German."
       }
     ]
   },
   "compatibility": {
-    "minimum": 11,
-    "verified": 11.315
+    "minimum": "14.371",
+    "verified": "14.371"
   },
   "esmodules": [
-    "/scripts/main.js"
-  ],
-  "scripts": [
-    "/scripts/main.js"
+    "steps2foundry.mjs"
   ],
   "languages": [
     {

@@ -1,15 +1,140 @@
 {
-  "CONTEXT.ImportFromSecStep": "Importiere von SecondStep",
-  "CONTEXT.ImportSecStep": "Importiere SecondStep",
-
-  "JOURNAL.ImportLogEntryName": "Step2ED - Import Log für {name}",
-  "JOURNAL.NamesJournal": "{name}s Journal",
-  "JOURNAL.MissingCompItem": "Das Item \"{itemName}\" wurde nicht im Kompendium \"{compendiumName}\" gefunden",
-
-  "ERROR.InvalidSecStepFile": "Die hochgeladene Datei ist keine valide Second Step JSON-Datei.",
-  "ERROR.UnableToImport": "Sorry, da ist was schief gegangen. Schau mal in die Konsole (F12) oder schreibe eine bug report in Github.",
-
-  "WARNING.NoFirstDiscipline": "Die hochgeladene Datei enthält keine erste Disziplin.",
-
-  "INFO.SuccessfullImport": "Character {name} erfolgreich importiert. Knorke!"
+  "S2F": {
+    "Character":   {
+      "unnamed": "Namenlos"
+    },
+    "Description": {
+      "age":     "Alter",
+      "eyes":    "Augen",
+      "gender":  "Geschlecht",
+      "hair":    "Haare",
+      "height":  "Größe",
+      "passion": "Passion",
+      "player":  "Spieler_in",
+      "skin":    "Haut",
+      "traits":  "Charakterzüge",
+      "weight":  "Gewicht"
+    },
+    "Error":       {
+      "importFailed":        "Der Import des Charakters ist fehlgeschlagen.",
+      "invalidFile":         "Die Datei ist kein gültiger SecondStep-Export.",
+      "noActorPermission":   "Du hast keine Berechtigung, Akteure zu erstellen.",
+      "noJournalPermission": "Du hast keine Berechtigung, Journaleinträge zu erstellen.",
+      "unexpected":          "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "Import":      {
+      "alreadyRunning": "Ein Import läuft bereits.",
+      "chooseFiles":    "Wähle eine oder mehrere SecondStep-Dateien (*.json)",
+      "dialogTitle":    "Import aus SecondStep",
+      "import":         "Importieren",
+      "imported":       "{count} von {total} Dateien importiert.",
+      "logFailed":      "Das Import-Protokoll konnte nicht geschrieben werden. Eventuell fehlt die Berechtigung, Journaleinträge zu erstellen.",
+      "noFile":         "Keine Datei ausgewählt.",
+      "macroName":      "Import aus SecondStep"
+    },
+    "Journal":     {
+      "attemptSummary": "{user} hat {total} Datei(en) importiert: {succeeded} erfolgreich, {failed} fehlgeschlagen.",
+      "attemptTitle":   "Import {time} UTC",
+      "fileTitle":      "{fileName}: {characterName}",
+      "fileTitleFailed": "{fileName} (fehlgeschlagen)",
+      "importLogName":  "Steps2Foundry-Importe ({userName})",
+      "logJournalName": "Log von {characterName}",
+      "logPageName":    "Log"
+    },
+    "Lp":          {
+      "earningDescription":  "Verdiente Legendenpunkte, aus SecondStep importiert",
+      "spendingDescription": "{name}: Ränge {before} bis {after}, in SecondStep gekauft",
+      "warning":             {
+        "invalidLegendPoints": "Die Legendenpunkte des Charakters fehlen oder sind ungültig, daher wurde kein Verdienst in die LP-Historie eingetragen.",
+        "miscSpent":           "Der Charakter hat {count} sonstige LP-Ausgaben in SecondStep. Sie sind nicht Teil der LP-Historie."
+      }
+    },
+    "Report":      {
+      "deferred":    {
+        "matrixGrants":    "Matrix-Zuweisungen: {count}"
+      },
+      "heading":     {
+        "deferred":    "Nicht importiert",
+        "lp":          "Legendenpunkte",
+        "resolutions": "Aufgelöste Items",
+        "skippedKnacks": "Nicht importierte Knacks ({count})",
+        "effects":      "Importierte Effekte ({count})",
+        "skippedEffects": "Nicht importierte Effekte ({count})",
+        "skippedMagic": "Übersprungene Magie ({count})",
+        "threads":     "Noch zu webende Fäden ({count})",
+        "unresolved":  "Unaufgelöste Items",
+        "warnings":    "Warnungen"
+      },
+      "kind":        {
+        "discipline":      "Disziplinen ({count})",
+        "equipment":       "Ausrüstung ({count})",
+        "knack":           "Kniffe ({count})",
+        "namegiver":       "Namensgeber ({count})",
+        "path":            "Pfade ({count})",
+        "questor":         "Questoren ({count})",
+        "questorDevotion": "Questor-Hingabe ({count})",
+        "skill":           "Fertigkeiten ({count})",
+        "spell":           "Zauber ({count})",
+        "talent":          "Talente ({count})"
+      },
+      "abilityEffectsNote": "Effekte auf Talente und Fertigkeiten werden angelegt, aber vom System noch nicht angewendet.",
+      "lp":          {
+        "earned": "Verdient: {count}",
+        "note":   "Nur Talente und Fertigkeiten stehen in der LP-Historie. Attributsteigerungen, Zauber und Knacks nicht, daher können die aktuellen Legendenpunkte höher sein als in SecondStep.",
+        "spent":  "Für Talente und Fertigkeiten ausgegeben: {count}"
+      },
+      "resolutions": {
+        "edid":        "Über EDID gefunden: {count}",
+        "synthesized": "Synthetisiert: {count}",
+        "uuid":        "Über UUID gefunden: {count}"
+      },
+      "effectOnTalent": "{effect} (auf dem Talent {talent})",
+      "threadLine":  "{pattern}, Rang {rank}, Ziel: {target}",
+      "threadsNote": "Diese Fäden sind noch mit keinem Muster verwoben. Lege das Musterobjekt an oder wähle es aus und webe sie von Hand."
+    },
+    "Effect":      {
+      "details":  "Quelle: {source}. Dauer: {duration}.",
+      "duration": {
+        "long":  "lang",
+        "short": "kurz (deaktiviert importiert)"
+      },
+      "source":   {
+        "external": "extern",
+        "self":     "selbst"
+      },
+      "unnamed":  "Unbenannter Effekt",
+      "warning":  {
+        "duplicate":           "Der Effekt {effect} ist mehrfach aufgeführt und wurde einmal importiert.",
+        "missingExtra":        "Der Modifikator {modifier} des Effekts {effect} wurde nicht importiert, er wird mit dem Zusatzwert des Effekts multipliziert, der fehlt.",
+        "modifierNotImported": "Der Modifikator {modifier} des Effekts {effect} wurde nicht importiert, das System hat keinen passenden Wert.",
+        "unknownTalent":       "Das Talent {talent} des Effekts {effect} ist kein Talent dieses Charakters, daher wurde sein Modifikator nicht importiert."
+      }
+    },
+    "Thread":      {
+      "description": "Faden von {pattern}, Rang {rank}, Ziel: {target}.",
+      "stat":        {
+        "durability":      "Haltbarkeit",
+        "mysticalArmor":   "Mystische Rüstung",
+        "mysticalDefense": "Mystische Verteidigung",
+        "physicalDefense": "Körperliche Verteidigung",
+        "socialDefense":   "Soziale Verteidigung",
+        "woundThreshold":  "Wundschwelle"
+      },
+      "warning":     {
+        "invalidRank":   "Ein Faden von {pattern} hat keinen gültigen Rang und wurde nicht importiert.",
+        "targetWithoutEdid": "Das Fadenziel {name} wurde in keinem Kompendium gefunden und hat keine EDID, daher hat der Faden keinen Effekt.",
+        "unknownTarget": "Das Fadenziel {uid} ist weder ein Talent noch eine Fertigkeit dieses Charakters."
+      }
+    },
+    "Synthesized": {
+      "Name": {
+        "Coin":            {
+          "copper": "Kupfer",
+          "gold":   "Gold",
+          "silver": "Silber"
+        },
+        "questorDevotion": "Questor"
+      }
+    }
+  }
 }
