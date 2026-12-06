@@ -20,7 +20,9 @@ All notable changes to this module are documented here. The format follows
   skills are created but not applied until the system supports it.
 - Homebrew effects as Active Effects on the character and on talents. Built-in SecondStep effects are listed in the
   import log.
+- LP history: the legend points earned, and one spending per talent and skill with the LP spent on it.
 
 ### Known limits
 
-- LP history is not imported yet.
+- The LP history has no spendings for attribute increases, spells, knacks, circles and other spendings (`MiscSpent`),
+  because the export has no costs for them. The current legend points can therefore be higher than in SecondStep.
