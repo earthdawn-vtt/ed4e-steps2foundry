@@ -1,5 +1,15 @@
 /**
  * @import * from "../_types.mjs"
+ * @import * from "./run-import.mjs";
+ */
+
+/**
+ * @typedef {object} JournalPageData
+ * @property {string} name - The title of the page. Plain text, not HTML.
+ * @property {"text"} type - The page type.
+ * @property {{ show: boolean, level: number }} title - Whether and on which heading level the title is shown.
+ * @property {{ content: string, format: number }} text - The HTML content. `format` is 1 for HTML.
+ * @property {number} sort - The position of the page in the journal.
  */
 
 import { MODULE_ID } from "../config.mjs";

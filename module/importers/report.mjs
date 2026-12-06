@@ -1,5 +1,13 @@
 /**
- * @import { AdaptedCharacter, ImportReport, ImportReportItem } from "../_types.mjs";
+ * @import { AdaptedCharacter, ImportReport } from "../_types.mjs";
+ */
+
+/**
+ * @typedef ImportReportItem
+ * @property {ItemEntryKind} kind - The kind of the unresolved entry.
+ * @property {string} name - The name of the (synthesized) item.
+ * @property {string} itemType - The expected Foundry item type.
+ * @property {string} secondStepId - The SecondStep ID that could not be resolved.
  */
 
 import { MODULE_ID } from "../config.mjs";

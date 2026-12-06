@@ -1,5 +1,16 @@
 /**
  * @import * from "../_types.mjs";
+ * @import * from "./export-types.mjs";
+ */
+
+/**
+ * A tier of a questor devotion.
+ * @typedef {"follower"|"adherent"|"exemplar"} QuestorDevotionTier
+ */
+
+/**
+ * The EAE actor change key a Second Step thread target maps to, or `null` for an empty thread.
+ * @typedef {string|null} MappedSecondStepThreadTarget
  */
 
 import { lowerCaseFirstLetter } from "../utils/string.mjs";

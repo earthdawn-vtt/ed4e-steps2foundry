@@ -2,6 +2,27 @@
  * @import * from "../_types.mjs"
  */
 
+/**
+ * @typedef {object} ImportErrorDescription
+ * @property {string} message - The localized message for the user.
+ * @property {string|null} cause - The message of what caused the error, if there is anything to tell.
+ */
+
+/**
+ * @typedef {object} ImportFileResult
+ * @property {string} fileName - The name of the imported file.
+ * @property {"success"|"failed"} status - Whether the file was imported.
+ * @property {ImportReport} [report] - The report of the import. Only if `status` is `success`.
+ * @property {ImportErrorDescription} [error] - What went wrong. Only if `status` is `failed`.
+ */
+
+/**
+ * @typedef {object} ImportAttempt
+ * @property {number} startedAt - When the attempt started, in milliseconds since the epoch.
+ * @property {string} userName - The name of the user who imported.
+ * @property {ImportFileResult[]} results - One result per selected file, in the order of the files.
+ */
+
 import { SecondStepFormatError, SecondStepImportError } from "../errors.mjs";
 import { error as logError, warn as logWarn } from "../logging/logging.mjs";
 import { importSecondStepCharacter } from "./import-character.mjs";
