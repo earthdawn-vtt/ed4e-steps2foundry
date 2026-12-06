@@ -284,6 +284,8 @@
  * @property {NormalizedEffectModifierCategory} category - The category of the modifier.
  * @property {SecondStepExportCombatEffectTarget|SecondStepExportHealthEffectTarget|SecondStepExportAttributeStepEffectTarget|string} id - The target of the
  * modifier depending on the category. Can be an ability ID.
+ * @property {string|null} key - The EAE actor change key of the target, or `null` if ed4e has none (like for an
+ * ability ID, `Text`, `LP` or `UaAtk`).
  * @property {number|string} modifier - The modifier value.
  * @property {boolean} [multipliable] - Whether the modifier can be multiplied.
  * @property {boolean} [raisable] - Whether the extra talent's rank can be raised with LP.'

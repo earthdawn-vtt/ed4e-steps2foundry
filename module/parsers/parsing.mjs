@@ -72,18 +72,64 @@ const SECOND_STEP_THREAD_TO_EAE_TARGET = Object.freeze( {
 } );
 
 /**
+ * Maps the targets of Second Step effect modifiers to EAE actor change keys, by modifier category. Targets that are
+ * not listed (like `UaAtk`, `SplEff` or `Empty`) have no matching change key in ed4e.
+ * @satisfies {Readonly<Record<string, Readonly<Record<string, string>>>>}
+ */
+const SECOND_STEP_MODIFIER_TO_EAE_TARGET = Object.freeze( {
+  astep:  Object.freeze( {
+    "dexstep": "system.attributes.dex.step",
+    "strstep": "system.attributes.str.step",
+    "toustep": "system.attributes.tou.step",
+    "perstep": "system.attributes.per.step",
+    "wilstep": "system.attributes.wil.step",
+    "chastep": "system.attributes.cha.step",
+  } ),
+  combat: Object.freeze( {
+    "mlatk":  "system.globalModifiers.allCloseAttacks.value",
+    "mldam":  "system.globalModifiers.allCloseDamage.value",
+    "rngatk": "system.globalModifiers.allRangedAttacks.value",
+    "rngdam": "system.globalModifiers.allRangedDamage.value",
+    "cast":   "system.globalModifiers.allSpellcasting.value",
+  } ),
+  health: Object.freeze( {
+    "uncon":   "system.characteristics.health.unconscious",
+    "death":   "system.characteristics.health.death",
+    "wndth":   "system.characteristics.health.woundThreshold",
+    "dur":     "system.durabilityBonus",
+    "rectest": "system.characteristics.recoveryTestsResource.max",
+    "recstep": "system.characteristics.recoveryTestsResource.step",
+  } ),
+} );
+
+/**
  * The phase of the changes for each EAE change key. Copied from `module/config/effects.mjs` of the ed4e system. Keys
  * that are not listed here (like `system.level`) use `"initial"`.
- * @type {Readonly<Record<string, "initial"|"final">>}
+ * @type {Readonly<Record<string, "initial"|"derived"|"final">>}
  */
 export const EAE_CHANGE_PHASE = Object.freeze( {
-  "system.characteristics.defenses.physical.value": "final",
-  "system.characteristics.defenses.mystical.value": "final",
-  "system.characteristics.defenses.social.value":   "final",
-  "system.characteristics.armor.mystical.value":    "final",
-  "system.characteristics.health.woundThreshold":   "final",
-  "system.durabilityBonus":                         "initial",
-  "system.level":                                   "initial",
+  "system.characteristics.defenses.physical.value":     "final",
+  "system.characteristics.defenses.mystical.value":     "final",
+  "system.characteristics.defenses.social.value":       "final",
+  "system.characteristics.armor.mystical.value":        "final",
+  "system.characteristics.health.woundThreshold":       "final",
+  "system.characteristics.health.death":                "final",
+  "system.characteristics.health.unconscious":          "derived",
+  "system.characteristics.recoveryTestsResource.max":   "final",
+  "system.characteristics.recoveryTestsResource.step":  "final",
+  "system.attributes.dex.step":                         "derived",
+  "system.attributes.str.step":                         "derived",
+  "system.attributes.tou.step":                         "derived",
+  "system.attributes.per.step":                         "derived",
+  "system.attributes.wil.step":                         "derived",
+  "system.attributes.cha.step":                         "derived",
+  "system.globalModifiers.allCloseAttacks.value":       "final",
+  "system.globalModifiers.allCloseDamage.value":        "final",
+  "system.globalModifiers.allRangedAttacks.value":      "final",
+  "system.globalModifiers.allRangedDamage.value":       "final",
+  "system.globalModifiers.allSpellcasting.value":       "final",
+  "system.durabilityBonus":                             "initial",
+  "system.level":                                       "initial",
 } );
 
 // endregion
@@ -454,14 +500,29 @@ function parseEffect( effect ) {
 }
 
 /**
+ * Maps the target of an effect modifier to an EAE actor change key.
+ * @param {string} category - The normalized modifier category.
+ * @param {string} target - The raw target, like `"StrStep"`.
+ * @returns {string|null} The change key, or `null` if ed4e has none for this target.
+ */
+function parseModifierTarget( category, target ) {
+  if ( !Object.hasOwn( SECOND_STEP_MODIFIER_TO_EAE_TARGET, category ) || typeof target !== "string" ) return null;
+  const targets = SECOND_STEP_MODIFIER_TO_EAE_TARGET[ category ];
+  const normalizedTarget = target.trim().toLowerCase();
+  return Object.hasOwn( targets, normalizedTarget ) ? targets[ normalizedTarget ] : null;
+}
+
+/**
  * Parse provided effect modifier data.
  * @param {SecondStepExportEffectModifier} modifier
  * @returns {ParsedEffectModifier}
  */
 function parseEffectModifier( modifier ) {
+  const category = normalizeEnumToken( modifier.Category );
   return {
-    category:     normalizeEnumToken( modifier.Category ),
+    category,
     id:           modifier.ID,
+    key:          parseModifierTarget( category, modifier.ID ),
     modifier:     toNumber( modifier.Modifier, null ) ?? modifier.Modifier,
     multipliable: optionalBoolean( modifier.IsMultipliable ),
     raisable:     optionalBoolean( modifier.IsRaisable ),

@@ -289,6 +289,23 @@ describe( "parseSecondStepExport", () => {
       expect( textModifier.modifier ).toBe( "text effect value 2200" );
     } );
 
+    it( "maps modifier targets to change keys, and to null if ed4e has none", () => {
+      const { homebrewEffects } = parseSecondStepExport( rawExport );
+      const keysById = Object.fromEntries( homebrewEffects
+        .flatMap( effect => effect.modifiers )
+        .map( modifier => [ `${ modifier.category }:${ modifier.id }`, modifier.key ] ) );
+
+      expect( keysById ).toEqual( {
+        "lp:Empty":              null,
+        "astep:StrStep":         "system.attributes.str.step",
+        "combat:MlAtk":          "system.globalModifiers.allCloseAttacks.value",
+        "text:Empty":            null,
+        "xtalent:ED4AnimalBond": null,
+        "talent:ED4AvoidBlow":   null,
+        "health:RecStep":        "system.characteristics.recoveryTestsResource.step",
+      } );
+    } );
+
     it( "preserves a legitimate modifier value of 0 from an empty-string source", () => {
       const { homebrewEffects } = parseSecondStepExport( rawExport );
       const lpAward = homebrewEffects.find( effect => effect.id.secondStepId === "f5f0aa9f-468d-4922-890b-9ad45b443711" );
