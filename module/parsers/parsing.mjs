@@ -386,6 +386,7 @@ function parseSkill( skill ) {
     id:        splitSourceId( skill.ID ),
     rank:      toNumber( skill.Rank ),
     freeRanks: toNumber( skill.Freerank ),
+    lpCost:    toNumber( skill.Cost, 0 ),
     category:  normalizeEnumToken( skill.Category ),
     uid:       skill.UID,
     attribute: mapAttributeToAbbreviation( skill.Attribute ) ?? null,
@@ -586,6 +587,7 @@ export function parseSecondStepExport( raw ) {
     damage:          toNumber( raw.Damage ),
     wounds:          toNumber( raw.Wounds ),
     legendPoints:    toNumber( raw.LegendPoints ),
+    miscSpentCount:  ( raw.MiscSpent ?? [] ).length,
   };
 }
 

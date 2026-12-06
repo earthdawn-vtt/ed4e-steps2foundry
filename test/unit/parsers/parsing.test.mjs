@@ -262,6 +262,27 @@ describe( "parseSecondStepExport", () => {
     } );
   } );
 
+  describe( "legend points", () => {
+    it( "parses the LP cost of skills, with 0 if it is missing", () => {
+      const raw = structuredClone( rawExport );
+      delete raw.Skills[ 0 ].Cost;
+
+      const { skills } = parseSecondStepExport( raw );
+
+      expect( skills[ 0 ].lpCost ).toBe( 0 );
+      expect( skills.find( skill => skill.name === "Accounting" ).lpCost ).toBe( 4700 );
+    } );
+
+    it( "counts the entries of MiscSpent, with 0 if it is missing", () => {
+      const raw = structuredClone( rawExport );
+      raw.MiscSpent = [ {}, {} ];
+
+      expect( parseSecondStepExport( raw ).miscSpentCount ).toBe( 2 );
+      delete raw.MiscSpent;
+      expect( parseSecondStepExport( raw ).miscSpentCount ).toBe( 0 );
+    } );
+  } );
+
   describe( "effects & homebrew", () => {
     it( "normalizes effect source and category", () => {
       const { effects } = parseSecondStepExport( rawExport );

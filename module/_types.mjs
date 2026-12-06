@@ -204,6 +204,7 @@
  * @property {ParsedIdSource} id - ID of the skill.
  * @property {number} rank - The rank of the skill.
  * @property {number} freeRanks - The number of ranks that were assigned for free at character creation.
+ * @property {number} lpCost - The legend points spent on the skill; 0 if missing.
  * @property {NormalizedSkillCategory} category - The category of the skill.
  * @property {UUID} uid - The unique ID of this skill.
  * @property {string|null} attribute - The attribute the skill is based on, if any. As the 3-letter lowercase abbreviation.
@@ -332,6 +333,7 @@
  * @property {number} damage - How much damage this character currently has.
  * @property {number} wounds - How many wounds this character currently has.
  * @property {number} legendPoints - Amount of total Legend Points this character has.
+ * @property {number} miscSpentCount - The number of entries in `MiscSpent`, which is not imported.
  */
 
 // endregion
