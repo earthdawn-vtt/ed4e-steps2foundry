@@ -24,7 +24,6 @@
  * @property {string} [abilityEdid] - Only for `"ability"`.
  */
 
-import { EAE_CHANGE_PHASE } from "../parsers/parsing.mjs";
 import { escapeHtml, splitCamelCase } from "../utils/string.mjs";
 
 // region Translation tables SecondStep -> ed4e
@@ -46,15 +45,6 @@ const GROUP_TRUE_PATTERN_ID = "GroupTruePattern";
 const ABILITY_LEVEL_KEY = "system.level";
 
 // endregion
-
-/**
- * Gets the phase of a change key.
- * @param {string} key - The change key.
- * @returns {"initial"|"final"} The phase.
- */
-export function getChangePhase( key ) {
-  return EAE_CHANGE_PHASE[ key ] ?? "initial";
-}
 
 /**
  * Finds the item with the given UID among the adapted talents and skills.

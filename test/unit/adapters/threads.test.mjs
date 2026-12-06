@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { adaptThreads, getChangePhase } from "../../../module/adapters/threads.mjs";
+import { adaptThreads } from "../../../module/adapters/threads.mjs";
 import {
   adaptedSkill, adaptedTalent, idSource, parsedMagic, parsedThread,
 } from "../../helpers/factories.mjs";
@@ -135,16 +135,6 @@ describe( "adaptThreads", () => {
 
     expect( threads[ 0 ].description ).toContain( "&lt;b&gt;Evil&lt;/b&gt;" );
     expect( threads[ 0 ].description ).not.toContain( "<b>" );
-  } );
-
-} );
-
-describe( "getChangePhase", () => {
-
-  it( "uses final for defenses and initial for system.level and unknown keys", () => {
-    expect( getChangePhase( MYSTIC_DEFENSE ) ).toBe( "final" );
-    expect( getChangePhase( "system.level" ) ).toBe( "initial" );
-    expect( getChangePhase( "system.something.else" ) ).toBe( "initial" );
   } );
 
 } );

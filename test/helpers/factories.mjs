@@ -145,3 +145,53 @@ export function matrixGrant( overrides = {} ) {
     ...overrides,
   };
 }
+/**
+ * Creates a parsed effect modifier.
+ * @param {object} [overrides] - Properties to replace.
+ * @returns {ParsedEffectModifier} The modifier.
+ */
+export function parsedEffectModifier( overrides = {} ) {
+  return {
+    category:     "combat",
+    id:           "MlAtk",
+    key:          "system.globalModifiers.allCloseAttacks.value",
+    modifier:     5,
+    multipliable: false,
+    raisable:     undefined,
+    ...overrides,
+  };
+}
+
+/**
+ * Creates a parsed homebrew effect definition.
+ * @param {object} [overrides] - Properties to replace.
+ * @returns {ParsedHomebrewEffect} The definition.
+ */
+export function parsedHomebrewEffect( overrides = {} ) {
+  return {
+    id:          idSource( "effect-uuid", "" ),
+    name:        "Custom effect",
+    description: "description",
+    duration:    "long",
+    category:    "custom",
+    modifiers:   [ parsedEffectModifier() ],
+    ...overrides,
+  };
+}
+
+/**
+ * Creates a parsed entry of the `Effects` section.
+ * @param {object} [overrides] - Properties to replace.
+ * @returns {ParsedEffect} The effect entry.
+ */
+export function parsedEffect( overrides = {} ) {
+  return {
+    id:       idSource( "effect-uuid", "" ),
+    active:   true,
+    lp:       0,
+    extra:    0,
+    source:   "self",
+    category: "custom",
+    ...overrides,
+  };
+}

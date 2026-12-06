@@ -13,7 +13,7 @@
  */
 
 import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES, MODULE_ID } from "../config.mjs";
-import { getChangePhase } from "../adapters/threads.mjs";
+import { getChangePhase } from "../adapters/effects.mjs";
 
 /**
  * Builds the entry of an adapted thread. Threads are not resolver results, so the `resolved` is built here.

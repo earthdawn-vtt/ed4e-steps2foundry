@@ -394,6 +394,12 @@
  */
 
 /**
+ * @typedef SkippedEffect
+ * @property {string} name - The humanized ID of a built-in Second Step effect, for the report.
+ * @property {string} secondStepId - The full Second Step ID of the effect.
+ */
+
+/**
  * @typedef AdaptedCharacter
  * @property {object} actorData - The payload for `Actor.create`.
  * @property {object|null} journalData - The payload for `JournalEntry.create`, or `null` if there is no log.
