@@ -80,7 +80,7 @@
       "abilityEffectsNote": "Effekte auf Talente und Fertigkeiten werden angelegt, aber vom System noch nicht angewendet.",
       "lp":          {
         "earned": "Verdient: {count}",
-        "note":   "Nur Talente und Fertigkeiten stehen in der LP-Historie. Attributsteigerungen, Zauber, Knacks und Kreise nicht, daher können die aktuellen Legendenpunkte höher sein als in SecondStep.",
+        "note":   "Nur Talente und Fertigkeiten stehen in der LP-Historie. Attributsteigerungen, Zauber und Knacks nicht, daher können die aktuellen Legendenpunkte höher sein als in SecondStep.",
         "spent":  "Für Talente und Fertigkeiten ausgegeben: {count}"
       },
       "resolutions": {

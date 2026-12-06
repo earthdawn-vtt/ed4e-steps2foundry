@@ -24,5 +24,5 @@ All notable changes to this module are documented here. The format follows
 
 ### Known limits
 
-- The LP history has no spendings for attribute increases, spells, knacks, circles and other spendings (`MiscSpent`),
+- The LP history has no spendings for attribute increases, spells, knacks and other spendings (`MiscSpent`),
   because the export has no costs for them. The current legend points can therefore be higher than in SecondStep.
