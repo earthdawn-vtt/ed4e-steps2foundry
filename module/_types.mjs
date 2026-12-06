@@ -407,6 +407,10 @@
  * @property {SkippedKnack[]} skippedKnacks - The knacks that were not imported.
  * @property {import("./adapters/threads.mjs").AdaptedThread[]} threads - The threads that were created.
  * @property {SkippedMagic[]} skippedMagic - The magic entries without threads, which were not imported.
+ * @property {import("./adapters/effects.mjs").AdaptedEffect[]} effects - The effects created on the actor.
+ * @property {import("./adapters/effects.mjs").TalentEffect[]} talentEffects - The effects created on talents.
+ * @property {SkippedEffect[]} skippedEffects - The built-in effects, which were not imported.
+ * @property {string[]} warnings - Things the user should check, from the thread and effect adapters.
  * @property {Record<DeferredSection, number>} deferred - How much of each deferred section was found. For
  * `legendPoints`, the number is the amount of legend points.
  */

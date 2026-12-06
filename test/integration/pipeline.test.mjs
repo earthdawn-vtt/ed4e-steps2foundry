@@ -149,6 +149,15 @@ describe( "import pipeline with the real fixture", () => {
       expect( threads ).toMatchSnapshot();
     } );
 
+    it( "creates the same effects, on the actor and on talents", () => {
+      const [ actorData ] = globalThis.Actor.create.mock.calls[ 0 ];
+      const talentEffects = sentItems()
+        .filter( item => item.type === "talent" && item.effects?.length > 0 )
+        .map( ( { name, effects } ) => ( { talent: name, effects } ) );
+
+      expect( { actor: actorData.effects, talents: talentEffects } ).toMatchSnapshot();
+    } );
+
     it( "links the same items", () => {
       const updates = sentUpdates()
         .map( update => describeUpdate( update, labels ) )

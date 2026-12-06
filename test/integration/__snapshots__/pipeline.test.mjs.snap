@@ -1,5 +1,85 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > creates the same effects, on the actor and on talents 1`] = `
+{
+  "actor": [
+    {
+      "description": "<p>description</p><p>S2F.Effect.details</p>",
+      "disabled": false,
+      "name": "Spell effect long",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.str.step",
+            "phase": "derived",
+            "type": "add",
+            "value": -10,
+          },
+        ],
+        "transferring": {
+          "transfer": false,
+        },
+      },
+      "transfer": false,
+      "type": "eae",
+    },
+    {
+      "description": "<p>description</p><p>text effect value 2200</p><p>S2F.Effect.details</p>",
+      "disabled": false,
+      "name": "Custom effect long",
+      "system": {
+        "changes": [
+          {
+            "key": "system.globalModifiers.allCloseAttacks.value",
+            "phase": "final",
+            "type": "add",
+            "value": 5,
+          },
+          {
+            "key": "system.characteristics.recoveryTestsResource.step",
+            "phase": "final",
+            "type": "add",
+            "value": 8,
+          },
+        ],
+        "transferring": {
+          "transfer": false,
+        },
+      },
+      "transfer": false,
+      "type": "eae",
+    },
+  ],
+  "talents": [
+    {
+      "effects": [
+        {
+          "description": "<p>description</p><p>text effect value 2200</p><p>S2F.Effect.details</p>",
+          "disabled": false,
+          "name": "Custom effect long",
+          "system": {
+            "changes": [
+              {
+                "key": "system.level",
+                "phase": "initial",
+                "type": "add",
+                "value": -1,
+              },
+            ],
+            "transferring": {
+              "transfer": false,
+            },
+          },
+          "transfer": false,
+          "type": "eae",
+        },
+      ],
+      "talent": "AvoidBlow",
+    },
+  ],
+}
+`;
+
 exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > creates the same items 1`] = `
 {
   "counts": {
@@ -2189,6 +2269,7 @@ exports[`import pipeline with the real fixture > snapshot (the oracle for the re
   ],
   "warnings": [
     "S2F.Thread.warning.targetWithoutEdid",
+    "S2F.Effect.warning.modifierNotImported",
   ],
   "wovenLater": [
     {

@@ -12,6 +12,7 @@ import { adaptSkills } from "../adapters/skills.mjs";
 import { adaptSpells } from "../adapters/spells.mjs";
 import { adaptEquipment } from "../adapters/equipment.mjs";
 import { adaptThreads } from "../adapters/threads.mjs";
+import { adaptEffects, addTalentEffects, toEffectData } from "../adapters/effects.mjs";
 import { applyMatrixGrants } from "../adapters/matrix-grants.mjs";
 import { getMatrixEdid } from "../utils/system-settings.mjs";
 import { buildActorData, buildLogJournalData } from "./character-data.mjs";
@@ -59,8 +60,14 @@ export async function adaptCharacter( parsed ) {
     parsed.basics?.name ?? "",
   );
 
+  const effectResult = adaptEffects( parsed.effects, parsed.homebrewEffects, talentResult.talents );
+  addTalentEffects( effectResult.talentEffects );
+
   return {
-    actorData:   buildActorData( parsed, attributesResult ),
+    actorData:   {
+      ...buildActorData( parsed, attributesResult ),
+      effects: effectResult.actorEffects.map( toEffectData ),
+    },
     journalData: buildLogJournalData( parsed.basics ),
     entries:     buildItemEntries( {
       namegiver:   attributesResult.namegiver,
@@ -74,11 +81,14 @@ export async function adaptCharacter( parsed ) {
       equipment:   equipmentResult.equipment,
       threads:     threadResult.threads,
     } ),
-    skippedKnacks: knackResult.skipped,
-    threads:       threadResult.threads,
-    skippedMagic:  threadResult.skipped,
-    warnings:      threadResult.warnings,
-    deferred:      {
+    skippedKnacks:  knackResult.skipped,
+    threads:        threadResult.threads,
+    skippedMagic:   threadResult.skipped,
+    effects:        effectResult.actorEffects,
+    talentEffects:  effectResult.talentEffects,
+    skippedEffects: effectResult.skipped,
+    warnings:       [ ...threadResult.warnings, ...effectResult.warnings ],
+    deferred:       {
       matrixGrants:    unmatched.length,
       effects:         parsed.effects.length,
       homebrewEffects: parsed.homebrewEffects.length,

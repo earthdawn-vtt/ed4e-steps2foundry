@@ -76,6 +76,17 @@ export function toEffectData( effect ) {
 }
 
 /**
+ * Adds each talent effect to the data of its talent, in place, so the effect is created together with the talent.
+ * @param {TalentEffect[]} talentEffects
+ */
+export function addTalentEffects( talentEffects ) {
+  for ( const { talent, effect } of talentEffects ) {
+    const data = talent.resolved.data;
+    data.effects = [ ...( data.effects ?? [] ), toEffectData( effect ) ];
+  }
+}
+
+/**
  * Keeps one effect entry per Second Step ID: the first active one, or the first one if none is active.
  * @param {ParsedEffect[]} effects
  * @returns {{ unique: ParsedEffect[], duplicates: ParsedEffect[] }}
