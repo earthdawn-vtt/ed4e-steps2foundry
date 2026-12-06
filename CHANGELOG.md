@@ -18,7 +18,9 @@ All notable changes to this module are documented here. The format follows
 - English and German localization.
 - Thread items (SecondStep magic) with their effects. They are not woven to a pattern yet, and effects on talents and
   skills are created but not applied until the system supports it.
+- Homebrew effects as Active Effects on the character and on talents. Built-in SecondStep effects are listed in the
+  import log.
 
 ### Known limits
 
-- Effects, homebrew effects and LP history are not imported yet.
+- LP history is not imported yet.
