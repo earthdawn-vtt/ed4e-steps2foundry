@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this module are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.0.0] - Unreleased
+
+### Added
+
+- Import of characters exported from SecondStep into the Earthdawn (`ed4e`) system: attributes, disciplines, talents
+  (with source and circle), knacks, skills, spells, equipment and coins, paths (path talents and disciplines), questor
+  and devotion, and matrix items.
+- Three-tier item resolution: lookup table by SecondStep ID, then lookup by EDID, then a flagged synthesized item when
+  nothing is found.
+- Import report and a log journal that list resolved, synthesized and skipped entries and warnings.
+- Multi-file import: select several export files and import them in one go.
+- Import macro, created automatically.
+- English and German localization.
+
+### Known limits
+
+- Thread items, effects, homebrew effects and LP history are not imported yet.
