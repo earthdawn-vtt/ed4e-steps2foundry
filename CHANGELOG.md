@@ -16,7 +16,9 @@ All notable changes to this module are documented here. The format follows
 - Multi-file import: select several export files and import them in one go.
 - Import macro, created automatically.
 - English and German localization.
+- Thread items (SecondStep magic) with their effects. They are not woven to a pattern yet, and effects on talents and
+  skills are created but not applied until the system supports it.
 
 ### Known limits
 
-- Thread items, effects, homebrew effects and LP history are not imported yet.
+- Effects, homebrew effects and LP history are not imported yet.
