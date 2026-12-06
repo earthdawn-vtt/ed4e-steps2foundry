@@ -43,12 +43,13 @@ const ITEM_ENTRY_KIND_ORDER = Object.freeze( [
  */
 export function buildImportReport( adaptedCharacter ) {
   const { actorData, entries, deferred, skippedKnacks } = adaptedCharacter;
+  const threads = adaptedCharacter.threads ?? [];
 
   const resolutions = { uuid: 0, edid: 0, synthesized: 0 };
   const unresolved = [];
 
   for ( const { kind, resolved } of entries ) {
-    resolutions[ resolved.resolution ]++;
+    if ( kind !== "thread" ) resolutions[ resolved.resolution ]++;
 
     if ( resolved.data.flags?.[ MODULE_ID ]?.unresolved === true ) {
       unresolved.push( {
@@ -66,7 +67,16 @@ export function buildImportReport( adaptedCharacter ) {
     resolutions,
     unresolved,
     skippedKnacks: skippedKnacks.map( knack => ( { ...knack } ) ),
-    deferred:      Object.entries( deferred )
+    threads:        threads.length,
+    wovenLater:     threads.map( thread => ( {
+      pattern: thread.patternName,
+      rank:    thread.rank,
+      target:  thread.targetLabel,
+    } ) ),
+    skippedMagic:   ( adaptedCharacter.skippedMagic ?? [] ).map( magic => ( { ...magic } ) ),
+    abilityEffects: threads.some( thread => thread.effect?.transferTarget === "ability" ),
+    warnings:       [ ...( adaptedCharacter.warnings ?? [] ) ],
+    deferred:       Object.entries( deferred )
       .filter( ( [ , count ] ) => count > 0 )
       .map( ( [ section, count ] ) => ( { section, count } ) ),
   };
@@ -138,6 +148,35 @@ export function buildReportHtml( report ) {
     for ( const { name, secondStepId } of report.skippedKnacks ) {
       parts.push( `<li>${ escapeHtml( name ) } <code>${ escapeHtml( secondStepId ) }</code></li>` );
     }
+    parts.push( "</ul>" );
+  }
+
+  if ( report.wovenLater?.length > 0 ) {
+    parts.push( `<h3>${ _loc( "S2F.Report.heading.threads", { count: report.threads } ) }</h3>` );
+    parts.push( `<p>${ _loc( "S2F.Report.threadsNote" ) }</p>` );
+    parts.push( "<ul>" );
+    for ( const { pattern, rank, target } of report.wovenLater ) {
+      const line = _loc( "S2F.Report.threadLine", { pattern, rank, target } );
+      parts.push( `<li>${ escapeHtml( line ) }</li>` );
+    }
+    parts.push( "</ul>" );
+    if ( report.abilityEffects ) parts.push( `<p>${ _loc( "S2F.Report.abilityEffectsNote" ) }</p>` );
+  }
+
+  if ( report.skippedMagic?.length > 0 ) {
+    const count = report.skippedMagic.length;
+    parts.push( `<h3>${ _loc( "S2F.Report.heading.skippedMagic", { count } ) }</h3>` );
+    parts.push( "<ul>" );
+    for ( const { name, secondStepId } of report.skippedMagic ) {
+      parts.push( `<li>${ escapeHtml( name ) } <code>${ escapeHtml( secondStepId ) }</code></li>` );
+    }
+    parts.push( "</ul>" );
+  }
+
+  if ( report.warnings?.length > 0 ) {
+    parts.push( `<h3>${ _loc( "S2F.Report.heading.warnings" ) }</h3>` );
+    parts.push( "<ul>" );
+    for ( const warning of report.warnings ) parts.push( `<li>${ escapeHtml( warning ) }</li>` );
     parts.push( "</ul>" );
   }
 

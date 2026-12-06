@@ -46,14 +46,16 @@
         "effects":         "Effekte: {count}",
         "homebrewEffects": "Homebrew-Effekte: {count}",
         "legendPoints":    "Legendenpunkte: {count}",
-        "magic":           "Magie: {count}",
         "matrixGrants":    "Matrix-Zuweisungen: {count}"
       },
       "heading":     {
         "deferred":    "Nicht importiert",
         "resolutions": "Aufgelöste Items",
         "skippedKnacks": "Nicht importierte Knacks ({count})",
-        "unresolved":  "Unaufgelöste Items"
+        "skippedMagic": "Übersprungene Magie ({count})",
+        "threads":     "Noch zu webende Fäden ({count})",
+        "unresolved":  "Unaufgelöste Items",
+        "warnings":    "Warnungen"
       },
       "kind":        {
         "discipline":      "Disziplinen ({count})",
@@ -67,10 +69,29 @@
         "spell":           "Zauber ({count})",
         "talent":          "Talente ({count})"
       },
+      "abilityEffectsNote": "Effekte auf Talente und Fertigkeiten werden angelegt, aber vom System noch nicht angewendet.",
       "resolutions": {
         "edid":        "Über EDID gefunden: {count}",
         "synthesized": "Synthetisiert: {count}",
         "uuid":        "Über UUID gefunden: {count}"
+      },
+      "threadLine":  "{pattern}, Rang {rank}, Ziel: {target}",
+      "threadsNote": "Diese Fäden sind noch mit keinem Muster verwoben. Lege das Musterobjekt an oder wähle es aus und webe sie von Hand."
+    },
+    "Thread":      {
+      "description": "Faden von {pattern}, Rang {rank}, Ziel: {target}.",
+      "stat":        {
+        "durability":      "Haltbarkeit",
+        "mysticalArmor":   "Mystische Rüstung",
+        "mysticalDefense": "Mystische Verteidigung",
+        "physicalDefense": "Körperliche Verteidigung",
+        "socialDefense":   "Soziale Verteidigung",
+        "woundThreshold":  "Wundschwelle"
+      },
+      "warning":     {
+        "invalidRank":   "Ein Faden von {pattern} hat keinen gültigen Rang und wurde nicht importiert.",
+        "targetWithoutEdid": "Das Fadenziel {name} wurde in keinem Kompendium gefunden und hat keine EDID, daher hat der Faden keinen Effekt.",
+        "unknownTarget": "Das Fadenziel {uid} ist weder ein Talent noch eine Fertigkeit dieses Charakters."
       }
     },
     "Synthesized": {

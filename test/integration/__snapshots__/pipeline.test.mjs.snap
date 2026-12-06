@@ -15,6 +15,7 @@ exports[`import pipeline with the real fixture > snapshot (the oracle for the re
     "skill": 9,
     "spell": 13,
     "talent": 96,
+    "thread": 7,
     "weapon": 4,
   },
   "items": [
@@ -174,12 +175,283 @@ exports[`import pipeline with the real fixture > snapshot (the oracle for the re
     "talent:WingBlitz#1",
     "talent:WoodSkin#1",
     "talent:WoundBalance#1",
+    "thread:ED.Item.Thread.defaultName#1",
+    "thread:ED.Item.Thread.defaultName#2",
+    "thread:ED.Item.Thread.defaultName#3",
+    "thread:ED.Item.Thread.defaultName#4",
+    "thread:ED.Item.Thread.defaultName#5",
+    "thread:ED.Item.Thread.defaultName#6",
+    "thread:ED.Item.Thread.defaultName#7",
     "weapon:Dagger#1",
     "weapon:MediumCrossbow#1",
     "weapon:Trispear#1",
     "weapon:WindlingNet#1",
   ],
 }
+`;
+
+exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > creates the same threads with their effects 1`] = `
+[
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.defenses.mystical.value",
+              "phase": "final",
+              "type": "add",
+              "value": 2,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4CorePatternItem",
+          "target": "S2F.Thread.stat.mysticalDefense",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 2,
+      "threadType": "patternItem",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.defenses.social.value",
+              "phase": "final",
+              "type": "add",
+              "value": 2,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "S2F.Thread.stat.socialDefense",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 2,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "Spellcasting",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 5,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.durabilityBonus",
+              "phase": "initial",
+              "type": "add",
+              "value": 1,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "S2F.Thread.stat.durability",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 1,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.health.woundThreshold",
+              "phase": "final",
+              "type": "add",
+              "value": 5,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "S2F.Thread.stat.woundThreshold",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 5,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.armor.mystical.value",
+              "phase": "final",
+              "type": "add",
+              "value": 5,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "S2F.Thread.stat.mysticalArmor",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 5,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.defenses.physical.value",
+              "phase": "final",
+              "type": "add",
+              "value": 1,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4MinorPatternItem",
+          "target": "S2F.Thread.stat.physicalDefense",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 1,
+      "threadType": "patternItem",
+    },
+  },
+]
 `;
 
 exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > links the same items 1`] = `
@@ -884,12 +1156,9 @@ exports[`import pipeline with the real fixture > snapshot (the oracle for the re
 
 exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > reports the same 1`] = `
 {
+  "abilityEffects": false,
   "characterName": "TestName_the-one-with-everything",
   "deferred": [
-    {
-      "count": 6,
-      "section": "magic",
-    },
     {
       "count": 5,
       "section": "effects",
@@ -903,7 +1172,7 @@ exports[`import pipeline with the real fixture > snapshot (the oracle for the re
       "section": "legendPoints",
     },
   ],
-  "itemCount": 160,
+  "itemCount": 167,
   "resolutions": {
     "edid": 0,
     "synthesized": 160,
@@ -947,6 +1216,21 @@ exports[`import pipeline with the real fixture > snapshot (the oracle for the re
       "secondStepId": "ED4PatterncraftAllTurntoDustAgain",
     },
   ],
+  "skippedMagic": [
+    {
+      "name": "Blood Promise",
+      "secondStepId": "ED4BloodPromise",
+    },
+    {
+      "name": "Blood Promise Fulfilled",
+      "secondStepId": "ED4BloodPromiseFulfilled",
+    },
+    {
+      "name": "Blood Peace Broken",
+      "secondStepId": "ED4BloodPeaceBroken",
+    },
+  ],
+  "threads": 7,
   "unresolved": [
     {
       "itemType": "namegiver",
@@ -1901,6 +2185,46 @@ exports[`import pipeline with the real fixture > snapshot (the oracle for the re
       "kind": "equipment",
       "name": "Frostblood",
       "secondStepId": "Frostblood",
+    },
+  ],
+  "warnings": [
+    "S2F.Thread.warning.targetWithoutEdid",
+  ],
+  "wovenLater": [
+    {
+      "pattern": "Core Pattern Item",
+      "rank": 2,
+      "target": "S2F.Thread.stat.mysticalDefense",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 2,
+      "target": "S2F.Thread.stat.socialDefense",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 5,
+      "target": "Spellcasting",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 1,
+      "target": "S2F.Thread.stat.durability",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 5,
+      "target": "S2F.Thread.stat.woundThreshold",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 5,
+      "target": "S2F.Thread.stat.mysticalArmor",
+    },
+    {
+      "pattern": "Minor Pattern Item",
+      "rank": 1,
+      "target": "S2F.Thread.stat.physicalDefense",
     },
   ],
 }

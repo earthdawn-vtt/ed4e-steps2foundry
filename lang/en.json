@@ -46,14 +46,16 @@
         "effects":         "Effects: {count}",
         "homebrewEffects": "Homebrew effects: {count}",
         "legendPoints":    "Legend Points: {count}",
-        "magic":           "Magic: {count}",
         "matrixGrants":    "Matrix grants: {count}"
       },
       "heading":     {
         "deferred":    "Not imported",
         "resolutions": "Resolved items",
         "skippedKnacks": "Knacks not imported ({count})",
-        "unresolved":  "Unresolved items"
+        "skippedMagic": "Skipped magic ({count})",
+        "threads":     "Threads still to be woven ({count})",
+        "unresolved":  "Unresolved items",
+        "warnings":    "Warnings"
       },
       "kind":        {
         "discipline":      "Disciplines ({count})",
@@ -67,10 +69,29 @@
         "spell":           "Spells ({count})",
         "talent":          "Talents ({count})"
       },
+      "abilityEffectsNote": "Effects on talents and skills are created, but the system does not apply them yet.",
       "resolutions": {
         "edid":        "Found by EDID: {count}",
         "synthesized": "Synthesized: {count}",
         "uuid":        "Found by UUID: {count}"
+      },
+      "threadLine":  "{pattern}, rank {rank}, target: {target}",
+      "threadsNote": "These threads are not woven to any pattern yet. Create or choose the pattern item and weave them by hand."
+    },
+    "Thread":      {
+      "description": "Thread of {pattern}, rank {rank}, target: {target}.",
+      "stat":        {
+        "durability":      "Durability",
+        "mysticalArmor":   "Mystic Armor",
+        "mysticalDefense": "Mystic Defense",
+        "physicalDefense": "Physical Defense",
+        "socialDefense":   "Social Defense",
+        "woundThreshold":  "Wound Threshold"
+      },
+      "warning":     {
+        "invalidRank":   "A thread of {pattern} has no valid rank and was not imported.",
+        "targetWithoutEdid": "Thread target {name} was not found in a compendium and has no EDID, so the thread has no effect.",
+        "unknownTarget": "Thread target {uid} is not a talent or skill of this character."
       }
     },
     "Synthesized": {

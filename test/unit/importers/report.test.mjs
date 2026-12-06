@@ -153,6 +153,48 @@ describe( "buildImportReport", () => {
 
   } );
 
+  describe( "threads", () => {
+
+    const thread = ( overrides = {} ) => ( {
+      patternName: "Core Pattern Item", rank: 2, targetLabel: "Mystic Defense", effect: null, ...overrides,
+    } );
+
+    it( "counts the threads and lists pattern, rank and target of each", () => {
+      const report = buildImportReport( baseCharacter( { threads: [ thread(), thread( { rank: 5 } ) ] } ) );
+
+      expect( report.threads ).toBe( 2 );
+      expect( report.wovenLater ).toEqual( [
+        { pattern: "Core Pattern Item", rank: 2, target: "Mystic Defense" },
+        { pattern: "Core Pattern Item", rank: 5, target: "Mystic Defense" },
+      ] );
+    } );
+
+    it( "does not count threads as resolved items", () => {
+      const report = buildImportReport( baseCharacter( {
+        entries: [ { kind: "thread", resolved: { data: { name: "T" }, secondStepId: "ED4X", itemType: "thread" } } ],
+      } ) );
+
+      expect( report.resolutions ).toEqual( { uuid: 0, edid: 0, synthesized: 0 } );
+    } );
+
+    it( "flags ability effects only if a thread has one", () => {
+      const ability = thread( { effect: { key: "system.level", transferTarget: "ability" } } );
+
+      expect( buildImportReport( baseCharacter( { threads: [ thread() ] } ) ).abilityEffects ).toBe( false );
+      expect( buildImportReport( baseCharacter( { threads: [ ability ] } ) ).abilityEffects ).toBe( true );
+    } );
+
+    it( "passes on the skipped magic and the warnings", () => {
+      const skippedMagic = [ { name: "Blood Promise", secondStepId: "ED4BloodPromise" } ];
+
+      const report = buildImportReport( baseCharacter( { skippedMagic, warnings: [ "careful" ] } ) );
+
+      expect( report.skippedMagic ).toEqual( skippedMagic );
+      expect( report.warnings ).toEqual( [ "careful" ] );
+    } );
+
+  } );
+
   describe( "deferred sections", () => {
 
     it( "lists the sections that were not imported, with their counts, in the given order", () => {

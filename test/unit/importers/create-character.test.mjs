@@ -419,6 +419,49 @@ describe( "createCharacter", () => {
 
   } );
 
+  describe( "threads", () => {
+
+    const threadEntry = ( name, effects ) => ( {
+      kind:     "thread",
+      resolved: {
+        data: {
+          name,
+          type:   "thread",
+          system: { level: 2, threadType: "patternItem" },
+          effects,
+          flags:  { "ed4e-steps2foundry": { secondStep: { magicId: "ED4CorePatternItem", target: "Mystic Defense" } } },
+        },
+        resolution:   "synthesized",
+        secondStepId: "ED4CorePatternItem",
+        itemType:     "thread",
+      },
+    } );
+
+    const effect = { name: "Thread", type: "eae", disabled: false, transfer: true, system: {} };
+
+    it( "creates threads in the first phase with their effects and flags", async () => {
+      await createCharacter( baseCharacter( {
+        entries: [ entryOf( "spell", "ED4EFireball" ), threadEntry( "Thread A", [ effect ] ) ],
+      } ) );
+
+      expect( actor.createEmbeddedDocuments ).toHaveBeenCalledTimes( 1 );
+      const thread = sentItemData().find( data => data.name === "Thread A" );
+      expect( thread.effects ).toEqual( [ effect ] );
+      expect( thread.flags[ "ed4e-steps2foundry" ].secondStep.magicId ).toBe( "ED4CorePatternItem" );
+    } );
+
+    it( "passes the integrity check with threads present, and creates no effects for a thread without one", async () => {
+      await expect( createCharacter( baseCharacter( {
+        entries: [ threadEntry( "Thread A", [] ), threadEntry( "Thread B", [ effect ] ) ],
+      } ) ) ).resolves.toBeDefined();
+
+      const thread = sentItemData().find( data => data.name === "Thread A" );
+      expect( thread.effects ).toEqual( [] );
+      expect( actor.delete ).not.toHaveBeenCalled();
+    } );
+
+  } );
+
   describe( "matrix spells", () => {
 
     it( "attunes the spell to a matrix talent", async () => {

@@ -11,6 +11,7 @@ import { adaptKnacks } from "../adapters/knacks.mjs";
 import { adaptSkills } from "../adapters/skills.mjs";
 import { adaptSpells } from "../adapters/spells.mjs";
 import { adaptEquipment } from "../adapters/equipment.mjs";
+import { adaptThreads } from "../adapters/threads.mjs";
 import { applyMatrixGrants } from "../adapters/matrix-grants.mjs";
 import { getMatrixEdid } from "../utils/system-settings.mjs";
 import { buildActorData, buildLogJournalData } from "./character-data.mjs";
@@ -51,6 +52,13 @@ export async function adaptCharacter( parsed ) {
     talentResult.matrixGrants.length > 0 ? getMatrixEdid() : "matrix",
   );
 
+  const threadResult = adaptThreads(
+    parsed.magic,
+    talentResult.talents,
+    skillResult.skills,
+    parsed.basics?.name ?? "",
+  );
+
   return {
     actorData:   buildActorData( parsed, attributesResult ),
     journalData: buildLogJournalData( parsed.basics ),
@@ -64,11 +72,14 @@ export async function adaptCharacter( parsed ) {
       skills:      skillResult.skills,
       spells:      spellResult.spells,
       equipment:   equipmentResult.equipment,
+      threads:     threadResult.threads,
     } ),
     skippedKnacks: knackResult.skipped,
+    threads:       threadResult.threads,
+    skippedMagic:  threadResult.skipped,
+    warnings:      threadResult.warnings,
     deferred:      {
       matrixGrants:    unmatched.length,
-      magic:           parsed.magic.length,
       effects:         parsed.effects.length,
       homebrewEffects: parsed.homebrewEffects.length,
       legendPoints:    parsed.legendPoints,

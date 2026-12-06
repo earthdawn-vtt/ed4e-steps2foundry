@@ -9,7 +9,56 @@
  * @import { AdaptedSkill } from "../adapters/skills.mjs";
  * @import { AdaptedSpell } from "../adapters/spells.mjs";
  * @import { AdaptedEquipment } from "../adapters/equipment.mjs";
+ * @import { AdaptedThread } from "../adapters/threads.mjs";
  */
+
+import { DEFAULT_IMAGES, ED4E_SYSTEM_TYPES, MODULE_ID } from "../config.mjs";
+import { getChangePhase } from "../adapters/threads.mjs";
+
+/**
+ * Builds the entry of an adapted thread. Threads are not resolver results, so the `resolved` is built here.
+ * @param {AdaptedThread} thread
+ * @returns {ItemEntry}
+ */
+function toThreadEntry( thread ) {
+  const { name, effect, rank, active } = thread;
+  const effects = [];
+  if ( effect ) {
+    const transferring = { transfer: true, target: effect.transferTarget };
+    if ( effect.transferTarget === "ability" ) transferring.abilityEdid = effect.abilityEdid;
+    effects.push( {
+      name,
+      type:     ED4E_SYSTEM_TYPES.ActiveEffect.eae,
+      disabled: !active,
+      transfer: effect.transferTarget === "owner",
+      system:   {
+        transferring,
+        changes: [ { key: effect.key, type: "add", value: rank, phase: getChangePhase( effect.key ) } ],
+      },
+    } );
+  }
+
+  return {
+    kind:     "thread",
+    resolved: {
+      data: {
+        name,
+        type:   ED4E_SYSTEM_TYPES.Item.thread,
+        img:    DEFAULT_IMAGES.thread ?? undefined,
+        system: {
+          level:       rank,
+          threadType:  thread.threadType,
+          description: { value: thread.description },
+        },
+        effects,
+        flags: { [ MODULE_ID ]: { secondStep: { magicId: thread.magicId, target: thread.targetLabel } } },
+      },
+      itemType:     ED4E_SYSTEM_TYPES.Item.thread,
+      resolution:   "synthesized",
+      secondStepId: thread.magicId,
+    },
+  };
+}
 
 /** Builds the entry of an adapted item. `links` is copied if there are any. */
 function toEntry( kind, adapted, links = adapted.links ) {
@@ -31,10 +80,12 @@ function toEntry( kind, adapted, links = adapted.links ) {
  * @param {AdaptedSkill[]} input.skills - The adapted skills.
  * @param {AdaptedSpell[]} input.spells - The adapted spells.
  * @param {AdaptedEquipment[]} input.equipment - The adapted equipment.
+ * @param {AdaptedThread[]} [input.threads] - The adapted threads.
  * @returns {ItemEntry[]} The item entries.
  */
 export function buildItemEntries( input ) {
   const { namegiver, disciplines, paths, questor, talents, knacks, skills, spells, equipment } = input;
+  const threads = input.threads ?? [];
 
   const entries = [ toEntry( "namegiver", { resolved: namegiver } ) ];
   const addAll = ( kind, adaptedItems ) => entries.push( ...adaptedItems.map( adapted => toEntry( kind, adapted ) ) );
@@ -52,6 +103,7 @@ export function buildItemEntries( input ) {
   addAll( "skill", skills );
   addAll( "spell", spells );
   addAll( "equipment", equipment );
+  entries.push( ...threads.map( toThreadEntry ) );
 
   return entries;
 }

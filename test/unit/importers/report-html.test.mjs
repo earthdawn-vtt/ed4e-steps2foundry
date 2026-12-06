@@ -184,6 +184,51 @@ describe( "buildReportHtml", () => {
 
   } );
 
+  describe( "threads, skipped magic and warnings", () => {
+
+    const thread = { pattern: "<b>Core</b>", rank: 2, target: "Mystic Defense" };
+
+    it( "leaves all three sections out if there is nothing to list", () => {
+      const html = buildReportHtml( baseReport() );
+
+      expect( html ).not.toContain( "S2F.Report.heading.threads" );
+      expect( html ).not.toContain( "S2F.Report.heading.skippedMagic" );
+      expect( html ).not.toContain( "S2F.Report.heading.warnings" );
+      expect( html ).not.toContain( "S2F.Report.abilityEffectsNote" );
+    } );
+
+    it( "lists the threads with the note, escaped, and the ability note only if needed", () => {
+      const withThreads = buildReportHtml( baseReport( { threads: 1, wovenLater: [ thread ] } ) );
+      const withAbility = buildReportHtml( baseReport( {
+        threads: 1, wovenLater: [ thread ], abilityEffects: true,
+      } ) );
+
+      expect( withThreads ).toContain( `<h3>${ countText( "S2F.Report.heading.threads", 1 ) }</h3>` );
+      expect( withThreads ).toContain( "S2F.Report.threadsNote" );
+      expect( withThreads ).toContain( "&lt;b&gt;Core&lt;/b&gt;" );
+      expect( withThreads ).not.toContain( "<b>" );
+      expect( withThreads ).not.toContain( "S2F.Report.abilityEffectsNote" );
+      expect( withAbility ).toContain( "S2F.Report.abilityEffectsNote" );
+    } );
+
+    it( "lists skipped magic and warnings, escaped, after the knack section", () => {
+      const html = buildReportHtml( baseReport( {
+        skippedKnacks: [ { name: "Jinx", secondStepId: "ED4Jinx" } ],
+        skippedMagic:  [ { name: "<i>Blood</i>", secondStepId: "ED4<script>" } ],
+        warnings:      [ "<u>careful</u>" ],
+      } ) );
+
+      expect( html ).not.toContain( "<i>" );
+      expect( html ).not.toContain( "<u>" );
+      expect( html ).not.toContain( "<script>" );
+      const positions = [ "skippedKnacks", "skippedMagic", "warnings" ]
+        .map( heading => html.indexOf( `S2F.Report.heading.${ heading }` ) );
+      expect( positions.every( position => position >= 0 ) ).toBe( true );
+      expect( positions ).toEqual( [ ...positions ].sort( ( a, b ) => a - b ) );
+    } );
+
+  } );
+
   describe( "deferred sections", () => {
 
     it( "leaves the section out if everything was imported", () => {

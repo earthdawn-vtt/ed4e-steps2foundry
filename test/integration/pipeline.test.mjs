@@ -12,7 +12,7 @@ const FIXTURE = fileURLToPath( new URL( "../fixtures/character-with-almost-every
 
 const SYSTEM_ITEM_TYPES = [
   "armor", "devotion", "discipline", "equipment", "knackAbility", "knackKarma", "knackManeuver", "namegiver",
-  "path", "questor", "shield", "skill", "spell", "spellKnack", "talent", "weapon",
+  "path", "questor", "shield", "skill", "spell", "spellKnack", "talent", "thread", "weapon",
 ];
 
 let actor;
@@ -105,6 +105,23 @@ describe( "import pipeline with the real fixture", () => {
       expect( sentItems() ).toHaveLength( adapted.entries.length );
     } );
 
+    it( "creates threads without a pattern, with at most one effect and a valid ability target", () => {
+      const items = sentItems();
+      const edids = new Set( items.map( item => item.system?.edid ).filter( Boolean ) );
+      const threads = items.filter( item => item.type === "thread" );
+
+      expect( threads ).toHaveLength( 7 );
+      for ( const thread of threads ) {
+        expect( thread.system.wovenToUuid ?? "" ).toBe( "" );
+        expect( thread.system.level ).toBeGreaterThanOrEqual( 1 );
+        expect( thread.effects.length ).toBeLessThanOrEqual( 1 );
+        for ( const effect of thread.effects ) {
+          const { target, abilityEdid } = effect.system.transferring;
+          if ( target === "ability" ) expect( edids.has( abilityEdid ) ).toBe( true );
+        }
+      }
+    } );
+
     it( "creates the journal of the character, and does not roll back", () => {
       expect( globalThis.JournalEntry.create ).toHaveBeenCalledTimes( 1 );
       expect( actor.delete ).not.toHaveBeenCalled();
@@ -122,6 +139,14 @@ describe( "import pipeline with the real fixture", () => {
         counts,
         items: [ ...labels.values() ].sort(),
       } ).toMatchSnapshot();
+    } );
+
+    it( "creates the same threads with their effects", () => {
+      const threads = sentItems()
+        .filter( item => item.type === "thread" )
+        .map( ( { name, system, effects, flags } ) => ( { name, system, effects, flags } ) );
+
+      expect( threads ).toMatchSnapshot();
     } );
 
     it( "links the same items", () => {
