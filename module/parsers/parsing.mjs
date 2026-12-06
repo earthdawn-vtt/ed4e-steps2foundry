@@ -71,6 +71,21 @@ const SECOND_STEP_THREAD_TO_EAE_TARGET = Object.freeze( {
   "dur":   "system.durabilityBonus",
 } );
 
+/**
+ * The phase of the changes for each EAE change key. Copied from `module/config/effects.mjs` of the ed4e system. Keys
+ * that are not listed here (like `system.level`) use `"initial"`.
+ * @type {Readonly<Record<string, "initial"|"final">>}
+ */
+export const EAE_CHANGE_PHASE = Object.freeze( {
+  "system.characteristics.defenses.physical.value": "final",
+  "system.characteristics.defenses.mystical.value": "final",
+  "system.characteristics.defenses.social.value":   "final",
+  "system.characteristics.armor.mystical.value":    "final",
+  "system.characteristics.health.woundThreshold":   "final",
+  "system.durabilityBonus":                         "initial",
+  "system.level":                                   "initial",
+} );
+
 // endregion
 
 

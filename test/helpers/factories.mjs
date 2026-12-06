@@ -54,11 +54,71 @@ export function adaptedEquipment( secondStepId, itemType = "equipment", system =
  * Creates an adapted talent.
  * @param {string} secondStepId - The Second Step ID of the talent.
  * @param {object} [system] - The `system` data of the talent, for example `{ edid: "arcane-mutterings" }`.
+ * @param {string} [uid] - The UID of the parsed talent.
  * @returns {AdaptedTalent} The adapted talent.
  */
-export function adaptedTalent( secondStepId, system = {} ) {
+export function adaptedTalent( secondStepId, system = {}, uid = undefined ) {
   return {
     resolved: resolvedItem( secondStepId, "talent", { data: { name: secondStepId, type: "talent", system } } ),
+    uid,
+  };
+}
+
+/**
+ * Creates an adapted skill.
+ * @param {string} secondStepId - The Second Step ID of the skill.
+ * @param {object} [system] - The `system` data of the skill.
+ * @param {string} [uid] - The UID of the parsed skill.
+ * @returns {AdaptedSkill} The adapted skill.
+ */
+export function adaptedSkill( secondStepId, system = {}, uid = undefined ) {
+  return {
+    resolved: resolvedItem( secondStepId, "skill", { data: { name: secondStepId, type: "skill", system } } ),
+    uid,
+  };
+}
+
+/**
+ * Creates a parsed thread.
+ * @param {object} [overrides] - Properties to replace.
+ * @returns {ParsedThread} The thread.
+ */
+export function parsedThread( overrides = {} ) {
+  return { rank: 2, target: "system.characteristics.defenses.mystical.value", ...overrides };
+}
+
+/**
+ * Creates a parsed magic entry.
+ * @param {object} [overrides] - Properties to replace.
+ * @returns {ParsedMagic} The magic entry.
+ */
+export function parsedMagic( overrides = {} ) {
+  return {
+    id:      idSource( "ED4CorePatternItem" ),
+    threads: [ parsedThread() ],
+    target:  undefined,
+    active:  true,
+    ...overrides,
+  };
+}
+
+/**
+ * Creates an adapted thread.
+ * @param {object} [overrides] - Properties to replace.
+ * @returns {AdaptedThread} The thread.
+ */
+export function adaptedThread( overrides = {} ) {
+  return {
+    name:        "Thread",
+    patternName: "Core Pattern Item",
+    magicId:     "ED4CorePatternItem",
+    threadType:  "patternItem",
+    rank:        2,
+    description: "<p>Thread</p>",
+    active:      true,
+    effect:      { key: "system.characteristics.defenses.mystical.value", transferTarget: "owner" },
+    targetLabel: "Mystic Defense",
+    ...overrides,
   };
 }
 

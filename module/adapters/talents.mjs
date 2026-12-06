@@ -183,6 +183,7 @@ export async function adaptTalents( talents ) {
     return {
       resolved,
       ...linkage,
+      uid:          talent.uid,
       isPathTalent: talent.type === "pathTalent",
       links:        buildTalentLinks( talent, linkage ),
     };

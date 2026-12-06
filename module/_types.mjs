@@ -347,6 +347,7 @@
  *   | "skill"
  *   | "spell"
  *   | "equipment"
+ *   | "thread"
  * } ItemEntryKind
  */
 
@@ -375,7 +376,7 @@
 
 /**
  * Parts of the SecondStep export that are parsed but not imported yet.
- * @typedef {"matrixGrants"|"magic"|"effects"|"homebrewEffects"|"legendPoints"} DeferredSection
+ * @typedef {"matrixGrants"|"effects"|"homebrewEffects"|"legendPoints"} DeferredSection
  */
 
 /**
@@ -385,11 +386,19 @@
  */
 
 /**
+ * @typedef SkippedMagic
+ * @property {string} name - The humanized Magic ID, for the report.
+ * @property {string} secondStepId - The full Second Step ID of the magic entry.
+ */
+
+/**
  * @typedef AdaptedCharacter
  * @property {object} actorData - The payload for `Actor.create`.
  * @property {object|null} journalData - The payload for `JournalEntry.create`, or `null` if there is no log.
  * @property {ItemEntry[]} entries - All items to embed in the actor, in creation order.
  * @property {SkippedKnack[]} skippedKnacks - The knacks that were not imported.
+ * @property {import("./adapters/threads.mjs").AdaptedThread[]} threads - The threads that were created.
+ * @property {SkippedMagic[]} skippedMagic - The magic entries without threads, which were not imported.
  * @property {Record<DeferredSection, number>} deferred - How much of each deferred section was found. For
  * `legendPoints`, the number is the amount of legend points.
  */
@@ -402,6 +411,11 @@
  * each method.
  * @property {ImportReportItem[]} unresolved - Items that could not be resolved and need review.
  * @property {SkippedKnack[]} skippedKnacks - The knacks that were not imported.
+ * @property {number} threads - The number of threads that were created.
+ * @property {{ pattern: string, rank: number, target: string }[]} wovenLater - The created threads, which still
+ * have to be woven to a pattern by hand.
+ * @property {SkippedMagic[]} skippedMagic - The magic entries that were not imported.
+ * @property {boolean} abilityEffects - Whether any thread has an effect on a talent or skill.
  * @property {{ section: DeferredSection, count: number }[]} deferred - Sections that were not imported, with
  * a count above 0.
  */
