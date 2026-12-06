@@ -8,7 +8,6 @@ import { error } from "../logging/logging.mjs";
 
 /**
  * Checks that the current user may create everything the import needs. Nothing has been created at this point.
- * @param {AdaptedCharacter} adaptedCharacter - The adapted character.
  * @throws {SecondStepImportError} If the user lacks a required permission.
  */
 function assertCanCreate( adaptedCharacter ) {

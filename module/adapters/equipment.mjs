@@ -130,11 +130,7 @@ function synthesizeEquipment( equipment, systemType ) {
   };
 }
 
-/**
- * Whether the parsed Second Step equipment counts as a coin.
- * @param {ParsedEquipment} equipment
- * @returns {boolean}
- */
+/** Whether the parsed Second Step equipment counts as a coin. */
 function isCoin( equipment ) {
   return equipment.type === NORMALIZED_SECOND_STEP_EQUIPMENT_TYPES.valuable
     && Object.values( SECOND_STEP_COINAGE_IDS ).includes( equipment.id.id.toLowerCase() );

@@ -1,11 +1,6 @@
 import { MODULE_ID } from "../config.mjs";
 
-/**
- * Format a log message with prefix, timestamp, and level.
- * @param {string} message  The message to format.
- * @param {string} level    The log level (e.g. "INFO", "ERROR").
- * @returns {string}        The formatted message.
- */
+/** Format a log message with prefix, timestamp, and level. */
 function _formatMessage( message, level )
 {
   const now = new Date().toISOString().slice( 0, 19 );

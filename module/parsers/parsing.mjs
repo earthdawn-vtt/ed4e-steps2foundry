@@ -82,7 +82,6 @@ const SECOND_STEP_THREAD_TO_EAE_TARGET = Object.freeze( {
  *
  * @param {any} value - The value to be converted to a number.
  * @param {any} [fallback=-1] - The fallback value to return if conversion is not possible.
- * @returns {number} The converted number or the fallback value.
  */
 function toNumber( value, fallback = -1 ) {
   if ( value === null ) return fallback;
@@ -93,7 +92,6 @@ function toNumber( value, fallback = -1 ) {
 /**
  * Converts the given value to a number unless it is `null` or `undefined`, in which case `undefined` is returned.
  * Unlike a plain truthiness check, this correctly preserves a legitimate `0` value.
- * @param {any} value - The value to be converted to a number.
  * @returns {number|undefined} The converted number, or `undefined` if the value is absent.
  */
 function optionalNumber( value ) {
@@ -127,7 +125,6 @@ function parseBoolean( value ) {
 /**
  * Parses the given value as a boolean unless it is `null` or `undefined`, in which case `undefined` is returned.
  * Unlike calling `parseBoolean` directly, this does not throw when an optional boolean-like field is absent.
- * @param {any} value - The value to be parsed as a boolean.
  * @returns {boolean|undefined} The parsed boolean, or `undefined` if the value is absent.
  */
 function optionalBoolean( value ) {
@@ -199,11 +196,7 @@ export function splitSourceId( id, sourceTokens ) {
 
 // region Parsing Data
 
-/**
- * Camel-case every field in the `Basic` data of a SecondStep export and make sure "empty-ish" fields are `null`.
- * @param {SecondStepExportBasics} basic The `Basic` data of the SecondStep export.
- * @returns {ParsedBasics} The normalized basic data.
- */
+/** Camel-case every field in the `Basic` data of a SecondStep export and make sure "empty-ish" fields are `null`. */
 function parseBasic( basic ) {
   const parsedBasic = {};
   for ( const [ key, value ] of Object.entries( basic ) ) {
@@ -260,11 +253,7 @@ function parseDiscipline( discipline ) {
   };
 }
 
-/**
- * Parse an optional talent from the discipline data.
- * @param {SecondStepExportDisciplineOptionalTalentData} talent One of the `OptionalTalentsChosen` of the SecondStep export.
- * @returns {ParsedOptionalTalent}
- */
+/** Parse an optional talent from the discipline data. */
 function parseOptionalTalent( talent ) {
   return {
     id:     splitSourceId( talent.ID ),
@@ -272,11 +261,7 @@ function parseOptionalTalent( talent ) {
   };
 }
 
-/**
- * Parses provided talent rank data.
- * @param {SecondStepExportTalentRank} rank
- * @returns {ParsedTalentRank} The parsed talent rank data.
- */
+/** Parses provided talent rank data. */
 function parseTalentRank( rank ) {
   return {
     rank:   toNumber( rank.Rank ),
@@ -287,8 +272,6 @@ function parseTalentRank( rank ) {
 /**
  * Parse a single entry of a talent's `Sources` array, which flags non-standard origins (e.g., namegiver-granted,
  * or discipline-free-granted matrices) alongside the normal `DisciplineId`/`Circle` breakdown.
- * @param {SecondStepExportTalentSource} source
- * @returns {ParsedTalentSource}
  */
 function parseTalentSource( source ) {
   return {
@@ -324,11 +307,7 @@ function parseTalent( talent ) {
   };
 }
 
-/**
- * Parses provided knack data.
- * @param {SecondStepExportKnack} knack
- * @returns {ParsedKnack}
- */
+/** Parses provided knack data. */
 function parseKnack( knack ) {
   return {
     id:        splitSourceId( knack.ID ),
@@ -353,11 +332,7 @@ function parseSkill( skill ) {
   };
 }
 
-/**
- * Parses provided devotion data.
- * @param {SecondStepExportDevotion} devotion
- * @returns {ParsedDevotion}
- */
+/** Parses provided devotion data. */
 function parseDevotion( devotion ) {
   return {
     id:   splitSourceId( devotion.devotionID ),
@@ -381,11 +356,7 @@ function parseQuestor( questor ) {
   };
 }
 
-/**
- * Parses provided spell data.
- * @param {SecondStepExportSpell} spell The spell data to be parsed.
- * @returns {ParsedSpell} The parsed spell data.
- */
+/** Parses provided spell data. */
 function parseSpell( spell ) {
   return {
     id:    splitSourceId( spell.ID ),
@@ -413,11 +384,7 @@ function parseEquipment( equipment ) {
   };
 }
 
-/**
- * Parse provided path data.
- * @param {SecondStepExportPath} path The path data to be parsed.
- * @returns {ParsedPath} The parsed path data.
- */
+/** Parse provided path data. */
 function parsePath( path ) {
   return {
     id:             splitSourceId( path.ID ),
@@ -427,11 +394,7 @@ function parsePath( path ) {
   };
 }
 
-/**
- * Parse provided thread target data.
- * @param {string} target
- * @returns {MappedSecondStepThreadTarget}
- */
+/** Parse provided thread target data. */
 function parseThreadTarget( target ) {
   if ( !target ) return undefined;
 
@@ -441,11 +404,7 @@ function parseThreadTarget( target ) {
     : splitSourceId( target );
 }
 
-/**
- * Parse provided thread data.
- * @param {SecondStepExportThread} thread
- * @returns {ParsedThread}
- */
+/** Parse provided thread data. */
 function parseThread( thread ) {
   return {
     rank:   toNumber( thread.Rank ),
@@ -453,11 +412,7 @@ function parseThread( thread ) {
   };
 }
 
-/**
- * Parse provided magic data.
- * @param {SecondStepExportMagic} magic The magic data to be parsed.
- * @returns {ParsedMagic} The parsed magic data.
- */
+/** Parse provided magic data. */
 function parseMagic( magic ) {
   return {
     id:      splitSourceId( magic.ID ),

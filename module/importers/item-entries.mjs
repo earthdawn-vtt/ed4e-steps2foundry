@@ -11,13 +11,7 @@
  * @import { AdaptedEquipment } from "../adapters/equipment.mjs";
  */
 
-/**
- * Builds the entry of an adapted item. `links` is copied if there are any.
- * @param {ItemEntryKind} kind - The kind of the entry.
- * @param {{ resolved: ResolvedItem, links?: ItemLink[] }} adapted - The adapted item.
- * @param {ItemLink[]} [links] - The links to use instead of the ones of `adapted`.
- * @returns {ItemEntry} The entry.
- */
+/** Builds the entry of an adapted item. `links` is copied if there are any. */
 function toEntry( kind, adapted, links = adapted.links ) {
   const entry = { kind, resolved: adapted.resolved };
   if ( links?.length ) entry.links = links;

@@ -19,11 +19,7 @@ import { escapeHtml } from "../utils/string.mjs";
 /** The distance between the `sort` values of two pages. */
 const PAGE_SORT_STEP = 100;
 
-/**
- * Formats a time as `YYYY-MM-DD HH:mm` in UTC.
- * @param {number} timestamp - Milliseconds since the epoch.
- * @returns {string} The formatted time.
- */
+/** Formats a time as `YYYY-MM-DD HH:mm` in UTC. */
 function formatUtc( timestamp ) {
   return new Date( timestamp ).toISOString().slice( 0, 16 ).replace( "T", " " );
 }

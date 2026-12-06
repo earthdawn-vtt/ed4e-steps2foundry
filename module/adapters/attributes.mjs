@@ -75,8 +75,6 @@ function synthesizeNamegiver( idSource ) {
 
 /**
  * Looks up the attribute modifier for a given SecondStep buildpoint/increase cost.
- * @param {number} cost - The raw SecondStep cost value, i.e., `Buildpoints`.
- * @returns {number} The resulting attribute modifier.
  * @throws {RangeError} If the cost does not match any known SecondStep attribute cost tier.
  */
 function getAttributeModifier( cost ) {

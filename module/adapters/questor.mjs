@@ -30,8 +30,6 @@ const DEFAULT_QUESTOR_DEVOTION_IMG = "icons/svg/angel.svg";
 /**
  * Builds a minimal questor item data object to use as the last-resort fallback if the questor cannot be resolved
  * via lookup tables or edid.
- * @param {ParsedQuestor} questor - The parsed questor to synthesize a fallback for.
- * @returns {object} The synthesized questor item data.
  */
 function synthesizeQuestor( questor ) {
   return {

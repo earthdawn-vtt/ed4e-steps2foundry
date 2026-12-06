@@ -52,8 +52,6 @@ const TALENT_CATEGORY_FROM_SECOND_STEP_TYPE = Object.freeze( {
 /**
  * Builds a minimal talent item data object to use as the last-resort fallback if the talent cannot be resolved
  * via the lookup tables or edid.
- * @param {ParsedTalent} talent - The parsed talent to synthesize a fallback for.
- * @returns {object} The synthesized talent item data.
  */
 function synthesizeTalent( talent ) {
   return {
@@ -68,7 +66,6 @@ function synthesizeTalent( talent ) {
  * Extracts the circle at which a talent was learned in its currently assigned source discipline, by matching
  * the talent's parsed `disciplineIds`/`circles` against its single `source`. Returns `undefined` if `source` is
  * not found among the talent's listed disciplines (e.g., the talent is currently sourced from a namegiver).
- * @param {ParsedTalent} talent - The parsed talent to extract the circle from.
  * @returns {number|undefined} The matching circle, or `undefined` if no match is found.
  */
 function extractDisciplineAtLevel( talent ) {
@@ -83,7 +80,6 @@ function extractDisciplineAtLevel( talent ) {
  * Whether a talent's currently active source is a namegiver. SecondStep only populates `Sources` for talents whose
  * origin isn't a plain discipline-circle grant, so this returns `false` for the vast majority of talents without
  * needing to inspect it.
- * @param {ParsedTalent} talent - The parsed talent to check.
  * @returns {boolean} True if the talent's source is a namegiver.
  */
 function isCurrentlySourcedFromNamegiver( talent ) {
@@ -145,11 +141,7 @@ function buildTalentLinks( talent, { sourceSecondStepId, atLevel } ) {
   return links;
 }
 
-/**
- * Determines the talent category for a talent, based on its type.
- * @param {ParsedTalent} talent - The parsed talent to determine the category for.
- * @returns {string}
- */
+/** Determines the talent category for a talent, based on its type. */
 function getTalentCategory( talent ) {
   const categoryOther = "other";
   if ( isCurrentlySourcedFromNamegiver( talent ) ) return categoryOther;

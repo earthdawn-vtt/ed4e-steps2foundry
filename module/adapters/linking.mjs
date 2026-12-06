@@ -10,11 +10,7 @@
 
 import { warn } from "../logging/logging.mjs";
 
-/**
- * Builds the lookup from kind and Second Step ID to the real ID of the item. The first item wins.
- * @param {{ id: string, entry: ItemEntry }[]} embedded - Every created item with its entry.
- * @returns {Map<string, string>} The IDs, keyed by `kind` and Second Step ID.
- */
+/** Builds the lookup from kind and Second Step ID to the real ID of the item. The first item wins. */
 function buildIdLookup( embedded ) {
   const lookup = new Map();
   for ( const { id, entry } of embedded ) {
