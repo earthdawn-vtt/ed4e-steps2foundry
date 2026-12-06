@@ -24,7 +24,11 @@ export const ED4E_SYSTEM_TYPES = Object.freeze( {
     spell:         "spell",
     spellKnack:    "spellKnack",
     talent:        "talent",
+    thread:        "thread",
     weapon:        "weapon",
+  } ),
+  ActiveEffect: Object.freeze( {
+    eae: "eae",
   } ),
 } );
 

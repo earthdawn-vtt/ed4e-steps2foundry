@@ -40,6 +40,17 @@ describe( "checkSystemCompatibility", () => {
     expect( message ).toContain( "written for ed4e 1.2.3" );
   } );
 
+  it( "checks the thread item type, and does not treat ActiveEffect as an item type", () => {
+    expect( ALL_TYPES ).toContain( "thread" );
+    expect( ALL_TYPES ).not.toContain( "eae" );
+    stubSystem( { itemTypes: ALL_TYPES.filter( type => type !== "thread" ) } );
+
+    checkSystemCompatibility();
+
+    expect( warn ).toHaveBeenCalledTimes( 1 );
+    expect( warn.mock.calls[ 0 ][ 0 ] ).toContain( "thread" );
+  } );
+
   it( "warns if the matrix setting is not registered", () => {
     stubSystem( { hasSetting: false } );
 
