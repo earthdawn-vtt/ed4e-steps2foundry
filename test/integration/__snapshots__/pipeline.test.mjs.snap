@@ -1240,16 +1240,20 @@ exports[`import pipeline with the real fixture > snapshot (the oracle for the re
   "characterName": "TestName_the-one-with-everything",
   "deferred": [
     {
-      "count": 5,
-      "section": "effects",
-    },
-    {
-      "count": 3,
-      "section": "homebrewEffects",
-    },
-    {
       "count": 6969696,
       "section": "legendPoints",
+    },
+  ],
+  "effects": [
+    {
+      "name": "Spell effect long",
+    },
+    {
+      "name": "Custom effect long",
+    },
+    {
+      "name": "Custom effect long",
+      "talent": "AvoidBlow",
     },
   ],
   "itemCount": 167,
@@ -1258,6 +1262,12 @@ exports[`import pipeline with the real fixture > snapshot (the oracle for the re
     "synthesized": 160,
     "uuid": 0,
   },
+  "skippedEffects": [
+    {
+      "name": "Wood Skin",
+      "secondStepId": "ED4WoodSkin",
+    },
+  ],
   "skippedKnacks": [
     {
       "name": "Arcane Curses",

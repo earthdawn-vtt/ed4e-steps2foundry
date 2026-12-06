@@ -195,6 +195,26 @@ describe( "buildImportReport", () => {
 
   } );
 
+  describe( "effects", () => {
+
+    it( "lists the actor effects, then the talent effects with the name of their talent", () => {
+      const report = buildImportReport( baseCharacter( {
+        effects:       [ { name: "Spell effect" } ],
+        talentEffects: [ { talent: { resolved: { data: { name: "Avoid Blow" } } }, effect: { name: "Custom" } } ],
+      } ) );
+
+      expect( report.effects ).toEqual( [ { name: "Spell effect" }, { name: "Custom", talent: "Avoid Blow" } ] );
+    } );
+
+    it( "passes on the skipped effects, and is empty without effects", () => {
+      const skippedEffects = [ { name: "Wood Skin", secondStepId: "ED4WoodSkin" } ];
+
+      expect( buildImportReport( baseCharacter( { skippedEffects } ) ).skippedEffects ).toEqual( skippedEffects );
+      expect( buildImportReport( baseCharacter() ) ).toMatchObject( { effects: [], skippedEffects: [] } );
+    } );
+
+  } );
+
   describe( "deferred sections", () => {
 
     it( "lists the sections that were not imported, with their counts, in the given order", () => {

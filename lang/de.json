@@ -43,8 +43,6 @@
     },
     "Report":      {
       "deferred":    {
-        "effects":         "Effekte: {count}",
-        "homebrewEffects": "Homebrew-Effekte: {count}",
         "legendPoints":    "Legendenpunkte: {count}",
         "matrixGrants":    "Matrix-Zuweisungen: {count}"
       },
@@ -52,6 +50,8 @@
         "deferred":    "Nicht importiert",
         "resolutions": "Aufgelöste Items",
         "skippedKnacks": "Nicht importierte Knacks ({count})",
+        "effects":      "Importierte Effekte ({count})",
+        "skippedEffects": "Nicht importierte Effekte ({count})",
         "skippedMagic": "Übersprungene Magie ({count})",
         "threads":     "Noch zu webende Fäden ({count})",
         "unresolved":  "Unaufgelöste Items",
@@ -75,8 +75,26 @@
         "synthesized": "Synthetisiert: {count}",
         "uuid":        "Über UUID gefunden: {count}"
       },
+      "effectOnTalent": "{effect} (auf dem Talent {talent})",
       "threadLine":  "{pattern}, Rang {rank}, Ziel: {target}",
       "threadsNote": "Diese Fäden sind noch mit keinem Muster verwoben. Lege das Musterobjekt an oder wähle es aus und webe sie von Hand."
+    },
+    "Effect":      {
+      "details":  "Quelle: {source}. Dauer: {duration}.",
+      "duration": {
+        "long":  "lang",
+        "short": "kurz (deaktiviert importiert)"
+      },
+      "source":   {
+        "external": "extern",
+        "self":     "selbst"
+      },
+      "unnamed":  "Unbenannter Effekt",
+      "warning":  {
+        "duplicate":           "Der Effekt {effect} ist mehrfach aufgeführt und wurde einmal importiert.",
+        "modifierNotImported": "Der Modifikator {modifier} des Effekts {effect} wurde nicht importiert, das System hat keinen passenden Wert.",
+        "unknownTalent":       "Das Talent {talent} des Effekts {effect} ist kein Talent dieses Charakters, daher wurde sein Modifikator nicht importiert."
+      }
     },
     "Thread":      {
       "description": "Faden von {pattern}, Rang {rank}, Ziel: {target}.",

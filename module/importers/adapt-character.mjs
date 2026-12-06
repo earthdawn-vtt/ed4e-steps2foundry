@@ -90,8 +90,6 @@ export async function adaptCharacter( parsed ) {
     warnings:       [ ...threadResult.warnings, ...effectResult.warnings ],
     deferred:       {
       matrixGrants:    unmatched.length,
-      effects:         parsed.effects.length,
-      homebrewEffects: parsed.homebrewEffects.length,
       legendPoints:    parsed.legendPoints,
     },
   };

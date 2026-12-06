@@ -229,6 +229,45 @@ describe( "buildReportHtml", () => {
 
   } );
 
+  describe( "effects", () => {
+
+    it( "leaves both sections out if there is nothing to list", () => {
+      const html = buildReportHtml( baseReport( { effects: [], skippedEffects: [] } ) );
+
+      expect( html ).not.toContain( "S2F.Report.heading.effects" );
+      expect( html ).not.toContain( "S2F.Report.heading.skippedEffects" );
+    } );
+
+    it( "lists the imported effects, with the talent if one is on a talent, and the skipped ones, escaped", () => {
+      const html = buildReportHtml( baseReport( {
+        effects:        [ { name: "<b>Spell</b>" }, { name: "Custom", talent: "Avoid Blow" } ],
+        skippedEffects: [ { name: "<i>Wood Skin</i>", secondStepId: "ED4WoodSkin" } ],
+      } ) );
+
+      expect( html ).toContain( `<h3>${ countText( "S2F.Report.heading.effects", 2 ) }</h3>` );
+      expect( html ).toContain( "<li>&lt;b&gt;Spell&lt;/b&gt;</li>" );
+      expect( html ).toContain( "S2F.Report.effectOnTalent" );
+      expect( html ).toContain( `<h3>${ countText( "S2F.Report.heading.skippedEffects", 1 ) }</h3>` );
+      expect( html ).not.toContain( "<b>" );
+      expect( html ).not.toContain( "<i>" );
+    } );
+
+    it( "comes after the skipped magic and before the warnings", () => {
+      const html = buildReportHtml( baseReport( {
+        skippedMagic:   [ { name: "Blood", secondStepId: "ED4Blood" } ],
+        effects:        [ { name: "Spell" } ],
+        skippedEffects: [ { name: "Wood Skin", secondStepId: "ED4WoodSkin" } ],
+        warnings:       [ "careful" ],
+      } ) );
+
+      const positions = [ "skippedMagic", "effects", "skippedEffects", "warnings" ]
+        .map( heading => html.indexOf( `S2F.Report.heading.${ heading }` ) );
+      expect( positions.every( position => position >= 0 ) ).toBe( true );
+      expect( positions ).toEqual( [ ...positions ].sort( ( a, b ) => a - b ) );
+    } );
+
+  } );
+
   describe( "deferred sections", () => {
 
     it( "leaves the section out if everything was imported", () => {

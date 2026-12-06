@@ -43,8 +43,6 @@
     },
     "Report":      {
       "deferred":    {
-        "effects":         "Effects: {count}",
-        "homebrewEffects": "Homebrew effects: {count}",
         "legendPoints":    "Legend Points: {count}",
         "matrixGrants":    "Matrix grants: {count}"
       },
@@ -52,6 +50,8 @@
         "deferred":    "Not imported",
         "resolutions": "Resolved items",
         "skippedKnacks": "Knacks not imported ({count})",
+        "effects":      "Imported effects ({count})",
+        "skippedEffects": "Effects not imported ({count})",
         "skippedMagic": "Skipped magic ({count})",
         "threads":     "Threads still to be woven ({count})",
         "unresolved":  "Unresolved items",
@@ -75,8 +75,26 @@
         "synthesized": "Synthesized: {count}",
         "uuid":        "Found by UUID: {count}"
       },
+      "effectOnTalent": "{effect} (on the talent {talent})",
       "threadLine":  "{pattern}, rank {rank}, target: {target}",
       "threadsNote": "These threads are not woven to any pattern yet. Create or choose the pattern item and weave them by hand."
+    },
+    "Effect":      {
+      "details":  "Source: {source}. Duration: {duration}.",
+      "duration": {
+        "long":  "long",
+        "short": "short (imported disabled)"
+      },
+      "source":   {
+        "external": "external",
+        "self":     "self"
+      },
+      "unnamed":  "Unnamed effect",
+      "warning":  {
+        "duplicate":           "The effect {effect} is listed more than once and was imported once.",
+        "modifierNotImported": "The modifier {modifier} of the effect {effect} was not imported, the system has no matching value.",
+        "unknownTalent":       "The talent {talent} of the effect {effect} is not a talent of this character, so its modifier was not imported."
+      }
     },
     "Thread":      {
       "description": "Thread of {pattern}, rank {rank}, target: {target}.",

@@ -75,6 +75,14 @@ export function buildImportReport( adaptedCharacter ) {
     } ) ),
     skippedMagic:   ( adaptedCharacter.skippedMagic ?? [] ).map( magic => ( { ...magic } ) ),
     abilityEffects: threads.some( thread => thread.effect?.transferTarget === "ability" ),
+    effects:        [
+      ...( adaptedCharacter.effects ?? [] ).map( effect => ( { name: effect.name } ) ),
+      ...( adaptedCharacter.talentEffects ?? [] ).map( ( { talent, effect } ) => ( {
+        name:   effect.name,
+        talent: talent.resolved.data.name,
+      } ) ),
+    ],
+    skippedEffects: ( adaptedCharacter.skippedEffects ?? [] ).map( effect => ( { ...effect } ) ),
     warnings:       [ ...( adaptedCharacter.warnings ?? [] ) ],
     deferred:       Object.entries( deferred )
       .filter( ( [ , count ] ) => count > 0 )
@@ -107,10 +115,27 @@ function groupByKind( unresolved ) {
 }
 
 /**
+ * Adds a section that lists entries by name and Second Step ID, if there are any.
+ * @param {string[]} parts - The HTML parts to add to.
+ * @param {string} headingKey - The lang key of the heading, with the data `{ count }`.
+ * @param {{ name: string, secondStepId: string }[]} entries - The entries to list.
+ */
+function pushIdList( parts, headingKey, entries ) {
+  if ( entries.length === 0 ) return;
+  parts.push( `<h3>${ _loc( headingKey, { count: entries.length } ) }</h3>` );
+  parts.push( "<ul>" );
+  for ( const { name, secondStepId } of entries ) {
+    parts.push( `<li>${ escapeHtml( name ) } <code>${ escapeHtml( secondStepId ) }</code></li>` );
+  }
+  parts.push( "</ul>" );
+}
+
+/**
  * Builds the HTML of the report of one imported file, for a text page of a journal.
  *
  * Lang keys, all with the data `{ count }` unless noted:
- * - `S2F.Report.heading.resolutions`, `.unresolved`, `.deferred` (no data), `.skippedKnacks`
+ * - `S2F.Report.heading.resolutions`, `.unresolved`, `.deferred` (no data), `.warnings` (no data), `.skippedKnacks`,
+ *   `.threads`, `.skippedMagic`, `.effects`, `.skippedEffects`
  * - `S2F.Report.resolutions.uuid`, `.edid`, `.synthesized`
  * - `S2F.Report.kind.<kind>`
  * - `S2F.Report.deferred.<section>`
@@ -141,15 +166,7 @@ export function buildReportHtml( report ) {
     }
   }
 
-  if ( report.skippedKnacks.length > 0 ) {
-    const count = report.skippedKnacks.length;
-    parts.push( `<h3>${ _loc( "S2F.Report.heading.skippedKnacks", { count } ) }</h3>` );
-    parts.push( "<ul>" );
-    for ( const { name, secondStepId } of report.skippedKnacks ) {
-      parts.push( `<li>${ escapeHtml( name ) } <code>${ escapeHtml( secondStepId ) }</code></li>` );
-    }
-    parts.push( "</ul>" );
-  }
+  pushIdList( parts, "S2F.Report.heading.skippedKnacks", report.skippedKnacks );
 
   if ( report.wovenLater?.length > 0 ) {
     parts.push( `<h3>${ _loc( "S2F.Report.heading.threads", { count: report.threads } ) }</h3>` );
@@ -163,15 +180,19 @@ export function buildReportHtml( report ) {
     if ( report.abilityEffects ) parts.push( `<p>${ _loc( "S2F.Report.abilityEffectsNote" ) }</p>` );
   }
 
-  if ( report.skippedMagic?.length > 0 ) {
-    const count = report.skippedMagic.length;
-    parts.push( `<h3>${ _loc( "S2F.Report.heading.skippedMagic", { count } ) }</h3>` );
+  pushIdList( parts, "S2F.Report.heading.skippedMagic", report.skippedMagic ?? [] );
+
+  if ( report.effects?.length > 0 ) {
+    parts.push( `<h3>${ _loc( "S2F.Report.heading.effects", { count: report.effects.length } ) }</h3>` );
     parts.push( "<ul>" );
-    for ( const { name, secondStepId } of report.skippedMagic ) {
-      parts.push( `<li>${ escapeHtml( name ) } <code>${ escapeHtml( secondStepId ) }</code></li>` );
+    for ( const { name, talent } of report.effects ) {
+      const line = talent ? _loc( "S2F.Report.effectOnTalent", { effect: name, talent } ) : name;
+      parts.push( `<li>${ escapeHtml( line ) }</li>` );
     }
     parts.push( "</ul>" );
   }
+
+  pushIdList( parts, "S2F.Report.heading.skippedEffects", report.skippedEffects ?? [] );
 
   if ( report.warnings?.length > 0 ) {
     parts.push( `<h3>${ _loc( "S2F.Report.heading.warnings" ) }</h3>` );
