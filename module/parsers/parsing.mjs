@@ -211,13 +211,12 @@ function splitStringList( theString, separator = ",", mapFunction = undefined ) 
 /**
  * Maps a given attribute name to its corresponding abbreviation.
  *
- * @param {string} attribute - The attribute name to map. Must be a non-empty string.
- * @returns {string|undefined} The abbreviation of the attribute if it exists, or undefined if no mapping is found.
- * @throws {Error} If the input is not a non-empty string.
+ * SecondStep leaves the attribute out of empty slots like `{ "ID": "Empty" }`, so a missing attribute is not an error.
+ * @param {string} [attribute] - The attribute name to map.
+ * @returns {string|undefined} The abbreviation of the attribute, or undefined if it is missing or unknown.
  */
 function mapAttributeToAbbreviation( attribute ) {
-  if ( ( typeof attribute ) !== "string" || !attribute.length )
-    throw new Error( "attribute must be a non-empty string" );
+  if ( ( typeof attribute ) !== "string" ) return undefined;
 
   return {
     "dexterity":  "dex",

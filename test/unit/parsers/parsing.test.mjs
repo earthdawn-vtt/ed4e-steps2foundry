@@ -141,6 +141,11 @@ describe( "parseSecondStepExport", () => {
       const mapped = knacks.find( knack => knack.id.secondStepId === "ED4ArcaneMutteringsJinx" );
       expect( mapped.attribute ).toBe( "cha" );
     } );
+
+    it( "accepts an empty knack slot without an attribute", () => {
+      const { knacks } = parseSecondStepExport( { ...rawExport, Knacks: [ { ID: "Empty", Index: "3" } ] } );
+      expect( knacks[ 0 ].attribute ).toBeNull();
+    } );
   } );
 
   describe( "skills", () => {
