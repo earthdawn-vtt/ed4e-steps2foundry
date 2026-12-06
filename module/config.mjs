@@ -43,5 +43,6 @@ export const DEFAULT_IMAGES = {
     skill:      "icons/skills/trades/smithing-anvil-brown.webp",
     spell:      "icons/magic/symbols/runes-triangle-orange.webp",
     talent:     "icons/magic/nature/dreamcatcher-green.webp",
+    thread:     "icons/skills/trades/textiles-knitting-yarn-red.webp",
   },
 };
