@@ -215,6 +215,27 @@ describe( "buildImportReport", () => {
 
   } );
 
+  describe( "legend points", () => {
+
+    it( "adds up the earnings and the spendings of the entries", () => {
+      const report = buildImportReport( baseCharacter( {
+        entries:    [
+          { ...entry( { kind: "talent" } ), lpSpending: { amount: 500, before: 0, after: 2 } },
+          { ...entry( { kind: "skill" } ), lpSpending: { amount: 300, before: 1, after: 2 } },
+          entry(),
+        ],
+        lpEarnings: [ { amount: 1000, description: "earned" } ],
+      } ) );
+
+      expect( report.lp ).toEqual( { earned: 1000, spent: 800 } );
+    } );
+
+    it( "is 0 for both without LP data", () => {
+      expect( buildImportReport( baseCharacter() ).lp ).toEqual( { earned: 0, spent: 0 } );
+    } );
+
+  } );
+
   describe( "deferred sections", () => {
 
     it( "lists the sections that were not imported, with their counts, in the given order", () => {

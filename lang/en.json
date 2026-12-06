@@ -55,6 +55,7 @@
       },
       "heading":     {
         "deferred":    "Not imported",
+        "lp":          "Legend points",
         "resolutions": "Resolved items",
         "skippedKnacks": "Knacks not imported ({count})",
         "effects":      "Imported effects ({count})",
@@ -77,6 +78,11 @@
         "talent":          "Talents ({count})"
       },
       "abilityEffectsNote": "Effects on talents and skills are created, but the system does not apply them yet.",
+      "lp":          {
+        "earned": "Earned: {count}",
+        "note":   "Only talents and skills are in the LP history. Attribute increases, spells, knacks and circles are not, so the current legend points can be higher than in SecondStep.",
+        "spent":  "Spent on talents and skills: {count}"
+      },
       "resolutions": {
         "edid":        "Found by EDID: {count}",
         "synthesized": "Synthesized: {count}",

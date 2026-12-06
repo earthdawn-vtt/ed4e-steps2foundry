@@ -437,6 +437,8 @@
  * @property {{ name: string, talent?: string }[]} effects - The created effects; `talent` is the name of the talent
  * an effect is on, if it is not on the actor.
  * @property {SkippedEffect[]} skippedEffects - The built-in effects that were not imported.
+ * @property {{ earned: number, spent: number }} lp - The legend points in the LP history: earned, and spent on talents
+ * and skills.
  * @property {string[]} warnings - Things the user should check.
  * @property {{ section: DeferredSection, count: number }[]} deferred - Sections that were not imported, with
  * a count above 0.

@@ -55,6 +55,7 @@
       },
       "heading":     {
         "deferred":    "Nicht importiert",
+        "lp":          "Legendenpunkte",
         "resolutions": "Aufgelöste Items",
         "skippedKnacks": "Nicht importierte Knacks ({count})",
         "effects":      "Importierte Effekte ({count})",
@@ -77,6 +78,11 @@
         "talent":          "Talente ({count})"
       },
       "abilityEffectsNote": "Effekte auf Talente und Fertigkeiten werden angelegt, aber vom System noch nicht angewendet.",
+      "lp":          {
+        "earned": "Verdient: {count}",
+        "note":   "Nur Talente und Fertigkeiten stehen in der LP-Historie. Attributsteigerungen, Zauber, Knacks und Kreise nicht, daher können die aktuellen Legendenpunkte höher sein als in SecondStep.",
+        "spent":  "Für Talente und Fertigkeiten ausgegeben: {count}"
+      },
       "resolutions": {
         "edid":        "Über EDID gefunden: {count}",
         "synthesized": "Synthetisiert: {count}",

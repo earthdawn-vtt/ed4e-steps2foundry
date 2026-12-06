@@ -32,6 +32,9 @@ const ITEM_ENTRY_KIND_ORDER = Object.freeze( [
 
 // region Model
 
+/** Adds up the given numbers. */
+const sumOf = numbers => numbers.reduce( ( total, number ) => total + number, 0 );
+
 /**
  * Builds a report summarizing an adapted character: how items were resolved, which need review, and which parts
  * of the export were not imported.
@@ -83,6 +86,10 @@ export function buildImportReport( adaptedCharacter ) {
       } ) ),
     ],
     skippedEffects: ( adaptedCharacter.skippedEffects ?? [] ).map( effect => ( { ...effect } ) ),
+    lp:             {
+      earned: sumOf( ( adaptedCharacter.lpEarnings ?? [] ).map( earning => earning.amount ) ),
+      spent:  sumOf( entries.map( entry => entry.lpSpending?.amount ?? 0 ) ),
+    },
     warnings:       [ ...( adaptedCharacter.warnings ?? [] ) ],
     deferred:       Object.entries( deferred )
       .filter( ( [ , count ] ) => count > 0 )
@@ -130,12 +137,49 @@ function pushIdList( parts, headingKey, entries ) {
   parts.push( "</ul>" );
 }
 
+/** Adds the section of the threads that still have to be woven, if there are any. */
+function pushThreads( parts, report ) {
+  if ( !( report.wovenLater?.length > 0 ) ) return;
+  parts.push( `<h3>${ _loc( "S2F.Report.heading.threads", { count: report.threads } ) }</h3>` );
+  parts.push( `<p>${ _loc( "S2F.Report.threadsNote" ) }</p>` );
+  parts.push( "<ul>" );
+  for ( const { pattern, rank, target } of report.wovenLater ) {
+    parts.push( `<li>${ escapeHtml( _loc( "S2F.Report.threadLine", { pattern, rank, target } ) ) }</li>` );
+  }
+  parts.push( "</ul>" );
+  if ( report.abilityEffects ) parts.push( `<p>${ _loc( "S2F.Report.abilityEffectsNote" ) }</p>` );
+}
+
+/** Adds the section of the imported effects, if there are any. */
+function pushEffects( parts, effects ) {
+  if ( effects.length === 0 ) return;
+  parts.push( `<h3>${ _loc( "S2F.Report.heading.effects", { count: effects.length } ) }</h3>` );
+  parts.push( "<ul>" );
+  for ( const { name, talent } of effects ) {
+    const line = talent ? _loc( "S2F.Report.effectOnTalent", { effect: name, talent } ) : name;
+    parts.push( `<li>${ escapeHtml( line ) }</li>` );
+  }
+  parts.push( "</ul>" );
+}
+
+/** Adds the section of the LP history, if any legend points were earned or spent. */
+function pushLp( parts, lp ) {
+  if ( !lp || !( lp.earned > 0 || lp.spent > 0 ) ) return;
+  parts.push( `<h3>${ _loc( "S2F.Report.heading.lp" ) }</h3>` );
+  parts.push( "<ul>" );
+  parts.push( `<li>${ _loc( "S2F.Report.lp.earned", { count: lp.earned } ) }</li>` );
+  parts.push( `<li>${ _loc( "S2F.Report.lp.spent", { count: lp.spent } ) }</li>` );
+  parts.push( "</ul>" );
+  parts.push( `<p>${ _loc( "S2F.Report.lp.note" ) }</p>` );
+}
+
 /**
  * Builds the HTML of the report of one imported file, for a text page of a journal.
  *
  * Lang keys, all with the data `{ count }` unless noted:
  * - `S2F.Report.heading.resolutions`, `.unresolved`, `.deferred` (no data), `.warnings` (no data), `.skippedKnacks`,
- *   `.threads`, `.skippedMagic`, `.effects`, `.skippedEffects`
+ *   `.threads`, `.skippedMagic`, `.effects`, `.skippedEffects`, `.lp` (no data)
+ * - `S2F.Report.lp.earned`, `.spent`, `.note` (no data)
  * - `S2F.Report.resolutions.uuid`, `.edid`, `.synthesized`
  * - `S2F.Report.kind.<kind>`
  * - `S2F.Report.deferred.<section>`
@@ -168,31 +212,11 @@ export function buildReportHtml( report ) {
 
   pushIdList( parts, "S2F.Report.heading.skippedKnacks", report.skippedKnacks );
 
-  if ( report.wovenLater?.length > 0 ) {
-    parts.push( `<h3>${ _loc( "S2F.Report.heading.threads", { count: report.threads } ) }</h3>` );
-    parts.push( `<p>${ _loc( "S2F.Report.threadsNote" ) }</p>` );
-    parts.push( "<ul>" );
-    for ( const { pattern, rank, target } of report.wovenLater ) {
-      const line = _loc( "S2F.Report.threadLine", { pattern, rank, target } );
-      parts.push( `<li>${ escapeHtml( line ) }</li>` );
-    }
-    parts.push( "</ul>" );
-    if ( report.abilityEffects ) parts.push( `<p>${ _loc( "S2F.Report.abilityEffectsNote" ) }</p>` );
-  }
-
+  pushThreads( parts, report );
   pushIdList( parts, "S2F.Report.heading.skippedMagic", report.skippedMagic ?? [] );
-
-  if ( report.effects?.length > 0 ) {
-    parts.push( `<h3>${ _loc( "S2F.Report.heading.effects", { count: report.effects.length } ) }</h3>` );
-    parts.push( "<ul>" );
-    for ( const { name, talent } of report.effects ) {
-      const line = talent ? _loc( "S2F.Report.effectOnTalent", { effect: name, talent } ) : name;
-      parts.push( `<li>${ escapeHtml( line ) }</li>` );
-    }
-    parts.push( "</ul>" );
-  }
-
+  pushEffects( parts, report.effects ?? [] );
   pushIdList( parts, "S2F.Report.heading.skippedEffects", report.skippedEffects ?? [] );
+  pushLp( parts, report.lp );
 
   if ( report.warnings?.length > 0 ) {
     parts.push( `<h3>${ _loc( "S2F.Report.heading.warnings" ) }</h3>` );

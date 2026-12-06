@@ -268,6 +268,31 @@ describe( "buildReportHtml", () => {
 
   } );
 
+  describe( "legend points", () => {
+
+    it( "leaves the section out if nothing was earned or spent", () => {
+      const html = buildReportHtml( baseReport( { lp: { earned: 0, spent: 0 } } ) );
+
+      expect( html ).not.toContain( "S2F.Report.heading.lp" );
+    } );
+
+    it( "lists earned and spent legend points with the note, after the effects and before the warnings", () => {
+      const html = buildReportHtml( baseReport( {
+        effects:  [ { name: "Spell" } ],
+        lp:       { earned: 1000, spent: 800 },
+        warnings: [ "careful" ],
+      } ) );
+
+      expect( html ).toContain( `<li>${ countText( "S2F.Report.lp.earned", 1000 ) }</li>` );
+      expect( html ).toContain( `<li>${ countText( "S2F.Report.lp.spent", 800 ) }</li>` );
+      expect( html ).toContain( "<p>S2F.Report.lp.note</p>" );
+      const positions = [ "heading.effects", "heading.lp", "heading.warnings" ]
+        .map( key => html.indexOf( `S2F.Report.${ key }` ) );
+      expect( positions ).toEqual( [ ...positions ].sort( ( a, b ) => a - b ) );
+    } );
+
+  } );
+
   describe( "deferred sections", () => {
 
     it( "leaves the section out if everything was imported", () => {
