@@ -11,7 +11,7 @@ const MATRIX_EDID_SETTING = "ed4e.edidSpellMatrix";
  */
 export function checkSystemCompatibility() {
   try {
-    const systemTypes = game.system?.documentTypes?.Item ?? [];
+    const systemTypes = game.documentTypes?.Item ?? [];
     const missing = Object.values( ED4E_SYSTEM_TYPES.Item ).filter( type => !systemTypes.includes( type ) );
     if ( !game.settings?.settings?.has( MATRIX_EDID_SETTING ) ) missing.push( `setting ${ MATRIX_EDID_SETTING }` );
     if ( missing.length === 0 ) return;

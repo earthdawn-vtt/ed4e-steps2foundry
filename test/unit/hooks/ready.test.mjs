@@ -5,7 +5,7 @@ import { checkSystemCompatibility } from "../../../module/hooks/ready.mjs";
 const ALL_TYPES = Object.values( ED4E_SYSTEM_TYPES.Item );
 
 function stubSystem( { itemTypes = ALL_TYPES, hasSetting = true } = {} ) {
-  globalThis.game.system = { documentTypes: { Item: itemTypes } };
+  globalThis.game.documentTypes = { Item: itemTypes };
   globalThis.game.settings.settings = { has: vi.fn( () => hasSetting ) };
   globalThis.game.modules = {
     get: () => ( { relationships: { systems: [ { id: "ed4e", compatibility: { verified: "1.2.3" } } ] } } ),
