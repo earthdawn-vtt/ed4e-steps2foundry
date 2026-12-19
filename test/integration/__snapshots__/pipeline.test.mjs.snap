@@ -1,0 +1,3370 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > creates the same effects, on the actor and on talents 1`] = `
+{
+  "actor": [
+    {
+      "description": "<p>description</p><p>S2F.Effect.details</p>",
+      "disabled": false,
+      "name": "Spell effect long",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.str.step",
+            "phase": "derived",
+            "type": "add",
+            "value": -10,
+          },
+        ],
+        "transferring": {
+          "transfer": false,
+        },
+      },
+      "transfer": false,
+      "type": "eae",
+    },
+    {
+      "description": "<p>description</p><p>text effect value 2200</p><p>S2F.Effect.details</p>",
+      "disabled": false,
+      "name": "Custom effect long",
+      "system": {
+        "changes": [
+          {
+            "key": "system.globalModifiers.allCloseAttacks.value",
+            "phase": "final",
+            "type": "add",
+            "value": 5,
+          },
+          {
+            "key": "system.characteristics.recoveryTestsResource.step",
+            "phase": "final",
+            "type": "add",
+            "value": 8,
+          },
+        ],
+        "transferring": {
+          "transfer": false,
+        },
+      },
+      "transfer": false,
+      "type": "eae",
+    },
+  ],
+  "talents": [
+    {
+      "effects": [
+        {
+          "description": "<p>description</p><p>text effect value 2200</p><p>S2F.Effect.details</p>",
+          "disabled": false,
+          "name": "Custom effect long",
+          "system": {
+            "changes": [
+              {
+                "key": "system.level",
+                "phase": "initial",
+                "type": "add",
+                "value": -1,
+              },
+            ],
+            "transferring": {
+              "transfer": false,
+            },
+          },
+          "transfer": false,
+          "type": "eae",
+        },
+      ],
+      "talent": "AvoidBlow",
+    },
+  ],
+}
+`;
+
+exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > creates the same items 1`] = `
+{
+  "counts": {
+    "armor": 1,
+    "devotion": 1,
+    "discipline": 4,
+    "equipment": 23,
+    "knackAbility": 5,
+    "namegiver": 1,
+    "path": 1,
+    "questor": 1,
+    "shield": 1,
+    "skill": 9,
+    "spell": 13,
+    "talent": 96,
+    "thread": 7,
+    "weapon": 4,
+  },
+  "items": [
+    "armor:EspagraCloak#1",
+    "devotion:Mynbruje#1",
+    "discipline:Elementalist#1",
+    "discipline:Nethermancer#1",
+    "discipline:Troubadour#1",
+    "discipline:Wizard#1",
+    "equipment:AdventuringKit#1",
+    "equipment:ArtisanTools#1",
+    "equipment:BlisteringFlesh#1",
+    "equipment:BugRepellent#1",
+    "equipment:CartSmall#1",
+    "equipment:Chalk#1",
+    "equipment:EnhancedMatrixObject#1",
+    "equipment:FastoonsVeryImpressiveStaff#1",
+    "equipment:FireflyChalk#1",
+    "equipment:Frostblood#1",
+    "equipment:GarlenStone#1",
+    "equipment:HosePlain#1",
+    "equipment:LibraryAccessMajorCity#1",
+    "equipment:LightBolts#1",
+    "equipment:LuxuryInnwithamenities#1",
+    "equipment:Orichalcum#1",
+    "equipment:RationsTrail1week#1",
+    "equipment:RationsTrail1week#2",
+    "equipment:S2F.Synthesized.Name.Coin.silver#1",
+    "equipment:SalveofClosure#1",
+    "equipment:TravelersGarb#1",
+    "equipment:Zoak#1",
+    "equipment:iiiBladeOfCaraFahdAlexsi#1",
+    "knackAbility:Detect Spirit#1",
+    "knackAbility:Fortify Pattern#1",
+    "knackAbility:Harvest True Element#1",
+    "knackAbility:Jinx#1",
+    "knackAbility:Wood Wings#1",
+    "namegiver:Windling#1",
+    "path:Windmaster#1",
+    "questor:Mynbruje#1",
+    "shield:Riders#1",
+    "skill:Artisan (Embroidery)#1",
+    "skill:Artisan (Storytelling)#1",
+    "skill:CraftArmor#1",
+    "skill:CreateOrichalcum#1",
+    "skill:Knowledge (Accounting)#1",
+    "skill:Knowledge (Elf Lore)#1",
+    "skill:Knowledge (Legends and Heroes: Orks)#1",
+    "skill:ReadWriteLanguage#1",
+    "skill:SpeakLanguage#1",
+    "spell:Aspectofthe Astral Savant#1",
+    "spell:Bedazzling Displayof Logical Analysis#1",
+    "spell:Catch Spell#1",
+    "spell:Cloud Summon#1",
+    "spell:Compression Bubble#1",
+    "spell:Crunch Climb#1",
+    "spell:Dustto Dust#1",
+    "spell:Life Circleof One#1",
+    "spell:Resist Element Air#1",
+    "spell:Resist Element Earth#1",
+    "spell:Shield Willow#1",
+    "spell:Wall Walker#1",
+    "spell:Wizard Mark#1",
+    "talent:AirDance#1",
+    "talent:AirSpeaking#1",
+    "talent:AnimalBond#1",
+    "talent:ArcaneMutterings#1",
+    "talent:ArmoredMatrix#1",
+    "talent:AstralInterference#1",
+    "talent:AstralPocket#1",
+    "talent:AstralSight#1",
+    "talent:AvoidBlow#1",
+    "talent:Awareness#1",
+    "talent:Banish#1",
+    "talent:BloodInsight#1",
+    "talent:BloodShare#1",
+    "talent:BookMemory#1",
+    "talent:ColdPurify#1",
+    "talent:CommandNightflyer#1",
+    "talent:ConciseCasting#1",
+    "talent:ContestofWills#1",
+    "talent:Conversation#1",
+    "talent:CreatureAnalysis#1",
+    "talent:DangerSense#1",
+    "talent:DisguiseSelf#1",
+    "talent:DispelMagic#1",
+    "talent:Distract#1",
+    "talent:EarthSkin#1",
+    "talent:EideticMemory#1",
+    "talent:ElementalHold#1",
+    "talent:ElementalTongues#1",
+    "talent:EmotionSong#1",
+    "talent:EmpathicSense#1",
+    "talent:EnhancedMatrix#1",
+    "talent:EnhancedMatrix#2",
+    "talent:Entertainer#1",
+    "talent:Etiquette#1",
+    "talent:FireHeal#1",
+    "talent:Fireblood#1",
+    "talent:FirstImpression#1",
+    "talent:Frighten#1",
+    "talent:GlidingStride#1",
+    "talent:GlyphofShielding#1",
+    "talent:GlyphofUnweaving#1",
+    "talent:Haggle#1",
+    "talent:HearteningLaugh#1",
+    "talent:HoldThread#1",
+    "talent:Hypnotize#1",
+    "talent:InspireOthers#1",
+    "talent:ItemHistory#1",
+    "talent:LastingImpression#1",
+    "talent:Lifesight#1",
+    "talent:LionHeart#1",
+    "talent:MatrixSight#1",
+    "talent:MeleeWeapons#1",
+    "talent:Netherwalk#1",
+    "talent:OrbitingSpy#1",
+    "talent:PWindmaster#1",
+    "talent:Patterncraft#1",
+    "talent:PerfectFocus#1",
+    "talent:PowerMask#1",
+    "talent:RangePattern#1",
+    "talent:ReadandWriteLanguage#1",
+    "talent:Research#1",
+    "talent:SafePath#1",
+    "talent:SafeThought#1",
+    "talent:SoulAegis#1",
+    "talent:SpeakLanguage#1",
+    "talent:Spellcasting#1",
+    "talent:SpiritHold#1",
+    "talent:SpiritMount#1",
+    "talent:SpiritTalk#1",
+    "talent:SpotArmorFlaw#1",
+    "talent:Sprint#1",
+    "talent:StandardMatrix#1",
+    "talent:StandardMatrix#2",
+    "talent:StealthyStride#1",
+    "talent:SteelThought#1",
+    "talent:SteelyStare#1",
+    "talent:SummonAllySpirits#1",
+    "talent:SummonElementalSpirits#1",
+    "talent:SummoningCircle#1",
+    "talent:SuppressCurse#1",
+    "talent:Taunt#1",
+    "talent:TemperFlesh#1",
+    "talent:TenaciousWeave#1",
+    "talent:ThreadWeavingElementalism#1",
+    "talent:ThreadWeavingNethermancy#1",
+    "talent:ThreadWeavingStoryWeaving#1",
+    "talent:ThreadWeavingWizardry#1",
+    "talent:ThunderousResolve#1",
+    "talent:TigerSpring#1",
+    "talent:UnflinchingFortitude#1",
+    "talent:WildernessSurvival#1",
+    "talent:Willforce#1",
+    "talent:WindCatcher#1",
+    "talent:WingBlitz#1",
+    "talent:WoodSkin#1",
+    "talent:WoundBalance#1",
+    "thread:ED.Item.Thread.defaultName#1",
+    "thread:ED.Item.Thread.defaultName#2",
+    "thread:ED.Item.Thread.defaultName#3",
+    "thread:ED.Item.Thread.defaultName#4",
+    "thread:ED.Item.Thread.defaultName#5",
+    "thread:ED.Item.Thread.defaultName#6",
+    "thread:ED.Item.Thread.defaultName#7",
+    "weapon:Dagger#1",
+    "weapon:MediumCrossbow#1",
+    "weapon:Trispear#1",
+    "weapon:WindlingNet#1",
+  ],
+}
+`;
+
+exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > creates the same threads with their effects 1`] = `
+[
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.defenses.mystical.value",
+              "phase": "final",
+              "type": "add",
+              "value": 2,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4CorePatternItem",
+          "target": "S2F.Thread.stat.mysticalDefense",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 2,
+      "threadType": "patternItem",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.defenses.social.value",
+              "phase": "final",
+              "type": "add",
+              "value": 2,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "S2F.Thread.stat.socialDefense",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 2,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "Spellcasting",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 5,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.durabilityBonus",
+              "phase": "initial",
+              "type": "add",
+              "value": 1,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "S2F.Thread.stat.durability",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 1,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.health.woundThreshold",
+              "phase": "final",
+              "type": "add",
+              "value": 5,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "S2F.Thread.stat.woundThreshold",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 5,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.armor.mystical.value",
+              "phase": "final",
+              "type": "add",
+              "value": 5,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4GroupTruePattern",
+          "target": "S2F.Thread.stat.mysticalArmor",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 5,
+      "threadType": "groupPattern",
+    },
+  },
+  {
+    "effects": [
+      {
+        "disabled": false,
+        "name": "ED.Item.Thread.defaultName",
+        "system": {
+          "changes": [
+            {
+              "key": "system.characteristics.defenses.physical.value",
+              "phase": "final",
+              "type": "add",
+              "value": 1,
+            },
+          ],
+          "transferring": {
+            "target": "owner",
+            "transfer": true,
+          },
+        },
+        "transfer": true,
+        "type": "eae",
+      },
+    ],
+    "flags": {
+      "ed4e-steps2foundry": {
+        "secondStep": {
+          "magicId": "ED4MinorPatternItem",
+          "target": "S2F.Thread.stat.physicalDefense",
+        },
+      },
+    },
+    "name": "ED.Item.Thread.defaultName",
+    "system": {
+      "description": {
+        "value": "<p>S2F.Thread.description</p>",
+      },
+      "level": 1,
+      "threadType": "patternItem",
+    },
+  },
+]
+`;
+
+exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > links the same items 1`] = `
+[
+  {
+    "item": "equipment:EnhancedMatrixObject#1",
+    "set": {
+      "system.matrix.spells": [
+        "spell:Cloud Summon#1",
+      ],
+    },
+  },
+  {
+    "item": "equipment:FastoonsVeryImpressiveStaff#1",
+    "set": {
+      "system.matrix.spells": [
+        "spell:Cloud Summon#1",
+      ],
+    },
+  },
+  {
+    "item": "path:Windmaster#1",
+    "set": {
+      "system.pathTalentId": "talent:PWindmaster#1",
+      "system.sourceDisciplineId": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "questor:Mynbruje#1",
+    "set": {
+      "system.questorDevotionId": "devotion:Mynbruje#1",
+    },
+  },
+  {
+    "item": "talent:AirDance#1",
+    "set": {
+      "system.source.atLevel": 5,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:AirSpeaking#1",
+    "set": {
+      "system.source.atLevel": 2,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:ArcaneMutterings#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:ArmoredMatrix#1",
+    "set": {
+      "system.source.atLevel": 9,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:AstralInterference#1",
+    "set": {
+      "system.source.atLevel": 5,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:AstralPocket#1",
+    "set": {
+      "system.source.atLevel": 10,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:AvoidBlow#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:Awareness#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:Banish#1",
+    "set": {
+      "system.source.atLevel": 8,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:BloodInsight#1",
+    "set": {
+      "system.source.atLevel": 10,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:BloodShare#1",
+    "set": {
+      "system.source.atLevel": 6,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:BookMemory#1",
+    "set": {
+      "system.source.atLevel": 3,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:ColdPurify#1",
+    "set": {
+      "system.source.atLevel": 6,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:CommandNightflyer#1",
+    "set": {
+      "system.source.atLevel": 2,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:ConciseCasting#1",
+    "set": {
+      "system.source.atLevel": 12,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:ContestofWills#1",
+    "set": {
+      "system.source.atLevel": 9,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:Conversation#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:CreatureAnalysis#1",
+    "set": {
+      "system.source.atLevel": 4,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:DangerSense#1",
+    "set": {
+      "system.source.atLevel": 4,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:DisguiseSelf#1",
+    "set": {
+      "system.source.atLevel": 5,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:DispelMagic#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:Distract#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:EarthSkin#1",
+    "set": {
+      "system.source.atLevel": 7,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:EideticMemory#1",
+    "set": {
+      "system.source.atLevel": 9,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:ElementalHold#1",
+    "set": {
+      "system.source.atLevel": 4,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:ElementalTongues#1",
+    "set": {
+      "system.source.atLevel": 3,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:EmotionSong#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:EmpathicSense#1",
+    "set": {
+      "system.source.atLevel": 3,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:EnhancedMatrix#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:EnhancedMatrix#2",
+    "set": {
+      "system.matrix.spells": [
+        "spell:Catch Spell#1",
+      ],
+      "system.source.atLevel": 5,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:Entertainer#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:Etiquette#1",
+    "set": {
+      "system.source.atLevel": 2,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:Fireblood#1",
+    "set": {
+      "system.source.atLevel": 7,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:FireHeal#1",
+    "set": {
+      "system.source.atLevel": 2,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:FirstImpression#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:Frighten#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:GlidingStride#1",
+    "set": {
+      "system.source.atLevel": 8,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:GlyphofShielding#1",
+    "set": {
+      "system.source.atLevel": 11,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:GlyphofUnweaving#1",
+    "set": {
+      "system.source.atLevel": 10,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:Haggle#1",
+    "set": {
+      "system.source.atLevel": 3,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:HearteningLaugh#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:HoldThread#1",
+    "set": {
+      "system.source.atLevel": 7,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:Hypnotize#1",
+    "set": {
+      "system.source.atLevel": 6,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:InspireOthers#1",
+    "set": {
+      "system.source.atLevel": 5,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:ItemHistory#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:LastingImpression#1",
+    "set": {
+      "system.source.atLevel": 6,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:Lifesight#1",
+    "set": {
+      "system.source.atLevel": 8,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:LionHeart#1",
+    "set": {
+      "system.source.atLevel": 6,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:MatrixSight#1",
+    "set": {
+      "system.source.atLevel": 9,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:MeleeWeapons#1",
+    "set": {
+      "system.source.atLevel": 2,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:Netherwalk#1",
+    "set": {
+      "system.source.atLevel": 11,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:OrbitingSpy#1",
+    "set": {
+      "system.source.atLevel": 7,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:Patterncraft#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:PerfectFocus#1",
+    "set": {
+      "system.source.atLevel": 11,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:PowerMask#1",
+    "set": {
+      "system.source.atLevel": 7,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:PWindmaster#1",
+    "set": {
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:RangePattern#1",
+    "set": {
+      "system.source.atLevel": 12,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:ReadandWriteLanguage#1",
+    "set": {
+      "system.source.atLevel": 2,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:Research#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:SafePath#1",
+    "set": {
+      "system.source.atLevel": 5,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:SafeThought#1",
+    "set": {
+      "system.source.atLevel": 11,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:SoulAegis#1",
+    "set": {
+      "system.source.atLevel": 10,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:SpeakLanguage#1",
+    "set": {
+      "system.source.atLevel": 3,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:Spellcasting#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:SpiritHold#1",
+    "set": {
+      "system.source.atLevel": 4,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:SpiritMount#1",
+    "set": {
+      "system.source.atLevel": 7,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:SpiritTalk#1",
+    "set": {
+      "system.source.atLevel": 3,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:SpotArmorFlaw#1",
+    "set": {
+      "system.source.atLevel": 6,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:Sprint#1",
+    "set": {
+      "system.source.atLevel": 2,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:StandardMatrix#1",
+    "set": {
+      "system.matrix.spells": [
+        "spell:Shield Willow#1",
+      ],
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:StandardMatrix#2",
+    "set": {
+      "system.matrix.spells": [
+        "spell:Catch Spell#1",
+      ],
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:StealthyStride#1",
+    "set": {
+      "system.source.atLevel": 4,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:SteelThought#1",
+    "set": {
+      "system.source.atLevel": 4,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:SteelyStare#1",
+    "set": {
+      "system.source.atLevel": 5,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:SummonAllySpirits#1",
+    "set": {
+      "system.source.atLevel": 5,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:SummonElementalSpirits#1",
+    "set": {
+      "system.source.atLevel": 5,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:SummoningCircle#1",
+    "set": {
+      "system.source.atLevel": 9,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:SuppressCurse#1",
+    "set": {
+      "system.source.atLevel": 8,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:Taunt#1",
+    "set": {
+      "system.source.atLevel": 4,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:TemperFlesh#1",
+    "set": {
+      "system.source.atLevel": 7,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:TenaciousWeave#1",
+    "set": {
+      "system.source.atLevel": 3,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:ThreadWeavingElementalism#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:ThreadWeavingNethermancy#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Nethermancer#1",
+    },
+  },
+  {
+    "item": "talent:ThreadWeavingStoryWeaving#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Troubadour#1",
+    },
+  },
+  {
+    "item": "talent:ThreadWeavingWizardry#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:ThunderousResolve#1",
+    "set": {
+      "system.source.atLevel": 9,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:TigerSpring#1",
+    "set": {
+      "system.source.atLevel": 3,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:UnflinchingFortitude#1",
+    "set": {
+      "system.source.atLevel": 9,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:WildernessSurvival#1",
+    "set": {
+      "system.source.atLevel": 4,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:Willforce#1",
+    "set": {
+      "system.source.atLevel": 6,
+      "system.source.class": "discipline:Wizard#1",
+    },
+  },
+  {
+    "item": "talent:WindCatcher#1",
+    "set": {
+      "system.source.atLevel": 3,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:WingBlitz#1",
+    "set": {
+      "system.source.atLevel": 10,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+  {
+    "item": "talent:WoodSkin#1",
+    "set": {
+      "system.source.atLevel": 1,
+      "system.source.class": "discipline:Elementalist#1",
+    },
+  },
+  {
+    "item": "talent:WoundBalance#1",
+    "set": {
+      "system.source.atLevel": 8,
+      "system.source.class": "path:Windmaster#1",
+    },
+  },
+]
+`;
+
+exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > reports the same 1`] = `
+{
+  "abilityEffects": false,
+  "characterName": "TestName_the-one-with-everything",
+  "deferred": [],
+  "effects": [
+    {
+      "name": "Spell effect long",
+    },
+    {
+      "name": "Custom effect long",
+    },
+    {
+      "name": "Custom effect long",
+      "talent": "AvoidBlow",
+    },
+  ],
+  "itemCount": 167,
+  "lp": {
+    "earned": 6969696,
+    "spent": 6634500,
+  },
+  "resolutions": {
+    "edid": 0,
+    "synthesized": 160,
+    "uuid": 0,
+  },
+  "skippedEffects": [
+    {
+      "name": "Wood Skin",
+      "secondStepId": "ED4WoodSkin",
+    },
+  ],
+  "skippedKnacks": [
+    {
+      "name": "Arcane Curses",
+      "secondStepId": "ED4ArcaneMutteringsArcaneCurses",
+    },
+    {
+      "name": "Alter Life[Fauna]",
+      "secondStepId": "ED4PatterncraftED4AlterLife[Fauna]",
+    },
+    {
+      "name": "Alter Life[Flora]",
+      "secondStepId": "ED4PatterncraftED4AlterLife[Flora]",
+    },
+    {
+      "name": "Design Enchanting Pattern",
+      "secondStepId": "ED4PatterncraftDesignEnchantingPattern",
+    },
+    {
+      "name": "Learn Improved Spells",
+      "secondStepId": "ED4PatterncraftLearnImprovedSpells",
+    },
+    {
+      "name": "Learn Improved Spells",
+      "secondStepId": "ED4PatterncraftLearnImprovedSpells",
+    },
+    {
+      "name": "Epic",
+      "secondStepId": "ED4EmotionSongEpic",
+    },
+    {
+      "name": "Extended Bedazzling Displayof Logical Analysis",
+      "secondStepId": "ED4PatterncraftExtendedBedazzlingDisplayofLogicalAnalysis",
+    },
+    {
+      "name": "All Turnto Dust Again",
+      "secondStepId": "ED4PatterncraftAllTurntoDustAgain",
+    },
+  ],
+  "skippedMagic": [
+    {
+      "name": "Blood Promise",
+      "secondStepId": "ED4BloodPromise",
+    },
+    {
+      "name": "Blood Promise Fulfilled",
+      "secondStepId": "ED4BloodPromiseFulfilled",
+    },
+    {
+      "name": "Blood Peace Broken",
+      "secondStepId": "ED4BloodPeaceBroken",
+    },
+  ],
+  "threads": 7,
+  "unresolved": [
+    {
+      "itemType": "namegiver",
+      "kind": "namegiver",
+      "name": "Windling",
+      "secondStepId": "ED4Windling",
+    },
+    {
+      "itemType": "discipline",
+      "kind": "discipline",
+      "name": "Wizard",
+      "secondStepId": "ED4Wizard",
+    },
+    {
+      "itemType": "discipline",
+      "kind": "discipline",
+      "name": "Elementalist",
+      "secondStepId": "ED4Elementalist",
+    },
+    {
+      "itemType": "discipline",
+      "kind": "discipline",
+      "name": "Troubadour",
+      "secondStepId": "ED4Troubadour",
+    },
+    {
+      "itemType": "discipline",
+      "kind": "discipline",
+      "name": "Nethermancer",
+      "secondStepId": "ED4Nethermancer",
+    },
+    {
+      "itemType": "path",
+      "kind": "path",
+      "name": "Windmaster",
+      "secondStepId": "ED4Windmaster",
+    },
+    {
+      "itemType": "questor",
+      "kind": "questor",
+      "name": "Mynbruje",
+      "secondStepId": "ED4Mynbruje",
+    },
+    {
+      "itemType": "devotion",
+      "kind": "questorDevotion",
+      "name": "Mynbruje",
+      "secondStepId": "ED4Mynbruje",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "AstralSight",
+      "secondStepId": "ED4AstralSight",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "EnhancedMatrix",
+      "secondStepId": "ED4EnhancedMatrix",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "StandardMatrix",
+      "secondStepId": "ED4StandardMatrix",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "DispelMagic",
+      "secondStepId": "ED4DispelMagic",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Patterncraft",
+      "secondStepId": "ED4Patterncraft",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Research",
+      "secondStepId": "ED4Research",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Spellcasting",
+      "secondStepId": "ED4Spellcasting",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ThreadWeavingWizardry",
+      "secondStepId": "ED4ThreadWeavingWizardry",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "StandardMatrix",
+      "secondStepId": "ED4StandardMatrix",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ReadandWriteLanguage",
+      "secondStepId": "ED4ReadandWriteLanguage",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "TenaciousWeave",
+      "secondStepId": "ED4TenaciousWeave",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "BookMemory",
+      "secondStepId": "ED4BookMemory",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SteelThought",
+      "secondStepId": "ED4SteelThought",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "CreatureAnalysis",
+      "secondStepId": "ED4CreatureAnalysis",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "AstralInterference",
+      "secondStepId": "ED4AstralInterference",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "EnhancedMatrix",
+      "secondStepId": "ED4EnhancedMatrix",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Willforce",
+      "secondStepId": "ED4Willforce",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Hypnotize",
+      "secondStepId": "ED4Hypnotize",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "HoldThread",
+      "secondStepId": "ED4HoldThread",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "PowerMask",
+      "secondStepId": "ED4PowerMask",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SuppressCurse",
+      "secondStepId": "ED4SuppressCurse",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Lifesight",
+      "secondStepId": "ED4Lifesight",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "EideticMemory",
+      "secondStepId": "ED4EideticMemory",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ArmoredMatrix",
+      "secondStepId": "ED4ArmoredMatrix",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "GlyphofUnweaving",
+      "secondStepId": "ED4GlyphofUnweaving",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "AstralPocket",
+      "secondStepId": "ED4AstralPocket",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "GlyphofShielding",
+      "secondStepId": "ED4GlyphofShielding",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "PerfectFocus",
+      "secondStepId": "ED4PerfectFocus",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ConciseCasting",
+      "secondStepId": "ED4ConciseCasting",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "RangePattern",
+      "secondStepId": "ED4RangePattern",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Awareness",
+      "secondStepId": "ED4Awareness",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ThreadWeavingElementalism",
+      "secondStepId": "ED4ThreadWeavingElementalism",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "WoodSkin",
+      "secondStepId": "ED4WoodSkin",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "AvoidBlow",
+      "secondStepId": "ED4AvoidBlow",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "FireHeal",
+      "secondStepId": "ED4FireHeal",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "AirSpeaking",
+      "secondStepId": "ED4AirSpeaking",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ElementalTongues",
+      "secondStepId": "ED4ElementalTongues",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "WindCatcher",
+      "secondStepId": "ED4WindCatcher",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ElementalHold",
+      "secondStepId": "ED4ElementalHold",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "WildernessSurvival",
+      "secondStepId": "ED4WildernessSurvival",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SummonElementalSpirits",
+      "secondStepId": "ED4SummonElementalSpirits",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SafePath",
+      "secondStepId": "ED4SafePath",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ColdPurify",
+      "secondStepId": "ED4ColdPurify",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "EarthSkin",
+      "secondStepId": "ED4EarthSkin",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Fireblood",
+      "secondStepId": "ED4Fireblood",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "GlidingStride",
+      "secondStepId": "ED4GlidingStride",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ThunderousResolve",
+      "secondStepId": "ED4ThunderousResolve",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ContestofWills",
+      "secondStepId": "ED4ContestofWills",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Entertainer",
+      "secondStepId": "ED4Entertainer",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "EmotionSong",
+      "secondStepId": "ED4EmotionSong",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "FirstImpression",
+      "secondStepId": "ED4FirstImpression",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "HearteningLaugh",
+      "secondStepId": "ED4HearteningLaugh",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ItemHistory",
+      "secondStepId": "ED4ItemHistory",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ThreadWeavingStoryWeaving",
+      "secondStepId": "ED4ThreadWeavingStoryWeaving",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Conversation",
+      "secondStepId": "ED4Conversation",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Etiquette",
+      "secondStepId": "ED4Etiquette",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "MeleeWeapons",
+      "secondStepId": "ED4MeleeWeapons",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "EmpathicSense",
+      "secondStepId": "ED4EmpathicSense",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Haggle",
+      "secondStepId": "ED4Haggle",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Taunt",
+      "secondStepId": "ED4Taunt",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "InspireOthers",
+      "secondStepId": "ED4InspireOthers",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "DisguiseSelf",
+      "secondStepId": "ED4DisguiseSelf",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "LastingImpression",
+      "secondStepId": "ED4LastingImpression",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "LionHeart",
+      "secondStepId": "ED4LionHeart",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Frighten",
+      "secondStepId": "ED4Frighten",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ThreadWeavingNethermancy",
+      "secondStepId": "ED4ThreadWeavingNethermancy",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "ArcaneMutterings",
+      "secondStepId": "ED4ArcaneMutterings",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "CommandNightflyer",
+      "secondStepId": "ED4CommandNightflyer",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SpiritTalk",
+      "secondStepId": "ED4SpiritTalk",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SpeakLanguage",
+      "secondStepId": "ED4SpeakLanguage",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SpiritHold",
+      "secondStepId": "ED4SpiritHold",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "StealthyStride",
+      "secondStepId": "ED4StealthyStride",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SummonAllySpirits",
+      "secondStepId": "ED4SummonAllySpirits",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SteelyStare",
+      "secondStepId": "ED4SteelyStare",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "BloodShare",
+      "secondStepId": "ED4BloodShare",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "OrbitingSpy",
+      "secondStepId": "ED4OrbitingSpy",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SpiritMount",
+      "secondStepId": "ED4SpiritMount",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Banish",
+      "secondStepId": "ED4Banish",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "MatrixSight",
+      "secondStepId": "ED4MatrixSight",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SummoningCircle",
+      "secondStepId": "ED4SummoningCircle",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "BloodInsight",
+      "secondStepId": "ED4BloodInsight",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SoulAegis",
+      "secondStepId": "ED4SoulAegis",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Netherwalk",
+      "secondStepId": "ED4Netherwalk",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SafeThought",
+      "secondStepId": "ED4SafeThought",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "PWindmaster",
+      "secondStepId": "ED4PWindmaster",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Distract",
+      "secondStepId": "ED4Distract",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "Sprint",
+      "secondStepId": "ED4Sprint",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "TigerSpring",
+      "secondStepId": "ED4TigerSpring",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "DangerSense",
+      "secondStepId": "ED4DangerSense",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "AirDance",
+      "secondStepId": "ED4AirDance",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "SpotArmorFlaw",
+      "secondStepId": "ED4SpotArmorFlaw",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "TemperFlesh",
+      "secondStepId": "ED4TemperFlesh",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "WoundBalance",
+      "secondStepId": "ED4WoundBalance",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "UnflinchingFortitude",
+      "secondStepId": "ED4UnflinchingFortitude",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "WingBlitz",
+      "secondStepId": "ED4WingBlitz",
+    },
+    {
+      "itemType": "talent",
+      "kind": "talent",
+      "name": "AnimalBond",
+      "secondStepId": "ED4AnimalBond",
+    },
+    {
+      "itemType": "knackAbility",
+      "kind": "knack",
+      "name": "Jinx",
+      "secondStepId": "ED4ArcaneMutteringsJinx",
+    },
+    {
+      "itemType": "knackAbility",
+      "kind": "knack",
+      "name": "Fortify Pattern",
+      "secondStepId": "ED4SpellcastingFortifyPattern",
+    },
+    {
+      "itemType": "knackAbility",
+      "kind": "knack",
+      "name": "Harvest True Element",
+      "secondStepId": "ED4ElementalismHarvestTrueElement",
+    },
+    {
+      "itemType": "knackAbility",
+      "kind": "knack",
+      "name": "Detect Spirit",
+      "secondStepId": "ED4NethermancyDetectSpirit",
+    },
+    {
+      "itemType": "knackAbility",
+      "kind": "knack",
+      "name": "Wood Wings",
+      "secondStepId": "ED4WoodSkinWoodWings",
+    },
+    {
+      "itemType": "skill",
+      "kind": "skill",
+      "name": "ReadWriteLanguage",
+      "secondStepId": "ED4ReadWriteLanguage",
+    },
+    {
+      "itemType": "skill",
+      "kind": "skill",
+      "name": "SpeakLanguage",
+      "secondStepId": "ED4SpeakLanguage",
+    },
+    {
+      "itemType": "skill",
+      "kind": "skill",
+      "name": "Knowledge (Accounting)",
+      "secondStepId": "ED4Knowledge",
+    },
+    {
+      "itemType": "skill",
+      "kind": "skill",
+      "name": "Knowledge (Elf Lore)",
+      "secondStepId": "ED4Knowledge",
+    },
+    {
+      "itemType": "skill",
+      "kind": "skill",
+      "name": "Knowledge (Legends and Heroes: Orks)",
+      "secondStepId": "ED4Knowledge",
+    },
+    {
+      "itemType": "skill",
+      "kind": "skill",
+      "name": "Artisan (Embroidery)",
+      "secondStepId": "ED4Artisan",
+    },
+    {
+      "itemType": "skill",
+      "kind": "skill",
+      "name": "Artisan (Storytelling)",
+      "secondStepId": "ED4Artisan",
+    },
+    {
+      "itemType": "skill",
+      "kind": "skill",
+      "name": "CreateOrichalcum",
+      "secondStepId": "ED4CreateOrichalcum",
+    },
+    {
+      "itemType": "skill",
+      "kind": "skill",
+      "name": "CraftArmor",
+      "secondStepId": "ED4CraftArmor",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Crunch Climb",
+      "secondStepId": "ED4ECrunchClimb",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Resist Element Earth",
+      "secondStepId": "ED4EResistElementEarth",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Resist Element Air",
+      "secondStepId": "ED4EResistElementAir",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Shield Willow",
+      "secondStepId": "ED4EShieldWillow",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Cloud Summon",
+      "secondStepId": "ED4ECloudSummon",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Life Circleof One",
+      "secondStepId": "ED4NLifeCircleofOne",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Dustto Dust",
+      "secondStepId": "ED4NDusttoDust",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Aspectofthe Astral Savant",
+      "secondStepId": "ED4NAspectoftheAstralSavant",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Bedazzling Displayof Logical Analysis",
+      "secondStepId": "ED4WBedazzlingDisplayofLogicalAnalysis",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Catch Spell",
+      "secondStepId": "ED4WCatchSpell",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Compression Bubble",
+      "secondStepId": "ED4WCompressionBubble",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Wizard Mark",
+      "secondStepId": "ED4WWizardMark",
+    },
+    {
+      "itemType": "spell",
+      "kind": "spell",
+      "name": "Wall Walker",
+      "secondStepId": "ED4WWallWalker",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "AdventuringKit",
+      "secondStepId": "AdventuringKit",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "ArtisanTools",
+      "secondStepId": "ArtisanTools",
+    },
+    {
+      "itemType": "weapon",
+      "kind": "equipment",
+      "name": "Dagger",
+      "secondStepId": "Dagger",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "TravelersGarb",
+      "secondStepId": "TravelersGarb",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "RationsTrail1week",
+      "secondStepId": "RationsTrail1week",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "LuxuryInnwithamenities",
+      "secondStepId": "LuxuryInnwithamenities",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "Chalk",
+      "secondStepId": "Chalk",
+    },
+    {
+      "itemType": "armor",
+      "kind": "equipment",
+      "name": "EspagraCloak",
+      "secondStepId": "EspagraCloak",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "GarlenStone",
+      "secondStepId": "GarlenStone",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "BlisteringFlesh",
+      "secondStepId": "BlisteringFlesh",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "HosePlain",
+      "secondStepId": "HosePlain",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "SalveofClosure",
+      "secondStepId": "SalveofClosure",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "FireflyChalk",
+      "secondStepId": "FireflyChalk",
+    },
+    {
+      "itemType": "weapon",
+      "kind": "equipment",
+      "name": "Trispear",
+      "secondStepId": "Trispear",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "LightBolts",
+      "secondStepId": "LightBolts",
+    },
+    {
+      "itemType": "weapon",
+      "kind": "equipment",
+      "name": "MediumCrossbow",
+      "secondStepId": "MediumCrossbow",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "Zoak",
+      "secondStepId": "Zoak",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "RationsTrail1week",
+      "secondStepId": "RationsTrail1week",
+    },
+    {
+      "itemType": "shield",
+      "kind": "equipment",
+      "name": "Riders",
+      "secondStepId": "Riders",
+    },
+    {
+      "itemType": "weapon",
+      "kind": "equipment",
+      "name": "WindlingNet",
+      "secondStepId": "WindlingNet",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "LibraryAccessMajorCity",
+      "secondStepId": "LibraryAccessMajorCity",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "CartSmall",
+      "secondStepId": "CartSmall",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "Orichalcum",
+      "secondStepId": "Orichalcum",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "iiiBladeOfCaraFahdAlexsi",
+      "secondStepId": "iiiBladeOfCaraFahdAlexsi",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "FastoonsVeryImpressiveStaff",
+      "secondStepId": "ED4FastoonsVeryImpressiveStaff",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "EnhancedMatrixObject",
+      "secondStepId": "ED4EnhancedMatrixObject",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "BugRepellent",
+      "secondStepId": "ED4BugRepellent",
+    },
+    {
+      "itemType": "equipment",
+      "kind": "equipment",
+      "name": "Frostblood",
+      "secondStepId": "Frostblood",
+    },
+  ],
+  "warnings": [
+    "S2F.Thread.warning.targetWithoutEdid",
+    "S2F.Effect.warning.modifierNotImported",
+  ],
+  "wovenLater": [
+    {
+      "pattern": "Core Pattern Item",
+      "rank": 2,
+      "target": "S2F.Thread.stat.mysticalDefense",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 2,
+      "target": "S2F.Thread.stat.socialDefense",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 5,
+      "target": "Spellcasting",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 1,
+      "target": "S2F.Thread.stat.durability",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 5,
+      "target": "S2F.Thread.stat.woundThreshold",
+    },
+    {
+      "pattern": "Group True Pattern",
+      "rank": 5,
+      "target": "S2F.Thread.stat.mysticalArmor",
+    },
+    {
+      "pattern": "Minor Pattern Item",
+      "rank": 1,
+      "target": "S2F.Thread.stat.physicalDefense",
+    },
+  ],
+}
+`;
+
+exports[`import pipeline with the real fixture > snapshot (the oracle for the refactoring) > writes the same LP history 1`] = `
+{
+  "earned": 6969696,
+  "earnings": [
+    {
+      "amount": 6969696,
+      "description": "S2F.Lp.earningDescription",
+    },
+  ],
+  "spendings": [
+    {
+      "amount": 500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "skill",
+      "item": "skill:CreateOrichalcum#1",
+      "name": "CreateOrichalcum",
+      "value": {
+        "after": 1,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 4700,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "skill",
+      "item": "skill:Knowledge (Accounting)#1",
+      "name": "Knowledge (Accounting)",
+      "value": {
+        "after": 6,
+        "before": 2,
+      },
+    },
+    {
+      "amount": 5200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "skill",
+      "item": "skill:Knowledge (Legends and Heroes: Orks)#1",
+      "name": "Knowledge (Legends and Heroes: Orks)",
+      "value": {
+        "after": 6,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 13900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:AirDance#1",
+      "name": "AirDance",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 14100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:AirSpeaking#1",
+      "name": "AirSpeaking",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 22500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ArcaneMutterings#1",
+      "name": "ArcaneMutterings",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ArmoredMatrix#1",
+      "name": "ArmoredMatrix",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 8600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:AstralInterference#1",
+      "name": "AstralInterference",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 13900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:AstralPocket#1",
+      "name": "AstralPocket",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:AstralSight#1",
+      "name": "AstralSight",
+      "value": {
+        "after": 13,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:AvoidBlow#1",
+      "name": "AvoidBlow",
+      "value": {
+        "after": 12,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 61300,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Awareness#1",
+      "name": "Awareness",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 417300,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Banish#1",
+      "name": "Banish",
+      "value": {
+        "after": 13,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 36900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:BloodInsight#1",
+      "name": "BloodInsight",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 22500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:BloodShare#1",
+      "name": "BloodShare",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 37500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:BookMemory#1",
+      "name": "BookMemory",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 37100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ColdPurify#1",
+      "name": "ColdPurify",
+      "value": {
+        "after": 9,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 97900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:CommandNightflyer#1",
+      "name": "CommandNightflyer",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ConciseCasting#1",
+      "name": "ConciseCasting",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 97600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ContestofWills#1",
+      "name": "ContestofWills",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 417600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Conversation#1",
+      "name": "Conversation",
+      "value": {
+        "after": 14,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:CreatureAnalysis#1",
+      "name": "CreatureAnalysis",
+      "value": {
+        "after": 13,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 14100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:DangerSense#1",
+      "name": "DangerSense",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60000,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:DisguiseSelf#1",
+      "name": "DisguiseSelf",
+      "value": {
+        "after": 9,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 13900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:DispelMagic#1",
+      "name": "DispelMagic",
+      "value": {
+        "after": 9,
+        "before": 2,
+      },
+    },
+    {
+      "amount": 14100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Distract#1",
+      "name": "Distract",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 8300,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:EarthSkin#1",
+      "name": "EarthSkin",
+      "value": {
+        "after": 6,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 2900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:EideticMemory#1",
+      "name": "EideticMemory",
+      "value": {
+        "after": 4,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 14100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ElementalHold#1",
+      "name": "ElementalHold",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ElementalTongues#1",
+      "name": "ElementalTongues",
+      "value": {
+        "after": 12,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:EmotionSong#1",
+      "name": "EmotionSong",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 2900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:EmpathicSense#1",
+      "name": "EmpathicSense",
+      "value": {
+        "after": 4,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60700,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:EnhancedMatrix#2",
+      "name": "EnhancedMatrix",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 13900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Etiquette#1",
+      "name": "Etiquette",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Fireblood#1",
+      "name": "Fireblood",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 159400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:FireHeal#1",
+      "name": "FireHeal",
+      "value": {
+        "after": 13,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 22800,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:FirstImpression#1",
+      "name": "FirstImpression",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 36900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Frighten#1",
+      "name": "Frighten",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 159100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:GlidingStride#1",
+      "name": "GlidingStride",
+      "value": {
+        "after": 12,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 22800,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:GlyphofShielding#1",
+      "name": "GlyphofShielding",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 2900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:GlyphofUnweaving#1",
+      "name": "GlyphofUnweaving",
+      "value": {
+        "after": 4,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Haggle#1",
+      "name": "Haggle",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:HearteningLaugh#1",
+      "name": "HearteningLaugh",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:HoldThread#1",
+      "name": "HoldThread",
+      "value": {
+        "after": 12,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Hypnotize#1",
+      "name": "Hypnotize",
+      "value": {
+        "after": 12,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 7900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:InspireOthers#1",
+      "name": "InspireOthers",
+      "value": {
+        "after": 5,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 37200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ItemHistory#1",
+      "name": "ItemHistory",
+      "value": {
+        "after": 9,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 1100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:LastingImpression#1",
+      "name": "LastingImpression",
+      "value": {
+        "after": 2,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Lifesight#1",
+      "name": "Lifesight",
+      "value": {
+        "after": 12,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 675500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:LionHeart#1",
+      "name": "LionHeart",
+      "value": {
+        "after": 14,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 22500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:MatrixSight#1",
+      "name": "MatrixSight",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:MeleeWeapons#1",
+      "name": "MeleeWeapons",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 97900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Netherwalk#1",
+      "name": "Netherwalk",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 2600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:OrbitingSpy#1",
+      "name": "OrbitingSpy",
+      "value": {
+        "after": 3,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 37500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Patterncraft#1",
+      "name": "Patterncraft",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 37200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:PerfectFocus#1",
+      "name": "PerfectFocus",
+      "value": {
+        "after": 9,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 37400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:PowerMask#1",
+      "name": "PowerMask",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 97900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:PWindmaster#1",
+      "name": "PWindmaster",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 159200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:RangePattern#1",
+      "name": "RangePattern",
+      "value": {
+        "after": 12,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 37500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ReadandWriteLanguage#1",
+      "name": "ReadandWriteLanguage",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 14100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Research#1",
+      "name": "Research",
+      "value": {
+        "after": 9,
+        "before": 1,
+      },
+    },
+    {
+      "amount": 257800,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SafePath#1",
+      "name": "SafePath",
+      "value": {
+        "after": 13,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 22500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SafeThought#1",
+      "name": "SafeThought",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 97900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SoulAegis#1",
+      "name": "SoulAegis",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 417300,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SpeakLanguage#1",
+      "name": "SpeakLanguage",
+      "value": {
+        "after": 13,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 13600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Spellcasting#1",
+      "name": "Spellcasting",
+      "value": {
+        "after": 9,
+        "before": 3,
+      },
+    },
+    {
+      "amount": 2600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SpiritHold#1",
+      "name": "SpiritHold",
+      "value": {
+        "after": 3,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 36900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SpiritMount#1",
+      "name": "SpiritMount",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 13600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SpiritTalk#1",
+      "name": "SpiritTalk",
+      "value": {
+        "after": 6,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 8400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SpotArmorFlaw#1",
+      "name": "SpotArmorFlaw",
+      "value": {
+        "after": 6,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 5200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Sprint#1",
+      "name": "Sprint",
+      "value": {
+        "after": 6,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60800,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:StandardMatrix#2",
+      "name": "StandardMatrix",
+      "value": {
+        "after": 12,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 97900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:StealthyStride#1",
+      "name": "StealthyStride",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 5300,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SteelThought#1",
+      "name": "SteelThought",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 257600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SteelyStare#1",
+      "name": "SteelyStare",
+      "value": {
+        "after": 12,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 8100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SummonAllySpirits#1",
+      "name": "SummonAllySpirits",
+      "value": {
+        "after": 5,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 22700,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SummonElementalSpirits#1",
+      "name": "SummonElementalSpirits",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 158900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SummoningCircle#1",
+      "name": "SummoningCircle",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 3100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:SuppressCurse#1",
+      "name": "SuppressCurse",
+      "value": {
+        "after": 5,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 98200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Taunt#1",
+      "name": "Taunt",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 22800,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:TemperFlesh#1",
+      "name": "TemperFlesh",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 3200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:TenaciousWeave#1",
+      "name": "TenaciousWeave",
+      "value": {
+        "after": 6,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 38000,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ThreadWeavingElementalism#1",
+      "name": "ThreadWeavingElementalism",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60200,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ThreadWeavingNethermancy#1",
+      "name": "ThreadWeavingNethermancy",
+      "value": {
+        "after": 9,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ThreadWeavingStoryWeaving#1",
+      "name": "ThreadWeavingStoryWeaving",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 257900,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:ThreadWeavingWizardry#1",
+      "name": "ThreadWeavingWizardry",
+      "value": {
+        "after": 15,
+        "before": 2,
+      },
+    },
+    {
+      "amount": 14100,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:TigerSpring#1",
+      "name": "TigerSpring",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 22500,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:UnflinchingFortitude#1",
+      "name": "UnflinchingFortitude",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 8600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:WildernessSurvival#1",
+      "name": "WildernessSurvival",
+      "value": {
+        "after": 7,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60700,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:Willforce#1",
+      "name": "Willforce",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 60700,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:WindCatcher#1",
+      "name": "WindCatcher",
+      "value": {
+        "after": 11,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 13600,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:WingBlitz#1",
+      "name": "WingBlitz",
+      "value": {
+        "after": 6,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 14700,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:WoodSkin#1",
+      "name": "WoodSkin",
+      "value": {
+        "after": 8,
+        "before": 0,
+      },
+    },
+    {
+      "amount": 37400,
+      "description": "S2F.Lp.spendingDescription",
+      "entityType": "talent",
+      "item": "talent:WoundBalance#1",
+      "name": "WoundBalance",
+      "value": {
+        "after": 10,
+        "before": 0,
+      },
+    },
+  ],
+  "spent": 6634500,
+}
+`;
